@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" data-ville-theme="ville" data-mantine-color-scheme="light" data-theme="light" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ville UI v1.0.0 API Viewer — 237 Path B Classes (ville Theme)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ville_apiviewer_color_scheme");
+        var dark = saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var scheme = dark ? "dark" : "light";
+        var root = document.documentElement;
+        root.setAttribute("data-mantine-color-scheme", scheme);
+        root.setAttribute("data-theme", scheme);
+        root.classList.toggle("dark", dark);
+        root.classList.toggle("light", !dark);
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/villeui.css">
+  <style>
+    :root {
+      --api-bg: var(--background, #f8fafc);
+      --api-surface: var(--surface, #ffffff);
+      --api-surface-subtle: var(--surface-secondary, #f4f4f5);
+      --api-border: var(--border, #e4e4e7);
+      --api-text: var(--foreground, #18181b);
+      --api-text-muted: var(--muted-foreground, #52525b);
+      --api-accent: var(--accent, #2b932e);
+      --api-accent-soft: var(--accent-soft, rgba(43, 147, 46, 0.14));
+      --api-type-class: #2b932e;
+      --api-type-class-soft: rgba(43, 147, 46, 0.12);
+      --api-type-abstract: #0d9488;
+      --api-type-abstract-soft: rgba(13, 148, 136, 0.12);
+      --api-type-static: #2563eb;
+      --api-type-static-soft: rgba(37, 99, 235, 0.11);
+      --api-type-singleton: #ca8a04;
+      --api-type-singleton-soft: rgba(202, 138, 4, 0.13);
+      --api-type-mixin: #9333ea;
+      --api-type-mixin-soft: rgba(147, 51, 234, 0.11);
+      --api-type-interface: #0284c7;
+      --api-type-interface-soft: rgba(2, 132, 199, 0.11);
+      --api-type-theme: #e11d48;
+      --api-type-theme-soft: rgba(225, 29, 72, 0.11);
+      --api-vis-public: #15803d;
+      --api-vis-public-soft: rgba(43, 147, 46, 0.12);
+      --api-vis-protected: #b45309;
+      --api-vis-protected-soft: rgba(217, 119, 6, 0.12);
+      --api-vis-private: #b91c1c;
+      --api-vis-private-soft: rgba(220, 38, 38, 0.10);
+      --api-vis-static: #1d4ed8;
+      --api-vis-static-soft: rgba(37, 99, 235, 0.11);
+      --api-vis-inherited: #52525b;
+      --api-vis-inherited-soft: rgba(113, 113, 122, 0.12);
+      --api-vis-override: #7e22ce;
+      --api-vis-override-soft: rgba(147, 51, 234, 0.11);
+      --api-vis-deprecated: #71717a;
+      --api-vis-deprecated-soft: rgba(113, 113, 122, 0.12);
+    }
+    html.dark,
+    html[data-mantine-color-scheme="dark"] {
+      --api-bg: var(--background, #0a0a0b);
+      --api-surface: var(--surface, #121214);
+      --api-surface-subtle: var(--surface-secondary, #18181b);
+      --api-border: var(--border, #27272a);
+      --api-text: var(--foreground, #f4f4f5);
+      --api-text-muted: var(--muted-foreground, #a1a1aa);
+      --api-accent: var(--accent, #48cd4a);
+      --api-accent-soft: var(--accent-soft, rgba(72, 205, 74, 0.16));
+      --api-type-class: #48cd4a;
+      --api-type-class-soft: rgba(74, 222, 128, 0.14);
+      --api-type-abstract: #2dd4bf;
+      --api-type-abstract-soft: rgba(45, 212, 191, 0.14);
+      --api-type-static: #60a5fa;
+      --api-type-static-soft: rgba(96, 165, 250, 0.14);
+      --api-type-singleton: #facc15;
+      --api-type-singleton-soft: rgba(250, 204, 21, 0.14);
+      --api-type-mixin: #c084fc;
+      --api-type-mixin-soft: rgba(192, 132, 252, 0.14);
+      --api-type-interface: #38bdf8;
+      --api-type-interface-soft: rgba(56, 189, 248, 0.14);
+      --api-type-theme: #fb7185;
+      --api-type-theme-soft: rgba(251, 113, 133, 0.14);
+      --api-vis-public: #4ade80;
+      --api-vis-public-soft: rgba(74, 222, 128, 0.14);
+      --api-vis-protected: #fbbf24;
+      --api-vis-protected-soft: rgba(251, 191, 36, 0.14);
+      --api-vis-private: #f87171;
+      --api-vis-private-soft: rgba(248, 113, 113, 0.14);
+      --api-vis-static: #60a5fa;
+      --api-vis-static-soft: rgba(96, 165, 250, 0.14);
+      --api-vis-inherited: #a1a1aa;
+      --api-vis-inherited-soft: rgba(161, 161, 170, 0.14);
+      --api-vis-override: #c084fc;
+      --api-vis-override-soft: rgba(192, 132, 252, 0.14);
+      --api-vis-deprecated: #71717a;
+      --api-vis-deprecated-soft: rgba(113, 113, 122, 0.16);
+    }
+    body {
+      margin: 0;
+      font-family: var(--ville-font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Inter", sans-serif);
+      background-color: var(--api-bg);
+      color: var(--api-text);
+    }
+    .ville-apiviewer-shell {
+      display: grid;
+      grid-template-rows: 3.5rem calc(100dvh - 3.5rem);
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "header" "main";
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--api-bg);
+    }
+    /* Full-bleed seamless header (removes nested toolbar border-radius & shadow artifacts) */
+    .ville-apiviewer-shell > header,
+    .ville-apiviewer-shell > .ville-appshell-header {
+      grid-area: header;
+      position: relative;
+      height: 3.5rem;
+      min-height: 3.5rem;
+      padding: 0;
+      margin: 0;
+      border-radius: 0 !important;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      border-bottom: 1px solid var(--api-border);
+      background-color: var(--api-surface);
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    html[data-ville-theme="ville"] .ville-apiviewer-toolbar.ville-toolbar {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      margin: 0;
+      background-color: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    /* Draggable SplitPane (Left Package Tree + Right Class Viewer) */
+    .ville-apiviewer-splitpane {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .ville-apiviewer-splitpane > .ville-splitpane-splitter {
+      width: 6px;
+      flex: 0 0 6px;
+      background-color: transparent;
+      border-left: 1px solid var(--api-border);
+      cursor: col-resize;
+      position: relative;
+      z-index: 5;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .ville-apiviewer-splitpane > .ville-splitpane-splitter:hover,
+    .ville-apiviewer-splitpane > .ville-splitpane-splitter:active {
+      background-color: var(--api-accent-soft);
+      border-left-color: var(--api-accent);
+    }
+    .ville-apiviewer-nav-pane {
+      height: 100%;
+      min-height: 0;
+      background-color: var(--api-bg);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .ville-apiviewer-main-pane {
+      height: 100%;
+      min-height: 0;
+      background-color: var(--api-bg);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .ville-apiviewer-sidebar {
+      padding: 0.85rem 0.75rem 1.5rem;
+      min-height: 100%;
+      box-sizing: border-box;
+      gap: 0.5rem !important;
+    }
+    .ville-apiviewer-section-header {
+      padding: 0.15rem 0.25rem 0.05rem 0.45rem;
+      min-height: 1.75rem;
+    }
+    .ville-apiviewer-section-label {
+      font-size: 0.73rem !important;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--api-text-muted) !important;
+      padding: 0;
+      margin: 0;
+    }
+    .ville-apiviewer-tree-actions {
+      flex-shrink: 0;
+      gap: 0.2rem !important;
+    }
+    .ville-apiviewer-tree-action-btn {
+      width: 1.6rem !important;
+      height: 1.6rem !important;
+      min-width: 1.6rem !important;
+      min-height: 1.6rem !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 0.4rem !important;
+      color: var(--api-text-muted) !important;
+      background: transparent !important;
+      border: 1px solid transparent !important;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+    .ville-apiviewer-tree-action-btn:hover {
+      background-color: var(--api-accent-soft) !important;
+      color: var(--api-accent) !important;
+      border-color: color-mix(in oklab, var(--api-accent) 30%, transparent) !important;
+    }
+    html[data-ville-theme="ville"] ul.ville-tree.ville-apiviewer-nav-tree {
+      background-color: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      list-style: none;
+      margin: 0;
+      padding: 0 !important;
+      outline: none;
+    }
+    .ville-apiviewer-nav-tree ul.ville-tree-subtree {
+      list-style: none;
+      margin: 0.1rem 0 0.2rem 0.9rem !important;
+      padding: 0 0 0 0.65rem !important;
+      border-left: 1px solid var(--api-border) !important;
+    }
+    .ville-apiviewer-nav-tree li.ville-tree-node {
+      margin: 0.1rem 0;
+      padding: 0;
+    }
+    .ville-apiviewer-nav-tree .ville-tree-label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.42rem 0.65rem !important;
+      border-radius: 0.45rem !important;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--api-text-muted);
+      cursor: pointer;
+      user-select: none;
+      box-shadow: none !important;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .ville-apiviewer-nav-tree .ville-tree-label:hover {
+      background-color: color-mix(in oklab, var(--api-text) 6%, transparent) !important;
+      color: var(--api-text) !important;
+    }
+    html[data-ville-theme="ville"] .ville-apiviewer-nav-tree .ville-tree-label[data-selected="true"] {
+      background-color: var(--api-accent-soft) !important;
+      color: var(--api-accent) !important;
+      font-weight: 600;
+      box-shadow: none !important;
+    }
+    .ville-apiviewer-nav-tree .ville-tree-icon {
+      order: 1;
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+    .ville-apiviewer-nav-tree .ville-tree-text {
+      order: 2;
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ville-apiviewer-nav-tree .ville-tree-chevron {
+      order: 3;
+      margin-left: auto;
+      width: 1rem;
+      height: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .ville-apiviewer-nav-tree .ville-tree-chevron:empty {
+      display: none;
+    }
+    /* Main Documentation Content Area (hosts full-bleed SplitPane) */
+    .ville-apiviewer-shell > main,
+    .ville-apiviewer-shell > .ville-appshell-main {
+      grid-area: main;
+      height: 100%;
+      min-width: 0;
+      overflow: hidden;
+      padding: 0 !important;
+      background-color: var(--api-bg);
+    }
+    .ville-apiviewer-main {
+      padding: 1.5rem 2rem 3rem;
+      max-width: 1180px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    .ville-apiviewer-card {
+      padding: 1.35rem 1.5rem;
+      background-color: var(--api-surface);
+      border: 1px solid var(--api-border);
+      border-radius: 0.75rem;
+      color: var(--api-text);
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .ville-apiviewer-table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 0.5rem;
+    }
+    .ville-apiviewer-pkg-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem !important;
+      color: var(--api-text-muted) !important;
+      margin-bottom: 0.25rem;
+    }
+    .ville-apiviewer-class-link {
+      color: var(--api-accent) !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .ville-apiviewer-class-link:hover {
+      text-decoration: underline;
+    }
+    .ville-apiviewer-code-block {
+      background-color: #111114;
+      color: #e4e4e7;
+      border: 1px solid var(--api-border);
+      padding: 0.9rem 1rem;
+      border-radius: 0.55rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      margin: 0;
+    }
+    .ville-apiviewer-sig-bar {
+      display: block;
+      padding: 0.55rem 0.8rem;
+      background-color: var(--api-surface-subtle);
+      border: 1px solid var(--api-border);
+      border-radius: 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--api-text);
+      margin: 0.5rem 0;
+    }
+    /* Semantic Type & Visibility Pill Badges */
+    .ville-apiviewer-type-badge,
+    .ville-apiviewer-vis-badge {
+      font-weight: 600 !important;
+      border: 1px solid transparent !important;
+    }
+    .ville-apiviewer-type-badge--class { color: var(--api-type-class) !important; background-color: var(--api-type-class-soft) !important; border-color: color-mix(in oklab, var(--api-type-class) 28%, transparent) !important; }
+    .ville-apiviewer-type-badge--abstract { color: var(--api-type-abstract) !important; background-color: var(--api-type-abstract-soft) !important; border-color: color-mix(in oklab, var(--api-type-abstract) 28%, transparent) !important; }
+    .ville-apiviewer-type-badge--static { color: var(--api-type-static) !important; background-color: var(--api-type-static-soft) !important; border-color: color-mix(in oklab, var(--api-type-static) 28%, transparent) !important; }
+    .ville-apiviewer-type-badge--singleton { color: var(--api-type-singleton) !important; background-color: var(--api-type-singleton-soft) !important; border-color: color-mix(in oklab, var(--api-type-singleton) 28%, transparent) !important; }
+    .ville-apiviewer-type-badge--mixin { color: var(--api-type-mixin) !important; background-color: var(--api-type-mixin-soft) !important; border-color: color-mix(in oklab, var(--api-type-mixin) 28%, transparent) !important; }
+    .ville-apiviewer-type-badge--interface { color: var(--api-type-interface) !important; background-color: var(--api-type-interface-soft) !important; border-color: color-mix(in oklab, var(--api-type-interface) 28%, transparent) !important; }
+    .ville-apiviewer-type-badge--theme { color: var(--api-type-theme) !important; background-color: var(--api-type-theme-soft) !important; border-color: color-mix(in oklab, var(--api-type-theme) 28%, transparent) !important; }
+    .ville-apiviewer-badge-public { color: var(--api-vis-public) !important; background-color: var(--api-vis-public-soft) !important; border-color: color-mix(in oklab, var(--api-vis-public) 28%, transparent) !important; }
+    .ville-apiviewer-badge-protected { color: var(--api-vis-protected) !important; background-color: var(--api-vis-protected-soft) !important; border-color: color-mix(in oklab, var(--api-vis-protected) 28%, transparent) !important; }
+    .ville-apiviewer-badge-private { color: var(--api-vis-private) !important; background-color: var(--api-vis-private-soft) !important; border-color: color-mix(in oklab, var(--api-vis-private) 28%, transparent) !important; }
+    .ville-apiviewer-badge-static { color: var(--api-vis-static) !important; background-color: var(--api-vis-static-soft) !important; border-color: color-mix(in oklab, var(--api-vis-static) 28%, transparent) !important; }
+    .ville-apiviewer-badge-inherited { color: var(--api-vis-inherited) !important; background-color: var(--api-vis-inherited-soft) !important; border-color: color-mix(in oklab, var(--api-vis-inherited) 28%, transparent) !important; }
+    .ville-apiviewer-badge-override { color: var(--api-vis-override) !important; background-color: var(--api-vis-override-soft) !important; border-color: color-mix(in oklab, var(--api-vis-override) 28%, transparent) !important; }
+    .ville-apiviewer-badge-deprecated { color: var(--api-vis-deprecated) !important; background-color: var(--api-vis-deprecated-soft) !important; border-color: color-mix(in oklab, var(--api-vis-deprecated) 28%, transparent) !important; text-decoration: line-through; }
+    .ville-apiviewer-method-card {
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--api-border);
+      border-left: 3px solid var(--api-vis-public);
+      border-radius: 0.55rem;
+      background-color: var(--api-surface);
+    }
+    .ville-apiviewer-method-card--protected {
+      border-left-color: var(--api-vis-protected);
+    }
+    .ville-apiviewer-method-card--private {
+      border-left-color: var(--api-vis-private);
+    }
+    .ville-apiviewer-method-inherited {
+      background-color: var(--api-surface-subtle);
+    }
+    .ville-apiviewer-method-deprecated {
+      opacity: 0.72;
+    }
+    .ville-apiviewer-method-deprecated .ville-apiviewer-method-sig {
+      text-decoration: line-through;
+      color: var(--api-vis-deprecated);
+    }
+    .ville-apiviewer-method-sig {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--api-text);
+    }
+    .ville-apiviewer-method-desc {
+      font-size: 0.84rem !important;
+      margin: 0.35rem 0 0 0 !important;
+      color: var(--api-text-muted) !important;
+    }
+    /* Readable JSDoc Markdown Prose (fills card width cleanly) */
+    .ville-apiviewer-prose {
+      width: 100%;
+      max-width: 100%;
+      font-size: 0.91rem;
+      line-height: 1.65;
+      color: var(--api-text-muted);
+      margin-top: 0.75rem;
+    }
+    .ville-apiviewer-prose--compact {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin-top: 0.45rem;
+    }
+    .ville-apiviewer-prose p {
+      margin: 0.55rem 0;
+    }
+    .ville-apiviewer-prose p:first-child {
+      margin-top: 0;
+    }
+    .ville-apiviewer-prose p:last-child {
+      margin-bottom: 0;
+    }
+    .ville-apiviewer-prose strong {
+      color: var(--api-text);
+      font-weight: 600;
+    }
+    .ville-apiviewer-prose ul,
+    .ville-apiviewer-prose ol {
+      margin: 0.5rem 0 0.65rem 0;
+      padding-left: 1.4rem;
+    }
+    .ville-apiviewer-prose li {
+      margin: 0.32rem 0;
+    }
+    .ville-apiviewer-inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83em;
+      padding: 0.1rem 0.38rem;
+      border-radius: 0.3rem;
+      background-color: var(--api-surface-subtle);
+      border: 1px solid var(--api-border);
+      color: var(--api-text);
+      word-break: break-word;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-top: 0;
+      color: var(--api-text);
+      table-layout: auto;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--api-border);
+      vertical-align: top;
+      white-space: normal !important;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    th {
+      font-weight: 600;
+      background-color: var(--api-accent-soft);
+      color: var(--api-text);
+    }
+    /* API Viewer Key & Legend Modal */
+    dialog.ville-apiviewer-legend-modal {
+      background-color: var(--api-surface);
+      color: var(--api-text);
+      border: 1px solid var(--api-border);
+      border-radius: 0.85rem;
+      padding: 1.25rem 1.5rem 1.5rem;
+      max-width: 760px;
+      width: min(92vw, 760px);
+      max-height: 85dvh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+    dialog.ville-apiviewer-legend-modal::backdrop {
+      background-color: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(2px);
+    }
+    .ville-apiviewer-legend-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 0.5rem;
+    }
+    .ville-apiviewer-legend-heading {
+      margin: 0 0 0.65rem 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--api-text-muted);
+    }
+    .ville-apiviewer-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 0.6rem;
+    }
+    .ville-apiviewer-legend-item {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--api-border);
+      border-radius: 0.55rem;
+      background-color: var(--api-bg);
+    }
+    .ville-apiviewer-legend-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .ville-apiviewer-legend-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ville-apiviewer-legend-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+    }
+    .ville-apiviewer-legend-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--api-text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="ville-apiviewer-root"></div>
+  <script src="./apiviewer.bundle.js"></script>
+</body>
+</html>

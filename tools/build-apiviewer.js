@@ -1,0 +1,1363 @@
+#!/usr/bin/env node
+"use strict";
+/**
+ * tools/build-apiviewer.js — Ville UI v1.0.0 (`Guadalupe` — Iteration 1) API Viewer Builder
+ *
+ * Introspects all 237 pure Path B classes, mixins, interfaces, and themes from
+ * `../ville/source/class/ville/**` and `../ville/dist/index.cjs`, extracts full JSDoc
+ * descriptions, `@example` blocks, `@param`/`@returns` tags, inheritance chains,
+ * direct subclasses, mixin inclusions, interface implementations, and Qooxdoo v7.9
+ * equivalents (`QX7_TO_VILLEUI_CLASS_MAP.json`), and emits the standalone
+ * `ville`-themed API Viewer application into `dist/`:
+ *   - `dist/apidata/api-index.json` & `dist/apidata/api-index.js`
+ *   - `dist/assets/villeui.css` & `dist/assets/villeui_logo.svg`
+ *   - `dist/apiviewer.bundle.js`
+ *   - `dist/index.html`
+ */
+
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.resolve(__dirname, "..");
+const VILLE_REPO = path.resolve(ROOT, "../ville");
+const DIST_DIR = path.join(ROOT, "dist");
+
+function walkJsFiles(dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) {
+      walkJsFiles(full, out);
+    } else if (ent.name.endsWith(".js")) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+function cleanJsDocBlock(rawBlock) {
+  if (!rawBlock) return { description: "", params: [], returnType: null, isOverride: false, isDeprecated: false, examples: [] };
+  const lines = rawBlock
+    .replace(/^\/\*\*?/, "")
+    .replace(/\*\/$/, "")
+    .split("\n")
+    .map((l) => l.replace(/^\s*\*\s?/, ""));
+
+  const descLines = [];
+  const params = [];
+  const examples = [];
+  let returnType = null;
+  let isOverride = false;
+  let isDeprecated = false;
+  let inExample = false;
+  let currentExample = [];
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith("@example")) {
+      if (currentExample.length > 0) {
+        examples.push(currentExample.join("\n").trim());
+        currentExample = [];
+      }
+      inExample = true;
+      continue;
+    }
+    if (trimmed.startsWith("@")) {
+      if (inExample && currentExample.length > 0) {
+        examples.push(currentExample.join("\n").trim());
+        currentExample = [];
+      }
+      inExample = false;
+
+      if (trimmed.startsWith("@override")) {
+        isOverride = true;
+      } else if (trimmed.startsWith("@deprecated")) {
+        isDeprecated = true;
+      } else if (trimmed.startsWith("@param")) {
+        const pm = trimmed.match(
+          /^@param\s+(?:\{([^}]+)\}\s+)?(\[[^\]]+\]|[a-zA-Z0-9_$.]+)\s*(?:-\s*)?(.*)$/
+        );
+        if (pm) {
+          const rawName = pm[2];
+          const optional = rawName.startsWith("[") && rawName.endsWith("]");
+          const inner = optional ? rawName.slice(1, -1) : rawName;
+          const eqIdx = inner.indexOf("=");
+          const pName = eqIdx !== -1 ? inner.slice(0, eqIdx).trim() : inner.trim();
+          const defVal = eqIdx !== -1 ? inner.slice(eqIdx + 1).trim() : null;
+          params.push({
+            name: pName,
+            type: pm[1] ? pm[1].trim() : "any",
+            optional,
+            defaultValue: defVal,
+            description: (pm[3] || "").trim()
+          });
+        }
+      } else if (trimmed.startsWith("@returns") || trimmed.startsWith("@return")) {
+        const rm = trimmed.match(/^@returns?\s+(?:\{([^}]+)\})?/);
+        if (rm && rm[1]) {
+          returnType = rm[1].trim();
+        }
+      }
+      continue;
+    }
+
+    if (inExample) {
+      currentExample.push(line);
+    } else {
+      descLines.push(line);
+    }
+  }
+
+  if (inExample && currentExample.length > 0) {
+    examples.push(currentExample.join("\n").trim());
+  }
+
+  const description = descLines
+    .join("\n")
+    .trim()
+    .replace(/\n{3,}/g, "\n\n");
+
+  return {
+    description,
+    params,
+    returnType,
+    isOverride,
+    isDeprecated,
+    examples: examples.filter(Boolean)
+  };
+}
+
+function extractBalancedBraceBlock(src, startBraceIdx) {
+  let depth = 0;
+  let inStr = null;
+  let inLineComment = false;
+  let inBlockComment = false;
+
+  for (let i = startBraceIdx; i < src.length; i++) {
+    const ch = src[i];
+    const next = src[i + 1];
+
+    if (inLineComment) {
+      if (ch === "\n") inLineComment = false;
+      continue;
+    }
+    if (inBlockComment) {
+      if (ch === "*" && next === "/") {
+        inBlockComment = false;
+        i++;
+      }
+      continue;
+    }
+    if (inStr) {
+      if (ch === "\\") {
+        i++;
+      } else if (ch === inStr) {
+        inStr = null;
+      }
+      continue;
+    }
+
+    if (ch === "/" && next === "/") {
+      inLineComment = true;
+      i++;
+      continue;
+    }
+    if (ch === "/" && next === "*") {
+      inBlockComment = true;
+      i++;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") {
+      inStr = ch;
+      continue;
+    }
+
+    if (ch === "{") {
+      depth++;
+    } else if (ch === "}") {
+      depth--;
+      if (depth === 0) {
+        return src.slice(startBraceIdx + 1, i);
+      }
+    }
+  }
+  return "";
+}
+
+function parseTopLevelSection(src, sectionName) {
+  const re = new RegExp(`\\b${sectionName}\\s*:\\s*\\{`, "g");
+  let m;
+  while ((m = re.exec(src)) !== null) {
+    const braceIdx = m.index + m[0].length - 1;
+    return extractBalancedBraceBlock(src, braceIdx);
+  }
+  return null;
+}
+
+function parseSourceProperties(src) {
+  const block = parseTopLevelSection(src, "properties");
+  if (!block) return [];
+  const props = [];
+  let i = 0;
+  while (i < block.length) {
+    const propMatch = block
+      .slice(i)
+      .match(/(?:\/\*\*([\s\S]*?)\*\/\s*)?\b([a-zA-Z0-9_$]+)\s*:\s*\{/);
+    if (!propMatch) break;
+    const relIdx = propMatch.index;
+    const propName = propMatch[2];
+    const openBracePos = i + relIdx + propMatch[0].length - 1;
+    const body = extractBalancedBraceBlock(block, openBracePos);
+
+    const checkMatch = body.match(/\bcheck\s*:\s*(?:"([^"]+)"|'([^']+)'|([a-zA-Z0-9_.]+))/);
+    const initMatch = body.match(/\binit\s*:\s*([^,\n}]+)/);
+    const eventMatch = body.match(/\bevent\s*:\s*["']([^"']+)["']/);
+    const applyMatch = body.match(/\bapply\s*:\s*["']([^"']+)["']/);
+    const nullableMatch = body.match(/\bnullable\s*:\s*(true|false)/);
+    const themeableMatch = body.match(/\bthemeable\s*:\s*(true|false)/);
+    const refineMatch = body.match(/\brefine\s*:\s*(true|false)/);
+    const groupMatch = body.match(/\bgroup\s*:\s*\[([^\]]+)\]/);
+
+    props.push({
+      name: propName,
+      check: checkMatch ? checkMatch[1] || checkMatch[2] || checkMatch[3] : null,
+      init: initMatch ? initMatch[1].trim() : undefined,
+      event: eventMatch ? eventMatch[1] : null,
+      apply: applyMatch ? applyMatch[1] : null,
+      nullable: nullableMatch ? nullableMatch[1] === "true" : false,
+      themeable: themeableMatch ? themeableMatch[1] === "true" : false,
+      refine: refineMatch ? refineMatch[1] === "true" : false,
+      group: groupMatch
+        ? groupMatch[1]
+            .split(",")
+            .map((s) => s.trim().replace(/^["']|["']$/g, ""))
+            .filter(Boolean)
+        : null
+    });
+
+    i = openBracePos + body.length + 2;
+  }
+  return props;
+}
+
+function parseSourceEvents(src) {
+  const block = parseTopLevelSection(src, "events");
+  if (!block) return [];
+  const events = [];
+  const re = /(?:\/\*\*([\s\S]*?)\*\/\s*)?\b([a-zA-Z0-9_$]+)\s*:\s*["']([^"']+)["']/g;
+  let m;
+  while ((m = re.exec(block)) !== null) {
+    const doc = cleanJsDocBlock(m[1]);
+    events.push({
+      name: m[2],
+      type: m[3],
+      description: doc.description || ""
+    });
+  }
+  return events;
+}
+
+function parseSourceMethods(src) {
+  const block = parseTopLevelSection(src, "members");
+  if (!block) return [];
+  const methods = [];
+
+  let i = 0;
+  let pendingDoc = null;
+
+  while (i < block.length) {
+    const ws = block.slice(i).match(/^\s+/);
+    if (ws) i += ws[0].length;
+    if (i >= block.length) break;
+
+    if (block.startsWith("/**", i)) {
+      const endDoc = block.indexOf("*/", i);
+      if (endDoc !== -1) {
+        pendingDoc = block.slice(i, endDoc + 2);
+        i = endDoc + 2;
+        continue;
+      }
+    }
+    if (block.startsWith("/*", i)) {
+      const endComment = block.indexOf("*/", i);
+      if (endComment !== -1) {
+        i = endComment + 2;
+        continue;
+      }
+    }
+    if (block.startsWith("//", i)) {
+      const nl = block.indexOf("\n", i);
+      i = nl === -1 ? block.length : nl + 1;
+      continue;
+    }
+
+    const memberSlice = block.slice(i);
+    const fnMatch = memberSlice.match(
+      /^(?:async\s+)?([a-zA-Z0-9_$]+)\s*(?::\s*(?:async\s+)?function\s*)?\(([^)]*)\)\s*\{/
+    );
+    if (fnMatch) {
+      const mName = fnMatch[1];
+      const rawArgs = fnMatch[2].trim();
+      const openBraceIdx = i + fnMatch[0].length - 1;
+      const fnBody = extractBalancedBraceBlock(block, openBraceIdx);
+      const parsedDoc = cleanJsDocBlock(pendingDoc);
+      pendingDoc = null;
+
+      if (!mName.startsWith("__")) {
+        const argList = rawArgs
+          ? rawArgs
+              .split(",")
+              .map((a) => {
+                const parts = a.trim().split("=");
+                const pName = parts[0].trim();
+                const docParam = parsedDoc.params.find((p) => p.name === pName);
+                return {
+                  name: pName,
+                  type: docParam ? docParam.type : "any",
+                  optional: parts.length > 1 || (docParam ? docParam.optional : false),
+                  defaultValue: parts.length > 1 ? parts[1].trim() : null,
+                  description: docParam ? docParam.description : ""
+                };
+              })
+              .filter((p) => p.name)
+          : [];
+
+        methods.push({
+          name: mName,
+          visibility: mName.startsWith("_") ? "protected" : "public",
+          params: argList,
+          returnType: parsedDoc.returnType || "void",
+          description: parsedDoc.description || "",
+          isDeprecated: Boolean(parsedDoc.isDeprecated),
+          isOverride:
+            parsedDoc.isOverride ||
+            /\bsuper\.[a-zA-Z0-9_$]+\s*\(/.test(fnBody) ||
+            /\bthis\.base\s*\(\s*arguments/.test(fnBody)
+        });
+      }
+
+      i = openBraceIdx + fnBody.length + 2;
+      if (block[i] === ",") i++;
+      continue;
+    }
+
+    // Field assignment (`__foo: null,`)
+    const fieldMatch = memberSlice.match(/^([a-zA-Z0-9_$]+)\s*:\s*/);
+    if (fieldMatch) {
+      pendingDoc = null;
+      i += fieldMatch[0].length;
+      if (block[i] === "{") {
+        const inner = extractBalancedBraceBlock(block, i);
+        i += inner.length + 2;
+      } else {
+        const commaIdx = block.indexOf(",", i);
+        const nlIdx = block.indexOf("\n", i);
+        if (commaIdx !== -1 && (nlIdx === -1 || commaIdx < nlIdx)) {
+          i = commaIdx + 1;
+        } else if (nlIdx !== -1) {
+          i = nlIdx + 1;
+        } else {
+          break;
+        }
+      }
+      continue;
+    }
+
+    i++;
+  }
+
+  return methods;
+}
+
+function parseSourceConstructor(src) {
+  const m = src.match(
+    /\bconstruct\s*(?::\s*function\s*)?\(([^)]*)\)\s*\{/
+  );
+  if (!m) return null;
+  let rawDocBlock = null;
+  const beforeCtor = src.slice(0, m.index).trimEnd();
+  if (beforeCtor.endsWith("*/")) {
+    const lastStart = beforeCtor.lastIndexOf("/**");
+    if (lastStart !== -1) {
+      const candidate = beforeCtor.slice(lastStart);
+      // Ensure this single JSDoc block does not contain an earlier closing '*/'
+      if (candidate.indexOf("*/") === candidate.length - 2) {
+        rawDocBlock = candidate;
+      }
+    }
+  }
+  const parsedDoc = cleanJsDocBlock(rawDocBlock);
+  const rawArgs = m[1].trim();
+  const argList = rawArgs
+    ? rawArgs
+        .split(",")
+        .map((a) => {
+          const parts = a.trim().split("=");
+          const pName = parts[0].trim();
+          const docParam = parsedDoc.params.find((p) => p.name === pName);
+          return {
+            name: pName,
+            type: docParam ? docParam.type : "any",
+            optional: parts.length > 1 || (docParam ? docParam.optional : false),
+            defaultValue:
+              parts.length > 1
+                ? parts[1].trim()
+                : docParam
+                ? docParam.defaultValue
+                : null,
+            description: docParam ? docParam.description : ""
+          };
+        })
+        .filter((p) => p.name)
+    : [];
+
+  return {
+    description: parsedDoc.description || "",
+    params: argList
+  };
+}
+
+function parseSourceStatics(src) {
+  const block = parseTopLevelSection(src, "statics");
+  if (!block) return [];
+  const statics = [];
+  const lines = block.split("\n");
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("//") || trimmed.startsWith("*")) continue;
+    const fnMatch = trimmed.match(/^(?:async\s+)?([a-zA-Z0-9_$]+)\s*\(([^)]*)\)\s*\{/);
+    if (fnMatch && !fnMatch[1].startsWith("__")) {
+      statics.push({
+        name: fnMatch[1],
+        kind: "method",
+        params: fnMatch[2]
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+      });
+      continue;
+    }
+    const constMatch = trimmed.match(/^([A-Z0-9_]+)\s*:\s*([^,]+),?$/);
+    if (constMatch) {
+      statics.push({
+        name: constMatch[1],
+        kind: "constant",
+        value: constMatch[2].trim()
+      });
+    }
+  }
+  return statics;
+}
+
+function replaceBalancedSuperCalls(src, patternRe, buildReplacement) {
+  let out = "";
+  let lastIdx = 0;
+  patternRe.lastIndex = 0;
+  let match;
+  while ((match = patternRe.exec(src)) !== null) {
+    const openParenIdx = patternRe.lastIndex - 1;
+    let depth = 1;
+    let i = openParenIdx + 1;
+    let inStr = null;
+    while (i < src.length && depth > 0) {
+      const ch = src[i];
+      if (inStr) {
+        if (ch === "\\") i++;
+        else if (ch === inStr) inStr = null;
+      } else {
+        if (ch === '"' || ch === "'" || ch === "`") inStr = ch;
+        else if (ch === "(") depth++;
+        else if (ch === ")") depth--;
+      }
+      i++;
+    }
+    if (depth === 0) {
+      const innerArgs = src.slice(openParenIdx + 1, i - 1).trim();
+      out += src.slice(lastIdx, match.index) + buildReplacement(match, innerArgs);
+      lastIdx = i;
+      patternRe.lastIndex = i;
+    }
+  }
+  out += src.slice(lastIdx);
+  return out;
+}
+
+function transpileClassFile(srcText) {
+  const stripped = srcText
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\/\/.*$/gm, "");
+  const extMatch = stripped.match(/\bextend\s*:\s*([a-zA-Z0-9_.]+)/);
+  const superClass = extMatch ? extMatch[1] : "qx.core.Object";
+
+  let res = replaceBalancedSuperCalls(
+    srcText,
+    /\bsuper\.([a-zA-Z0-9_$]+)\s*\(/g,
+    (m, innerArgs) =>
+      innerArgs.length > 0
+        ? `${superClass}.prototype.${m[1]}.call(this, ${innerArgs})`
+        : `${superClass}.prototype.${m[1]}.call(this)`
+  );
+  res = replaceBalancedSuperCalls(
+    res,
+    /\bsuper\s*\(/g,
+    (_m, innerArgs) =>
+      innerArgs.length > 0
+        ? `${superClass}.call(this, ${innerArgs})`
+        : `${superClass}.call(this)`
+  );
+  return res;
+}
+
+function buildApiViewer() {
+  fs.mkdirSync(path.join(DIST_DIR, "apidata"), { recursive: true });
+  fs.mkdirSync(path.join(DIST_DIR, "assets"), { recursive: true });
+
+  // 1. Load QX7_TO_VILLEUI_CLASS_MAP.json for bidirectional Qooxdoo v7.9 alias badges
+  const mapPath = path.join(VILLE_REPO, "llms/migration/QX7_TO_VILLEUI_CLASS_MAP.json");
+  const qxMapRaw = fs.existsSync(mapPath)
+    ? JSON.parse(fs.readFileSync(mapPath, "utf8"))
+    : { classes: {} };
+  const qxToVille = {};
+  const villeToQx = {};
+  for (const [qxName, entry] of Object.entries(qxMapRaw.classes || {})) {
+    const target = typeof entry === "string" ? entry : entry.target;
+    if (target) {
+      qxToVille[qxName] = target;
+      if (!villeToQx[target]) {
+        villeToQx[target] = qxName;
+      }
+    }
+  }
+
+  // 2. Scan all 237 source files in ../ville/source/class/ville/**
+  const sourceClassRoot = path.join(VILLE_REPO, "source/class/ville");
+  const jsFiles = walkJsFiles(sourceClassRoot);
+  const classes = {};
+
+  for (const file of jsFiles) {
+    const relFromSource = path.relative(path.join(VILLE_REPO, "source/class"), file);
+    const dottedFromPath = relFromSource.replace(/\\/g, "/").replace(/\.js$/, "").replace(/\//g, ".");
+    const rawSrc = fs.readFileSync(file, "utf8");
+
+    const stripped = rawSrc
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\/\/.*$/gm, "");
+
+    const defMatch = stripped.match(
+      /\b(?:qx|ville)\.(Class|Mixin|Interface|Theme)\.define\s*\(\s*["']([^"']+)["']/
+    );
+    const kindWord = defMatch ? defMatch[1].toLowerCase() : "class";
+    const fullClassName = defMatch ? defMatch[2] : dottedFromPath;
+    const parts = fullClassName.split(".");
+    const shortName = parts[parts.length - 1];
+    const packageName = parts.slice(0, -1).join(".");
+
+    // Top-level JSDoc comment right before qx.Class.define (or top of file)
+    const rawDefIdx = defMatch ? rawSrc.indexOf(defMatch[0]) : -1;
+    const beforeDef = rawDefIdx !== -1 ? rawSrc.slice(0, rawDefIdx) : rawSrc;
+    const docMatches = Array.from(beforeDef.matchAll(/\/\*\*([\s\S]*?)\*\//g));
+    const topDoc =
+      docMatches.length > 0
+        ? cleanJsDocBlock(docMatches[docMatches.length - 1][0])
+        : { description: "", examples: [] };
+
+    const classTypeMatch = stripped.match(/\btype\s*:\s*["'](abstract|static|singleton)["']/);
+    const classType = kindWord === "class" && classTypeMatch ? classTypeMatch[1] : null;
+
+    const extMatch = stripped.match(/\bextend\s*:\s*([a-zA-Z0-9_.]+)/);
+    const extendsName = extMatch ? extMatch[1].replace(/^qx\./, "ville.") : null;
+
+    const incMatch = stripped.match(/\binclude\s*:\s*(?:\[([^\]]*)\]|([a-zA-Z0-9_.]+))/);
+    const includeList = incMatch
+      ? (incMatch[1] !== undefined ? incMatch[1] : incMatch[2])
+          .split(",")
+          .map((s) => s.trim().replace(/^qx\./, "ville."))
+          .filter(Boolean)
+      : [];
+
+    const impMatch = stripped.match(/\bimplement\s*:\s*(?:\[([^\]]*)\]|([a-zA-Z0-9_.]+))/);
+    const implementList = impMatch
+      ? (impMatch[1] !== undefined ? impMatch[1] : impMatch[2])
+          .split(",")
+          .map((s) => s.trim().replace(/^qx\./, "ville."))
+          .filter(Boolean)
+      : [];
+
+    const props = parseSourceProperties(rawSrc);
+    const events = parseSourceEvents(rawSrc);
+    const methods = parseSourceMethods(rawSrc);
+    const ctor = parseSourceConstructor(rawSrc);
+    const statics = parseSourceStatics(rawSrc);
+
+    const appProp = props.find((p) => p.name === "appearance" && p.init);
+    const appearanceSelector = appProp
+      ? String(appProp.init).replace(/^["']|["']$/g, "")
+      : null;
+
+    const tagMatch =
+      rawSrc.match(/new\s+ville\.html\.(?:Element|Input)\s*\(\s*["']([a-zA-Z0-9-]+)["']/) ||
+      rawSrc.match(/super\s*\(\s*["']([a-z0-9-]+)["']\s*\)/);
+    const semanticTag = tagMatch ? tagMatch[1] : null;
+
+    const autoQxCandidate = fullClassName.replace(/^ville\./, "qx.");
+    const qxEquivalent =
+      villeToQx[fullClassName] ||
+      (qxToVille[autoQxCandidate] ? autoQxCandidate : null);
+
+    classes[fullClassName] = {
+      name: fullClassName,
+      shortName,
+      packageName,
+      type: kindWord,
+      classType,
+      sourcePath: `source/class/${relFromSource.replace(/\\/g, "/")}`,
+      description: topDoc.description,
+      examples: topDoc.examples,
+      extends: extendsName,
+      include: includeList,
+      implement: implementList,
+      childClasses: [],
+      mixedInto: [],
+      implementedBy: [],
+      qxEquivalent,
+      appearanceSelector,
+      semanticTag,
+      construct: ctor,
+      properties: props,
+      events,
+      methods,
+      statics
+    };
+  }
+
+  // 3. Populate reverse inheritance & relationship graphs (`childClasses`, `mixedInto`, `implementedBy`)
+  for (const info of Object.values(classes)) {
+    if (info.extends && classes[info.extends]) {
+      classes[info.extends].childClasses.push(info.name);
+    }
+    for (const mixName of info.include) {
+      if (classes[mixName]) {
+        classes[mixName].mixedInto.push(info.name);
+      }
+    }
+    for (const ifaceName of info.implement) {
+      if (classes[ifaceName]) {
+        classes[ifaceName].implementedBy.push(info.name);
+      }
+    }
+  }
+
+  for (const info of Object.values(classes)) {
+    info.childClasses.sort();
+    info.mixedInto.sort();
+    info.implementedBy.sort();
+  }
+
+  const indexPayload = {
+    version: "1.0.0",
+    release: "Guadalupe",
+    theme: "ville",
+    totalClasses: Object.keys(classes).length,
+    classes,
+    qxMap: qxToVille
+  };
+
+  // 4. Write API Index JSON & JS payload
+  const jsonStr = JSON.stringify(indexPayload, null, 2);
+  fs.writeFileSync(path.join(DIST_DIR, "apidata/api-index.json"), jsonStr, "utf8");
+  fs.writeFileSync(
+    path.join(DIST_DIR, "apidata/api-index.js"),
+    `globalThis.__VILLE_API_INDEX__ = ${jsonStr};\n`,
+    "utf8"
+  );
+
+  // 5. Copy Flagship Green `villeui.css` & `villeui_logo.svg` into `dist/assets/`
+  const cssSrc = path.join(VILLE_REPO, "dist/villeui.css");
+  const indexCjsSrc = path.join(VILLE_REPO, "dist/index.cjs");
+  const kernelSrc = path.join(VILLE_REPO, "source/resource/ville/core/ville-kernel.js");
+  const treeSrc = path.join(VILLE_REPO, "source/class/ville/ui/tree/Tree.js");
+  const paneSrc = path.join(VILLE_REPO, "source/class/ville/ui/splitpane/Pane.js");
+  const imgSrc = path.join(VILLE_REPO, "source/class/ville/ui/basic/Image.js");
+  if (
+    !fs.existsSync(cssSrc) ||
+    !fs.existsSync(indexCjsSrc) ||
+    (fs.existsSync(kernelSrc) &&
+      fs.statSync(kernelSrc).mtimeMs > fs.statSync(indexCjsSrc).mtimeMs) ||
+    (fs.existsSync(treeSrc) &&
+      fs.statSync(treeSrc).mtimeMs > fs.statSync(indexCjsSrc).mtimeMs) ||
+    (fs.existsSync(paneSrc) &&
+      fs.statSync(paneSrc).mtimeMs > fs.statSync(indexCjsSrc).mtimeMs) ||
+    (fs.existsSync(imgSrc) &&
+      fs.statSync(imgSrc).mtimeMs > fs.statSync(indexCjsSrc).mtimeMs)
+  ) {
+    const { buildCorePackage } = require(path.join(
+      VILLE_REPO,
+      "tools/build-core-package.js"
+    ));
+    const prevCwd = process.cwd();
+    try {
+      process.chdir(VILLE_REPO);
+      buildCorePackage();
+    } finally {
+      process.chdir(prevCwd);
+    }
+  }
+  fs.copyFileSync(cssSrc, path.join(DIST_DIR, "assets/villeui.css"));
+
+  const logoSrc = path.join(
+    VILLE_REPO,
+    "source/resource/ville/images/villeui_logo.svg"
+  );
+  if (fs.existsSync(logoSrc)) {
+    fs.copyFileSync(logoSrc, path.join(DIST_DIR, "assets/villeui_logo.svg"));
+  }
+
+  // 6. Bundle `@villeui/core` + `villeapiviewer.*` classes into `dist/apiviewer.bundle.js`
+  const coreCjsRaw = fs.readFileSync(path.join(VILLE_REPO, "dist/index.cjs"), "utf8");
+  const coreBrowserBody = coreCjsRaw.replace(
+    /\nmodule\.exports\s*=\s*\{[\s\S]*?\};\s*$/,
+    "\n"
+  );
+
+  const appClassFiles = [
+    "source/class/villeapiviewer/dao/ApiIndex.js",
+    "source/class/villeapiviewer/ui/PackageTree.js",
+    "source/class/villeapiviewer/ui/ClassViewer.js",
+    "source/class/villeapiviewer/Application.js"
+  ];
+
+  const appChunks = appClassFiles.map((relPath) => {
+    const raw = fs.readFileSync(path.join(ROOT, relPath), "utf8");
+    return `/* === ${relPath} === */\n${transpileClassFile(raw)}`;
+  });
+
+  const bundleJs = [
+    `/* @villesoftware/villeui-apiviewer v1.0.0 — Classic Qooxdoo-Style API Viewer (ville Theme) */`,
+    coreBrowserBody,
+    `globalThis.__VILLE_API_INDEX__ = ${JSON.stringify(indexPayload)};`,
+    ...appChunks,
+    `(function () {`,
+    `  if (typeof document !== "undefined" && typeof window !== "undefined") {`,
+    `    const boot = () => {`,
+    `      const app = new globalThis.villeapiviewer.Application();`,
+    `      if (globalThis.qx?.core?.Init) {`,
+    `        globalThis.qx.core.Init.__application = app;`,
+    `        if (typeof globalThis.qx.core.Init.setApplication === "function") {`,
+    `          globalThis.qx.core.Init.setApplication(app);`,
+    `        }`,
+    `      }`,
+    `      app.main();`,
+    `    };`,
+    `    if (document.readyState === "loading") {`,
+    `      document.addEventListener("DOMContentLoaded", boot, { once: true });`,
+    `    } else {`,
+    `      boot();`,
+    `    }`,
+    `  }`,
+    `})();`,
+    `if (typeof module !== "undefined" && module.exports) {`,
+    `  module.exports = {`,
+    `    ville: globalThis.ville,`,
+    `    qx: globalThis.qx,`,
+    `    villeapiviewer: globalThis.villeapiviewer,`,
+    `    API_INDEX: globalThis.__VILLE_API_INDEX__`,
+    `  };`,
+    `}`,
+    ``
+  ].join("\n\n");
+
+  fs.writeFileSync(path.join(DIST_DIR, "apiviewer.bundle.js"), bundleJs, "utf8");
+
+  // 7. Emit `dist/index.html` (`ville` theme shell with pre-paint localStorage Light/Dark restore,
+  //    seamless header border, and `ville` theme nav-tree sidebar styling)
+  const indexHtml = [
+    `<!DOCTYPE html>`,
+    `<html lang="en" data-ville-theme="ville" data-mantine-color-scheme="light" data-theme="light" class="light">`,
+    `<head>`,
+    `  <meta charset="utf-8">`,
+    `  <meta name="viewport" content="width=device-width, initial-scale=1.0">`,
+    `  <title>Ville UI v1.0.0 API Viewer — 237 Path B Classes (ville Theme)</title>`,
+    `  <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg">`,
+    `  <script>`,
+    `    (function () {`,
+    `      try {`,
+    `        var saved = localStorage.getItem("ville_apiviewer_color_scheme");`,
+    `        var dark = saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);`,
+    `        var scheme = dark ? "dark" : "light";`,
+    `        var root = document.documentElement;`,
+    `        root.setAttribute("data-mantine-color-scheme", scheme);`,
+    `        root.setAttribute("data-theme", scheme);`,
+    `        root.classList.toggle("dark", dark);`,
+    `        root.classList.toggle("light", !dark);`,
+    `      } catch (_) {}`,
+    `    })();`,
+    `  </script>`,
+    `  <link rel="stylesheet" href="./assets/villeui.css">`,
+    `  <style>`,
+    `    :root {`,
+    `      --api-bg: var(--background, #f8fafc);`,
+    `      --api-surface: var(--surface, #ffffff);`,
+    `      --api-surface-subtle: var(--surface-secondary, #f4f4f5);`,
+    `      --api-border: var(--border, #e4e4e7);`,
+    `      --api-text: var(--foreground, #18181b);`,
+    `      --api-text-muted: var(--muted-foreground, #52525b);`,
+    `      --api-accent: var(--accent, #2b932e);`,
+    `      --api-accent-soft: var(--accent-soft, rgba(43, 147, 46, 0.14));`,
+    `      --api-type-class: #2b932e;`,
+    `      --api-type-class-soft: rgba(43, 147, 46, 0.12);`,
+    `      --api-type-abstract: #0d9488;`,
+    `      --api-type-abstract-soft: rgba(13, 148, 136, 0.12);`,
+    `      --api-type-static: #2563eb;`,
+    `      --api-type-static-soft: rgba(37, 99, 235, 0.11);`,
+    `      --api-type-singleton: #ca8a04;`,
+    `      --api-type-singleton-soft: rgba(202, 138, 4, 0.13);`,
+    `      --api-type-mixin: #9333ea;`,
+    `      --api-type-mixin-soft: rgba(147, 51, 234, 0.11);`,
+    `      --api-type-interface: #0284c7;`,
+    `      --api-type-interface-soft: rgba(2, 132, 199, 0.11);`,
+    `      --api-type-theme: #e11d48;`,
+    `      --api-type-theme-soft: rgba(225, 29, 72, 0.11);`,
+    `      --api-vis-public: #15803d;`,
+    `      --api-vis-public-soft: rgba(43, 147, 46, 0.12);`,
+    `      --api-vis-protected: #b45309;`,
+    `      --api-vis-protected-soft: rgba(217, 119, 6, 0.12);`,
+    `      --api-vis-private: #b91c1c;`,
+    `      --api-vis-private-soft: rgba(220, 38, 38, 0.10);`,
+    `      --api-vis-static: #1d4ed8;`,
+    `      --api-vis-static-soft: rgba(37, 99, 235, 0.11);`,
+    `      --api-vis-inherited: #52525b;`,
+    `      --api-vis-inherited-soft: rgba(113, 113, 122, 0.12);`,
+    `      --api-vis-override: #7e22ce;`,
+    `      --api-vis-override-soft: rgba(147, 51, 234, 0.11);`,
+    `      --api-vis-deprecated: #71717a;`,
+    `      --api-vis-deprecated-soft: rgba(113, 113, 122, 0.12);`,
+    `    }`,
+    `    html.dark,`,
+    `    html[data-mantine-color-scheme="dark"] {`,
+    `      --api-bg: var(--background, #0a0a0b);`,
+    `      --api-surface: var(--surface, #121214);`,
+    `      --api-surface-subtle: var(--surface-secondary, #18181b);`,
+    `      --api-border: var(--border, #27272a);`,
+    `      --api-text: var(--foreground, #f4f4f5);`,
+    `      --api-text-muted: var(--muted-foreground, #a1a1aa);`,
+    `      --api-accent: var(--accent, #48cd4a);`,
+    `      --api-accent-soft: var(--accent-soft, rgba(72, 205, 74, 0.16));`,
+    `      --api-type-class: #48cd4a;`,
+    `      --api-type-class-soft: rgba(74, 222, 128, 0.14);`,
+    `      --api-type-abstract: #2dd4bf;`,
+    `      --api-type-abstract-soft: rgba(45, 212, 191, 0.14);`,
+    `      --api-type-static: #60a5fa;`,
+    `      --api-type-static-soft: rgba(96, 165, 250, 0.14);`,
+    `      --api-type-singleton: #facc15;`,
+    `      --api-type-singleton-soft: rgba(250, 204, 21, 0.14);`,
+    `      --api-type-mixin: #c084fc;`,
+    `      --api-type-mixin-soft: rgba(192, 132, 252, 0.14);`,
+    `      --api-type-interface: #38bdf8;`,
+    `      --api-type-interface-soft: rgba(56, 189, 248, 0.14);`,
+    `      --api-type-theme: #fb7185;`,
+    `      --api-type-theme-soft: rgba(251, 113, 133, 0.14);`,
+    `      --api-vis-public: #4ade80;`,
+    `      --api-vis-public-soft: rgba(74, 222, 128, 0.14);`,
+    `      --api-vis-protected: #fbbf24;`,
+    `      --api-vis-protected-soft: rgba(251, 191, 36, 0.14);`,
+    `      --api-vis-private: #f87171;`,
+    `      --api-vis-private-soft: rgba(248, 113, 113, 0.14);`,
+    `      --api-vis-static: #60a5fa;`,
+    `      --api-vis-static-soft: rgba(96, 165, 250, 0.14);`,
+    `      --api-vis-inherited: #a1a1aa;`,
+    `      --api-vis-inherited-soft: rgba(161, 161, 170, 0.14);`,
+    `      --api-vis-override: #c084fc;`,
+    `      --api-vis-override-soft: rgba(192, 132, 252, 0.14);`,
+    `      --api-vis-deprecated: #71717a;`,
+    `      --api-vis-deprecated-soft: rgba(113, 113, 122, 0.16);`,
+    `    }`,
+    `    body {`,
+    `      margin: 0;`,
+    `      font-family: var(--ville-font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Inter", sans-serif);`,
+    `      background-color: var(--api-bg);`,
+    `      color: var(--api-text);`,
+    `    }`,
+    `    .ville-apiviewer-shell {`,
+    `      display: grid;`,
+    `      grid-template-rows: 3.5rem calc(100dvh - 3.5rem);`,
+    `      grid-template-columns: minmax(0, 1fr);`,
+    `      grid-template-areas: "header" "main";`,
+    `      height: 100dvh;`,
+    `      overflow: hidden;`,
+    `      background-color: var(--api-bg);`,
+    `    }`,
+    `    /* Full-bleed seamless header (removes nested toolbar border-radius & shadow artifacts) */`,
+    `    .ville-apiviewer-shell > header,`,
+    `    .ville-apiviewer-shell > .ville-appshell-header {`,
+    `      grid-area: header;`,
+    `      position: relative;`,
+    `      height: 3.5rem;`,
+    `      min-height: 3.5rem;`,
+    `      padding: 0;`,
+    `      margin: 0;`,
+    `      border-radius: 0 !important;`,
+    `      border-top: none;`,
+    `      border-left: none;`,
+    `      border-right: none;`,
+    `      border-bottom: 1px solid var(--api-border);`,
+    `      background-color: var(--api-surface);`,
+    `      box-shadow: none;`,
+    `      display: flex;`,
+    `      align-items: center;`,
+    `      overflow: hidden;`,
+    `    }`,
+    `    html[data-ville-theme="ville"] .ville-apiviewer-toolbar.ville-toolbar {`,
+    `      width: 100%;`,
+    `      height: 100%;`,
+    `      display: flex;`,
+    `      align-items: center;`,
+    `      justify-content: space-between;`,
+    `      padding: 0 1.25rem;`,
+    `      margin: 0;`,
+    `      background-color: transparent !important;`,
+    `      border: none !important;`,
+    `      border-radius: 0 !important;`,
+    `      box-shadow: none !important;`,
+    `    }`,
+    `    /* Draggable SplitPane (Left Package Tree + Right Class Viewer) */`,
+    `    .ville-apiviewer-splitpane {`,
+    `      width: 100%;`,
+    `      height: 100%;`,
+    `      min-height: 0;`,
+    `      overflow: hidden;`,
+    `    }`,
+    `    .ville-apiviewer-splitpane > .ville-splitpane-splitter {`,
+    `      width: 6px;`,
+    `      flex: 0 0 6px;`,
+    `      background-color: transparent;`,
+    `      border-left: 1px solid var(--api-border);`,
+    `      cursor: col-resize;`,
+    `      position: relative;`,
+    `      z-index: 5;`,
+    `      transition: background-color 140ms ease, border-color 140ms ease;`,
+    `    }`,
+    `    .ville-apiviewer-splitpane > .ville-splitpane-splitter:hover,`,
+    `    .ville-apiviewer-splitpane > .ville-splitpane-splitter:active {`,
+    `      background-color: var(--api-accent-soft);`,
+    `      border-left-color: var(--api-accent);`,
+    `    }`,
+    `    .ville-apiviewer-nav-pane {`,
+    `      height: 100%;`,
+    `      min-height: 0;`,
+    `      background-color: var(--api-bg);`,
+    `      overflow-y: auto;`,
+    `      overflow-x: hidden;`,
+    `    }`,
+    `    .ville-apiviewer-main-pane {`,
+    `      height: 100%;`,
+    `      min-height: 0;`,
+    `      background-color: var(--api-bg);`,
+    `      overflow-y: auto;`,
+    `      overflow-x: hidden;`,
+    `    }`,
+    `    .ville-apiviewer-sidebar {`,
+    `      padding: 0.85rem 0.75rem 1.5rem;`,
+    `      min-height: 100%;`,
+    `      box-sizing: border-box;`,
+    `      gap: 0.5rem !important;`,
+    `    }`,
+    `    .ville-apiviewer-section-header {`,
+    `      padding: 0.15rem 0.25rem 0.05rem 0.45rem;`,
+    `      min-height: 1.75rem;`,
+    `    }`,
+    `    .ville-apiviewer-section-label {`,
+    `      font-size: 0.73rem !important;`,
+    `      font-weight: 600;`,
+    `      text-transform: uppercase;`,
+    `      letter-spacing: 0.04em;`,
+    `      color: var(--api-text-muted) !important;`,
+    `      padding: 0;`,
+    `      margin: 0;`,
+    `    }`,
+    `    .ville-apiviewer-tree-actions {`,
+    `      flex-shrink: 0;`,
+    `      gap: 0.2rem !important;`,
+    `    }`,
+    `    .ville-apiviewer-tree-action-btn {`,
+    `      width: 1.6rem !important;`,
+    `      height: 1.6rem !important;`,
+    `      min-width: 1.6rem !important;`,
+    `      min-height: 1.6rem !important;`,
+    `      padding: 0 !important;`,
+    `      display: inline-flex !important;`,
+    `      align-items: center !important;`,
+    `      justify-content: center !important;`,
+    `      border-radius: 0.4rem !important;`,
+    `      color: var(--api-text-muted) !important;`,
+    `      background: transparent !important;`,
+    `      border: 1px solid transparent !important;`,
+    `      cursor: pointer;`,
+    `      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;`,
+    `    }`,
+    `    .ville-apiviewer-tree-action-btn:hover {`,
+    `      background-color: var(--api-accent-soft) !important;`,
+    `      color: var(--api-accent) !important;`,
+    `      border-color: color-mix(in oklab, var(--api-accent) 30%, transparent) !important;`,
+    `    }`,
+    `    html[data-ville-theme="ville"] ul.ville-tree.ville-apiviewer-nav-tree {`,
+    `      background-color: transparent !important;`,
+    `      border: none !important;`,
+    `      border-radius: 0 !important;`,
+    `      box-shadow: none !important;`,
+    `      list-style: none;`,
+    `      margin: 0;`,
+    `      padding: 0 !important;`,
+    `      outline: none;`,
+    `    }`,
+    `    .ville-apiviewer-nav-tree ul.ville-tree-subtree {`,
+    `      list-style: none;`,
+    `      margin: 0.1rem 0 0.2rem 0.9rem !important;`,
+    `      padding: 0 0 0 0.65rem !important;`,
+    `      border-left: 1px solid var(--api-border) !important;`,
+    `    }`,
+    `    .ville-apiviewer-nav-tree li.ville-tree-node {`,
+    `      margin: 0.1rem 0;`,
+    `      padding: 0;`,
+    `    }`,
+    `    .ville-apiviewer-nav-tree .ville-tree-label {`,
+    `      display: flex;`,
+    `      align-items: center;`,
+    `      gap: 0.55rem;`,
+    `      padding: 0.42rem 0.65rem !important;`,
+    `      border-radius: 0.45rem !important;`,
+    `      font-size: 0.85rem;`,
+    `      font-weight: 500;`,
+    `      color: var(--api-text-muted);`,
+    `      cursor: pointer;`,
+    `      user-select: none;`,
+    `      box-shadow: none !important;`,
+    `      transition: background-color 120ms ease, color 120ms ease;`,
+    `    }`,
+    `    .ville-apiviewer-nav-tree .ville-tree-label:hover {`,
+    `      background-color: color-mix(in oklab, var(--api-text) 6%, transparent) !important;`,
+    `      color: var(--api-text) !important;`,
+    `    }`,
+    `    html[data-ville-theme="ville"] .ville-apiviewer-nav-tree .ville-tree-label[data-selected="true"] {`,
+    `      background-color: var(--api-accent-soft) !important;`,
+    `      color: var(--api-accent) !important;`,
+    `      font-weight: 600;`,
+    `      box-shadow: none !important;`,
+    `    }`,
+    `    .ville-apiviewer-nav-tree .ville-tree-icon {`,
+    `      order: 1;`,
+    `      opacity: 0.8;`,
+    `      flex-shrink: 0;`,
+    `    }`,
+    `    .ville-apiviewer-nav-tree .ville-tree-text {`,
+    `      order: 2;`,
+    `      flex: 1 1 auto;`,
+    `      min-width: 0;`,
+    `      white-space: nowrap;`,
+    `      overflow: hidden;`,
+    `      text-overflow: ellipsis;`,
+    `    }`,
+    `    .ville-apiviewer-nav-tree .ville-tree-chevron {`,
+    `      order: 3;`,
+    `      margin-left: auto;`,
+    `      width: 1rem;`,
+    `      height: 1rem;`,
+    `      display: inline-flex;`,
+    `      align-items: center;`,
+    `      justify-content: center;`,
+    `      opacity: 0.65;`,
+    `      flex-shrink: 0;`,
+    `    }`,
+    `    .ville-apiviewer-nav-tree .ville-tree-chevron:empty {`,
+    `      display: none;`,
+    `    }`,
+    `    /* Main Documentation Content Area (hosts full-bleed SplitPane) */`,
+    `    .ville-apiviewer-shell > main,`,
+    `    .ville-apiviewer-shell > .ville-appshell-main {`,
+    `      grid-area: main;`,
+    `      height: 100%;`,
+    `      min-width: 0;`,
+    `      overflow: hidden;`,
+    `      padding: 0 !important;`,
+    `      background-color: var(--api-bg);`,
+    `    }`,
+    `    .ville-apiviewer-main {`,
+    `      padding: 1.5rem 2rem 3rem;`,
+    `      max-width: 1180px;`,
+    `      margin: 0 auto;`,
+    `      box-sizing: border-box;`,
+    `    }`,
+    `    .ville-apiviewer-card {`,
+    `      padding: 1.35rem 1.5rem;`,
+    `      background-color: var(--api-surface);`,
+    `      border: 1px solid var(--api-border);`,
+    `      border-radius: 0.75rem;`,
+    `      color: var(--api-text);`,
+    `      width: 100%;`,
+    `      min-width: 0;`,
+    `      max-width: 100%;`,
+    `      box-sizing: border-box;`,
+    `      overflow: hidden;`,
+    `    }`,
+    `    .ville-apiviewer-table-wrap {`,
+    `      width: 100%;`,
+    `      max-width: 100%;`,
+    `      overflow-x: auto;`,
+    `      -webkit-overflow-scrolling: touch;`,
+    `      margin-top: 0.5rem;`,
+    `    }`,
+    `    .ville-apiviewer-pkg-line {`,
+    `      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;`,
+    `      font-size: 0.8rem !important;`,
+    `      color: var(--api-text-muted) !important;`,
+    `      margin-bottom: 0.25rem;`,
+    `    }`,
+    `    .ville-apiviewer-class-link {`,
+    `      color: var(--api-accent) !important;`,
+    `      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;`,
+    `      font-size: 0.84rem;`,
+    `      font-weight: 600;`,
+    `      text-decoration: none;`,
+    `    }`,
+    `    .ville-apiviewer-class-link:hover {`,
+    `      text-decoration: underline;`,
+    `    }`,
+    `    .ville-apiviewer-code-block {`,
+    `      background-color: #111114;`,
+    `      color: #e4e4e7;`,
+    `      border: 1px solid var(--api-border);`,
+    `      padding: 0.9rem 1rem;`,
+    `      border-radius: 0.55rem;`,
+    `      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;`,
+    `      font-size: 0.82rem;`,
+    `      overflow-x: auto;`,
+    `      margin: 0;`,
+    `    }`,
+    `    .ville-apiviewer-sig-bar {`,
+    `      display: block;`,
+    `      padding: 0.55rem 0.8rem;`,
+    `      background-color: var(--api-surface-subtle);`,
+    `      border: 1px solid var(--api-border);`,
+    `      border-radius: 0.5rem;`,
+    `      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;`,
+    `      font-size: 0.86rem;`,
+    `      font-weight: 600;`,
+    `      color: var(--api-text);`,
+    `      margin: 0.5rem 0;`,
+    `    }`,
+    `    /* Semantic Type & Visibility Pill Badges */`,
+    `    .ville-apiviewer-type-badge,`,
+    `    .ville-apiviewer-vis-badge {`,
+    `      font-weight: 600 !important;`,
+    `      border: 1px solid transparent !important;`,
+    `    }`,
+    `    .ville-apiviewer-type-badge--class { color: var(--api-type-class) !important; background-color: var(--api-type-class-soft) !important; border-color: color-mix(in oklab, var(--api-type-class) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-type-badge--abstract { color: var(--api-type-abstract) !important; background-color: var(--api-type-abstract-soft) !important; border-color: color-mix(in oklab, var(--api-type-abstract) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-type-badge--static { color: var(--api-type-static) !important; background-color: var(--api-type-static-soft) !important; border-color: color-mix(in oklab, var(--api-type-static) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-type-badge--singleton { color: var(--api-type-singleton) !important; background-color: var(--api-type-singleton-soft) !important; border-color: color-mix(in oklab, var(--api-type-singleton) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-type-badge--mixin { color: var(--api-type-mixin) !important; background-color: var(--api-type-mixin-soft) !important; border-color: color-mix(in oklab, var(--api-type-mixin) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-type-badge--interface { color: var(--api-type-interface) !important; background-color: var(--api-type-interface-soft) !important; border-color: color-mix(in oklab, var(--api-type-interface) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-type-badge--theme { color: var(--api-type-theme) !important; background-color: var(--api-type-theme-soft) !important; border-color: color-mix(in oklab, var(--api-type-theme) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-badge-public { color: var(--api-vis-public) !important; background-color: var(--api-vis-public-soft) !important; border-color: color-mix(in oklab, var(--api-vis-public) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-badge-protected { color: var(--api-vis-protected) !important; background-color: var(--api-vis-protected-soft) !important; border-color: color-mix(in oklab, var(--api-vis-protected) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-badge-private { color: var(--api-vis-private) !important; background-color: var(--api-vis-private-soft) !important; border-color: color-mix(in oklab, var(--api-vis-private) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-badge-static { color: var(--api-vis-static) !important; background-color: var(--api-vis-static-soft) !important; border-color: color-mix(in oklab, var(--api-vis-static) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-badge-inherited { color: var(--api-vis-inherited) !important; background-color: var(--api-vis-inherited-soft) !important; border-color: color-mix(in oklab, var(--api-vis-inherited) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-badge-override { color: var(--api-vis-override) !important; background-color: var(--api-vis-override-soft) !important; border-color: color-mix(in oklab, var(--api-vis-override) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-badge-deprecated { color: var(--api-vis-deprecated) !important; background-color: var(--api-vis-deprecated-soft) !important; border-color: color-mix(in oklab, var(--api-vis-deprecated) 28%, transparent) !important; text-decoration: line-through; }`,
+    `    .ville-apiviewer-method-card {`,
+    `      padding: 0.8rem 1rem;`,
+    `      border: 1px solid var(--api-border);`,
+    `      border-left: 3px solid var(--api-vis-public);`,
+    `      border-radius: 0.55rem;`,
+    `      background-color: var(--api-surface);`,
+    `    }`,
+    `    .ville-apiviewer-method-card--protected {`,
+    `      border-left-color: var(--api-vis-protected);`,
+    `    }`,
+    `    .ville-apiviewer-method-card--private {`,
+    `      border-left-color: var(--api-vis-private);`,
+    `    }`,
+    `    .ville-apiviewer-method-inherited {`,
+    `      background-color: var(--api-surface-subtle);`,
+    `    }`,
+    `    .ville-apiviewer-method-deprecated {`,
+    `      opacity: 0.72;`,
+    `    }`,
+    `    .ville-apiviewer-method-deprecated .ville-apiviewer-method-sig {`,
+    `      text-decoration: line-through;`,
+    `      color: var(--api-vis-deprecated);`,
+    `    }`,
+    `    .ville-apiviewer-method-sig {`,
+    `      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;`,
+    `      font-size: 0.86rem;`,
+    `      font-weight: 700;`,
+    `      color: var(--api-text);`,
+    `    }`,
+    `    .ville-apiviewer-method-desc {`,
+    `      font-size: 0.84rem !important;`,
+    `      margin: 0.35rem 0 0 0 !important;`,
+    `      color: var(--api-text-muted) !important;`,
+    `    }`,
+    `    /* Readable JSDoc Markdown Prose (fills card width cleanly) */`,
+    `    .ville-apiviewer-prose {`,
+    `      width: 100%;`,
+    `      max-width: 100%;`,
+    `      font-size: 0.91rem;`,
+    `      line-height: 1.65;`,
+    `      color: var(--api-text-muted);`,
+    `      margin-top: 0.75rem;`,
+    `    }`,
+    `    .ville-apiviewer-prose--compact {`,
+    `      font-size: 0.85rem;`,
+    `      line-height: 1.55;`,
+    `      margin-top: 0.45rem;`,
+    `    }`,
+    `    .ville-apiviewer-prose p {`,
+    `      margin: 0.55rem 0;`,
+    `    }`,
+    `    .ville-apiviewer-prose p:first-child {`,
+    `      margin-top: 0;`,
+    `    }`,
+    `    .ville-apiviewer-prose p:last-child {`,
+    `      margin-bottom: 0;`,
+    `    }`,
+    `    .ville-apiviewer-prose strong {`,
+    `      color: var(--api-text);`,
+    `      font-weight: 600;`,
+    `    }`,
+    `    .ville-apiviewer-prose ul,`,
+    `    .ville-apiviewer-prose ol {`,
+    `      margin: 0.5rem 0 0.65rem 0;`,
+    `      padding-left: 1.4rem;`,
+    `    }`,
+    `    .ville-apiviewer-prose li {`,
+    `      margin: 0.32rem 0;`,
+    `    }`,
+    `    .ville-apiviewer-inline-code {`,
+    `      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;`,
+    `      font-size: 0.83em;`,
+    `      padding: 0.1rem 0.38rem;`,
+    `      border-radius: 0.3rem;`,
+    `      background-color: var(--api-surface-subtle);`,
+    `      border: 1px solid var(--api-border);`,
+    `      color: var(--api-text);`,
+    `      word-break: break-word;`,
+    `    }`,
+    `    table {`,
+    `      width: 100%;`,
+    `      border-collapse: collapse;`,
+    `      font-size: 0.84rem;`,
+    `      margin-top: 0;`,
+    `      color: var(--api-text);`,
+    `      table-layout: auto;`,
+    `    }`,
+    `    th, td {`,
+    `      text-align: left;`,
+    `      padding: 0.55rem 0.75rem;`,
+    `      border-bottom: 1px solid var(--api-border);`,
+    `      vertical-align: top;`,
+    `      white-space: normal !important;`,
+    `      word-break: break-word;`,
+    `      overflow-wrap: anywhere;`,
+    `    }`,
+    `    th {`,
+    `      font-weight: 600;`,
+    `      background-color: var(--api-accent-soft);`,
+    `      color: var(--api-text);`,
+    `    }`,
+    `    /* API Viewer Key & Legend Modal */`,
+    `    dialog.ville-apiviewer-legend-modal {`,
+    `      background-color: var(--api-surface);`,
+    `      color: var(--api-text);`,
+    `      border: 1px solid var(--api-border);`,
+    `      border-radius: 0.85rem;`,
+    `      padding: 1.25rem 1.5rem 1.5rem;`,
+    `      max-width: 760px;`,
+    `      width: min(92vw, 760px);`,
+    `      max-height: 85dvh;`,
+    `      overflow-y: auto;`,
+    `      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);`,
+    `    }`,
+    `    dialog.ville-apiviewer-legend-modal::backdrop {`,
+    `      background-color: rgba(0, 0, 0, 0.45);`,
+    `      backdrop-filter: blur(2px);`,
+    `    }`,
+    `    .ville-apiviewer-legend-body {`,
+    `      display: flex;`,
+    `      flex-direction: column;`,
+    `      gap: 1.25rem;`,
+    `      margin-top: 0.5rem;`,
+    `    }`,
+    `    .ville-apiviewer-legend-heading {`,
+    `      margin: 0 0 0.65rem 0;`,
+    `      font-size: 0.78rem;`,
+    `      font-weight: 700;`,
+    `      text-transform: uppercase;`,
+    `      letter-spacing: 0.05em;`,
+    `      color: var(--api-text-muted);`,
+    `    }`,
+    `    .ville-apiviewer-legend-grid {`,
+    `      display: grid;`,
+    `      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));`,
+    `      gap: 0.6rem;`,
+    `    }`,
+    `    .ville-apiviewer-legend-item {`,
+    `      padding: 0.65rem 0.8rem;`,
+    `      border: 1px solid var(--api-border);`,
+    `      border-radius: 0.55rem;`,
+    `      background-color: var(--api-bg);`,
+    `    }`,
+    `    .ville-apiviewer-legend-head {`,
+    `      display: flex;`,
+    `      align-items: center;`,
+    `      gap: 0.5rem;`,
+    `      margin-bottom: 0.3rem;`,
+    `    }`,
+    `    .ville-apiviewer-legend-icon {`,
+    `      display: inline-flex;`,
+    `      align-items: center;`,
+    `      justify-content: center;`,
+    `      flex-shrink: 0;`,
+    `    }`,
+    `    .ville-apiviewer-legend-pill {`,
+    `      display: inline-flex;`,
+    `      align-items: center;`,
+    `      font-size: 0.75rem;`,
+    `      line-height: 1.2;`,
+    `      padding: 0.16rem 0.5rem;`,
+    `      border-radius: 999px;`,
+    `    }`,
+    `    .ville-apiviewer-legend-desc {`,
+    `      margin: 0;`,
+    `      font-size: 0.82rem;`,
+    `      line-height: 1.45;`,
+    `      color: var(--api-text-muted);`,
+    `    }`,
+    `  </style>`,
+    `</head>`,
+    `<body>`,
+    `  <div id="ville-apiviewer-root"></div>`,
+    `  <script src="./apiviewer.bundle.js"></script>`,
+    `</body>`,
+    `</html>`,
+    ``
+  ].join("\n");
+
+  fs.writeFileSync(path.join(DIST_DIR, "index.html"), indexHtml, "utf8");
+  fs.writeFileSync(path.join(DIST_DIR, ".nojekyll"), "", "utf8");
+
+  console.log(
+    `✅ [Ville UI API Viewer — Iteration 1] Indexed ${indexPayload.totalClasses} Path B classes/mixins/interfaces/themes -> dist/apidata/api-index.json`
+  );
+  console.log(
+    `✅ [Ville UI API Viewer — Iteration 1] Emitted ville-themed apiviewer.bundle.js, assets/villeui.css & index.html in ${DIST_DIR}`
+  );
+
+  return indexPayload;
+}
+
+if (require.main === module) {
+  buildApiViewer();
+}
+
+module.exports = { buildApiViewer };

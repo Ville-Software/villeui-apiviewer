@@ -1,0 +1,17 @@
+{
+  "name": "@villesoftware/villeui-apiviewer",
+  "version": "1.0.0",
+  "description": "Ville UI v1.0.0 (Guadalupe — Iteration 1) Classic Qooxdoo-Style API Viewer built 100% with Ville UI widgets and the Flagship Green 'ville' theme across all 237 Path B classes, mixins, and interfaces.",
+  "license": "MIT",
+  "author": "Chris Eskew (sqville / Ville Software)",
+  "repository": {
+    "type": "git",
+    "url": "github:Ville-Software/villeui-apiviewer"
+  },
+  "scripts": {
+    "build": "node tools/build-apiviewer.js",
+    "test": "node tools/test-apiviewer.js",
+    "test:api": "node tools/build-apiviewer.js && node tools/test-apiviewer.js",
+    "serve": "node tools/serve-dist.js 8090"
+  }
+}

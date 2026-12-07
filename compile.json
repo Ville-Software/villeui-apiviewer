@@ -1,0 +1,32 @@
+{
+  "$schema": "compile-schema.json",
+  "targets": [
+    {
+      "type": "source",
+      "outputPath": "dist",
+      "bundle": {
+        "include": ["ville.*", "villeapiviewer.*"]
+      },
+      "exclude": []
+    }
+  ],
+  "defaultTarget": "source",
+  "locales": ["en"],
+  "environment": {
+    "qx.dynlocale": false,
+    "qx.dyntheme": false,
+    "ville.cssLayout": true,
+    "ville.cssEngine": "ville",
+    "ville.kernel.qxAliases": true
+  },
+  "applications": [
+    {
+      "class": "villeapiviewer.Application",
+      "theme": "ville.theme.ville.Theme",
+      "name": "villeapiviewer",
+      "title": "Ville UI v1.0.0 API Viewer — 237 Classes (ville Theme)",
+      "default": true
+    }
+  ],
+  "libraries": ["../ville", "."]
+}

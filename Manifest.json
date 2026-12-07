@@ -1,0 +1,22 @@
+{
+  "info": {
+    "name": "villeui-apiviewer",
+    "summary": "Ville UI v1.0.0 Classic Qooxdoo-Style API Viewer (Iteration 1 — ville Theme)",
+    "description": "Interactive API reference viewer built 100% with Ville UI widgets and the Flagship Green ville theme for Friends & Family evaluation and Qooxdoo Community outreach.",
+    "license": "MIT",
+    "authors": [
+      {
+        "name": "Chris Eskew (sqville)",
+        "email": "sqville@gmail.com"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "provides": {
+    "namespace": "villeapiviewer",
+    "encoding": "utf-8",
+    "class": "source/class",
+    "resource": "source/resource",
+    "type": "application"
+  }
+}
