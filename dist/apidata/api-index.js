@@ -2,7 +2,7 @@ globalThis.__VILLE_API_INDEX__ = {
   "version": "1.0.0",
   "release": "Guadalupe",
   "theme": "ville",
-  "totalClasses": 237,
+  "totalClasses": 269,
   "classes": {
     "ville.core.Router": {
       "name": "ville.core.Router",
@@ -24631,9 +24631,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "extends": "ville.ui.form.renderer.Abstract",
       "include": [],
       "implement": [],
-      "childClasses": [
-        "ville.ui.form.renderer.TestRenderer"
-      ],
+      "childClasses": [],
       "mixedInto": [],
       "implementedBy": [],
       "qxEquivalent": null,
@@ -24643,120 +24641,6 @@ globalThis.__VILLE_API_INDEX__ = {
       "properties": [],
       "events": [],
       "methods": [],
-      "statics": []
-    },
-    "ville.ui.form.renderer.TestRenderer": {
-      "name": "ville.ui.form.renderer.TestRenderer",
-      "shortName": "TestRenderer",
-      "packageName": "ville.ui.form.renderer",
-      "type": "class",
-      "classType": null,
-      "sourcePath": "source/class/ville/ui/form/renderer/TestRenderer.js",
-      "description": "Mode 3 Test Form Renderer (`ville.ui.form.renderer.TestRenderer`).\n\nRenders the collected `ville.ui.form.Form` items and buttons into the target\nsemantic HTML structure:\n```html\n<form>\n  <section>\n    <h2>Welcome</h2>\n    <fieldset>\n      <legend>Mock Login</legend>\n      <label>Username <input type=\"text\" /></label>\n      <label>Password <input type=\"password\" /></label>\n    </fieldset>\n  </section>\n  <section>\n    <button />\n  </section>\n</form>\n```",
-      "examples": [],
-      "extends": "ville.ui.form.renderer.AbstractVStackRenderer",
-      "include": [],
-      "implement": [],
-      "childClasses": [],
-      "mixedInto": [],
-      "implementedBy": [],
-      "qxEquivalent": null,
-      "appearanceSelector": null,
-      "semanticTag": null,
-      "construct": {
-        "description": "",
-        "params": [
-          {
-            "name": "form",
-            "type": "ville.ui.form.Form",
-            "optional": false,
-            "defaultValue": null,
-            "description": "The form to render."
-          }
-        ]
-      },
-      "properties": [],
-      "events": [],
-      "methods": [
-        {
-          "name": "_onFormChange",
-          "visibility": "protected",
-          "params": [],
-          "returnType": "void",
-          "description": "",
-          "isDeprecated": false,
-          "isOverride": true
-        },
-        {
-          "name": "addItems",
-          "visibility": "public",
-          "params": [
-            {
-              "name": "items",
-              "type": "ville.ui.core.Widget[]",
-              "optional": false,
-              "defaultValue": null,
-              "description": "An array of form items to render."
-            },
-            {
-              "name": "names",
-              "type": "string[]",
-              "optional": false,
-              "defaultValue": null,
-              "description": "An array of names for the form items."
-            },
-            {
-              "name": "title",
-              "type": "string|null",
-              "optional": true,
-              "defaultValue": null,
-              "description": "Optional title of the group you are adding."
-            },
-            {
-              "name": "itemsOptions",
-              "type": "Array<Object>|null",
-              "optional": true,
-              "defaultValue": null,
-              "description": "Optional item options array."
-            },
-            {
-              "name": "headerOptions",
-              "type": "Object|null",
-              "optional": true,
-              "defaultValue": null,
-              "description": "Optional group header options."
-            }
-          ],
-          "returnType": "void",
-          "description": "Add a group of form items with the corresponding names. The names are\ndisplayed as labels inside a `<section>` and `<fieldset>`.",
-          "isDeprecated": false,
-          "isOverride": false
-        },
-        {
-          "name": "addButton",
-          "visibility": "public",
-          "params": [
-            {
-              "name": "button",
-              "type": "ville.ui.form.Button",
-              "optional": false,
-              "defaultValue": null,
-              "description": "The button to add."
-            },
-            {
-              "name": "options",
-              "type": "Object|null",
-              "optional": true,
-              "defaultValue": null,
-              "description": "Optional button options."
-            }
-          ],
-          "returnType": "void",
-          "description": "Adds a button to the form renderer inside a `<section>`.",
-          "isDeprecated": false,
-          "isOverride": false
-        }
-      ],
       "statics": []
     },
     "ville.ui.icon.Default": {
@@ -41497,6 +41381,1300 @@ globalThis.__VILLE_API_INDEX__ = {
         }
       ],
       "statics": []
+    },
+    "ville.Bootstrap": {
+      "name": "ville.Bootstrap",
+      "shortName": "Bootstrap",
+      "packageName": "ville",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Low-level class and bootstrap registry provided by `ville-kernel.js`. Supports `define()`, `extendClass()`, `getByName()`, and runtime class introspection before full OOP initialization.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.Bootstrap",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": [
+        {
+          "name": "define",
+          "kind": "method",
+          "params": [
+            "name",
+            "config"
+          ]
+        },
+        {
+          "name": "getByName",
+          "kind": "method",
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "getClass",
+          "kind": "method",
+          "params": [
+            "value"
+          ]
+        }
+      ]
+    },
+    "ville.Class": {
+      "name": "ville.Class",
+      "shortName": "Class",
+      "packageName": "ville",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Core OOP class definition engine provided by `ville-kernel.js`. Implements `define(name, config)` with single inheritance (`extend`), `include` (mixins), `implement` (interfaces), `properties`, `events`, `statics`, `members`, `construct`, `destruct`, and `defer`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.Class",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": [
+        {
+          "name": "define",
+          "kind": "method",
+          "params": [
+            "name",
+            "config"
+          ]
+        },
+        {
+          "name": "getByName",
+          "kind": "method",
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "isDefined",
+          "kind": "method",
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "isSubClassOf",
+          "kind": "method",
+          "params": [
+            "clazz",
+            "superClass"
+          ]
+        },
+        {
+          "name": "include",
+          "kind": "method",
+          "params": [
+            "clazz",
+            "mixin"
+          ]
+        },
+        {
+          "name": "patch",
+          "kind": "method",
+          "params": [
+            "clazz",
+            "mixin"
+          ]
+        },
+        {
+          "name": "hasInterface",
+          "kind": "method",
+          "params": [
+            "clazz",
+            "iface"
+          ]
+        },
+        {
+          "name": "hasMixin",
+          "kind": "method",
+          "params": [
+            "clazz",
+            "mixin"
+          ]
+        }
+      ]
+    },
+    "ville.Mixin": {
+      "name": "ville.Mixin",
+      "shortName": "Mixin",
+      "packageName": "ville",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Core reusable trait engine provided by `ville-kernel.js`. Defines composable `properties`, `events`, and `members` mixed into classes via `include`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.Mixin",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": [
+        {
+          "name": "define",
+          "kind": "method",
+          "params": [
+            "name",
+            "config"
+          ]
+        },
+        {
+          "name": "getByName",
+          "kind": "method",
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "isDefined",
+          "kind": "method",
+          "params": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "ville.Interface": {
+      "name": "ville.Interface",
+      "shortName": "Interface",
+      "packageName": "ville",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Core interface contract engine provided by `ville-kernel.js`. Declares required `properties`, `events`, and `members` enforced when a class declares `implement`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.Interface",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": [
+        {
+          "name": "define",
+          "kind": "method",
+          "params": [
+            "name",
+            "config"
+          ]
+        },
+        {
+          "name": "getByName",
+          "kind": "method",
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "isDefined",
+          "kind": "method",
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "assert",
+          "kind": "method",
+          "params": [
+            "clazz",
+            "iface"
+          ]
+        }
+      ]
+    },
+    "ville.Theme": {
+      "name": "ville.Theme",
+      "shortName": "Theme",
+      "packageName": "ville",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Core theme definition registry provided by `ville-kernel.js`. Registers meta, color, font, decoration, and appearance themes for dynamic runtime switching.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.Theme",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": [
+        {
+          "name": "define",
+          "kind": "method",
+          "params": [
+            "name",
+            "config"
+          ]
+        },
+        {
+          "name": "getByName",
+          "kind": "method",
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "isDefined",
+          "kind": "method",
+          "params": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "ville.core.Object": {
+      "name": "ville.core.Object",
+      "shortName": "Object",
+      "packageName": "ville.core",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Root base class for all Ville UI objects and widgets in `ville-kernel.js`. Provides hash code identity, property `get()`/`set()`/`reset()`, event listeners (`addListener`, `removeListener`, `fireDataEvent`), single-value data binding (`bind`), and deterministic `dispose()` lifecycle management.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [
+        "ville.core.Router",
+        "ville.core.WorkerClient",
+        "ville.data.Array",
+        "ville.data.DuckDBService",
+        "ville.data.controller.Form",
+        "ville.data.controller.List",
+        "ville.data.controller.Object",
+        "ville.data.controller.Tree",
+        "ville.data.marshal.Json",
+        "ville.data.store.Fetch",
+        "ville.html.Node",
+        "ville.io.Transport",
+        "ville.locale.Manager",
+        "ville.native.Element",
+        "ville.ui.application.AbstractGui",
+        "ville.ui.command.Command",
+        "ville.ui.command.Group",
+        "ville.ui.command.GroupManager",
+        "ville.ui.core.Widget",
+        "ville.ui.form.Form",
+        "ville.ui.form.ListItem",
+        "ville.ui.form.RadioGroup",
+        "ville.ui.form.Validator",
+        "ville.ui.layout.Abstract",
+        "ville.ui.overlay.Notification",
+        "ville.ui.table.celleditor.AbstractField",
+        "ville.ui.table.celleditor.CheckBox",
+        "ville.ui.table.celleditor.ComboBox",
+        "ville.ui.table.celleditor.Dynamic",
+        "ville.ui.table.celleditor.SelectBox",
+        "ville.ui.table.cellrenderer.Abstract",
+        "ville.ui.table.columnmodel.Basic",
+        "ville.ui.table.columnmodel.resizebehavior.Abstract",
+        "ville.ui.table.headerrenderer.Default",
+        "ville.ui.table.model.Remote",
+        "ville.ui.table.model.Simple",
+        "ville.ui.table.selection.Model",
+        "ville.ui.theme.manager.Meta",
+        "ville.ui.tree.TreeFolder"
+      ],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.core.Object",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [
+        {
+          "name": "set",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "mapOrKey",
+              "type": "Object|string"
+            },
+            {
+              "name": "value",
+              "type": "any",
+              "optional": true
+            }
+          ],
+          "returnType": "this",
+          "description": "Sets one or more property values."
+        },
+        {
+          "name": "get",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "prop",
+              "type": "string"
+            }
+          ],
+          "returnType": "any",
+          "description": "Returns the current value of a declared property."
+        },
+        {
+          "name": "reset",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "prop",
+              "type": "string"
+            }
+          ],
+          "returnType": "void",
+          "description": "Resets a property back to its init value."
+        },
+        {
+          "name": "addListener",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "type",
+              "type": "string"
+            },
+            {
+              "name": "listener",
+              "type": "Function"
+            },
+            {
+              "name": "self",
+              "type": "Object",
+              "optional": true
+            }
+          ],
+          "returnType": "string",
+          "description": "Registers an event listener and returns its listener ID."
+        },
+        {
+          "name": "addListenerOnce",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "type",
+              "type": "string"
+            },
+            {
+              "name": "listener",
+              "type": "Function"
+            },
+            {
+              "name": "self",
+              "type": "Object",
+              "optional": true
+            }
+          ],
+          "returnType": "string",
+          "description": "Registers a one-time event listener."
+        },
+        {
+          "name": "removeListener",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "type",
+              "type": "string"
+            },
+            {
+              "name": "listener",
+              "type": "Function"
+            },
+            {
+              "name": "self",
+              "type": "Object",
+              "optional": true
+            }
+          ],
+          "returnType": "boolean",
+          "description": "Removes a registered event listener."
+        },
+        {
+          "name": "fireEvent",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "type",
+              "type": "string"
+            }
+          ],
+          "returnType": "boolean",
+          "description": "Dispatches a simple event."
+        },
+        {
+          "name": "fireDataEvent",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "type",
+              "type": "string"
+            },
+            {
+              "name": "data",
+              "type": "any"
+            },
+            {
+              "name": "oldData",
+              "type": "any",
+              "optional": true
+            }
+          ],
+          "returnType": "boolean",
+          "description": "Dispatches a data event with payload."
+        },
+        {
+          "name": "bind",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "sourcePropertyChain",
+              "type": "string"
+            },
+            {
+              "name": "targetObject",
+              "type": "ville.core.Object"
+            },
+            {
+              "name": "targetProperty",
+              "type": "string"
+            },
+            {
+              "name": "options",
+              "type": "Object",
+              "optional": true
+            }
+          ],
+          "returnType": "string",
+          "description": "Binds a source property path to a target object's property."
+        },
+        {
+          "name": "toHashCode",
+          "visibility": "public",
+          "params": [],
+          "returnType": "string",
+          "description": "Returns the unique runtime hash code for this instance."
+        },
+        {
+          "name": "isDisposed",
+          "visibility": "public",
+          "params": [],
+          "returnType": "boolean",
+          "description": "Returns true if this instance has been disposed."
+        },
+        {
+          "name": "dispose",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Disposes the object, cleans up listeners/bindings, and invokes destruct."
+        }
+      ],
+      "statics": []
+    },
+    "ville.core.ObjectRegistry": {
+      "name": "ville.core.ObjectRegistry",
+      "shortName": "ObjectRegistry",
+      "packageName": "ville.core",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Central hash-code registry for active `ville.core.Object` instances in `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.core.ObjectRegistry",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": [
+        {
+          "name": "register",
+          "kind": "method",
+          "params": [
+            "obj"
+          ]
+        },
+        {
+          "name": "unregister",
+          "kind": "method",
+          "params": [
+            "obj"
+          ]
+        },
+        {
+          "name": "fromHashCode",
+          "kind": "method",
+          "params": [
+            "hash"
+          ]
+        },
+        {
+          "name": "toHashCode",
+          "kind": "method",
+          "params": [
+            "obj"
+          ]
+        }
+      ]
+    },
+    "ville.core.Property": {
+      "name": "ville.core.Property",
+      "shortName": "Property",
+      "packageName": "ville.core",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Runtime property engine in `ville-kernel.js` that synthesizes `get*`, `set*`, `reset*`, `init*`, `is*`, and `toggle*` accessors, type checking, `apply` hooks, and change events.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.core.Property",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": [
+        {
+          "name": "attachMethods",
+          "kind": "method",
+          "params": [
+            "clazz",
+            "name",
+            "config"
+          ]
+        },
+        {
+          "name": "executeOptimizedGetter",
+          "kind": "method",
+          "params": [
+            "instance",
+            "clazz",
+            "name"
+          ]
+        },
+        {
+          "name": "executeOptimizedSetter",
+          "kind": "method",
+          "params": [
+            "instance",
+            "clazz",
+            "name",
+            "args"
+          ]
+        }
+      ]
+    },
+    "ville.core.MEvent": {
+      "name": "ville.core.MEvent",
+      "shortName": "MEvent",
+      "packageName": "ville.core",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Core event-dispatching mixin baked into `ville.core.Object` inside `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.core.MEvent",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.core.Environment": {
+      "name": "ville.core.Environment",
+      "shortName": "Environment",
+      "packageName": "ville.core",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Feature-detection and runtime environment flag store in `ville-kernel.js` (`get`, `add`, `select`).",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.core.Environment",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": [
+        {
+          "name": "get",
+          "kind": "method",
+          "params": [
+            "key"
+          ]
+        },
+        {
+          "name": "add",
+          "kind": "method",
+          "params": [
+            "key",
+            "check"
+          ]
+        },
+        {
+          "name": "select",
+          "kind": "method",
+          "params": [
+            "key",
+            "values"
+          ]
+        }
+      ]
+    },
+    "ville.core.Assert": {
+      "name": "ville.core.Assert",
+      "shortName": "Assert",
+      "packageName": "ville.core",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Runtime assertion helpers (`assert`, `assertTrue`, `assertEquals`, `assertString`, `assertFunction`, `assertObject`, etc.) provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.core.Assert",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.core.Init": {
+      "name": "ville.core.Init",
+      "shortName": "Init",
+      "packageName": "ville.core",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Application lifecycle singleton holder in `ville-kernel.js` providing `getApplication()` and `setApplication()`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.core.Init",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.core.IDisposable": {
+      "name": "ville.core.IDisposable",
+      "shortName": "IDisposable",
+      "packageName": "ville.core",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Core disposable contract (`dispose()`, `isDisposed()`) defined in `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [
+        "ville.html.Node",
+        "ville.ui.command.Command",
+        "ville.ui.core.Widget"
+      ],
+      "qxEquivalent": "qx.core.IDisposable",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.data.MBinding": {
+      "name": "ville.data.MBinding",
+      "shortName": "MBinding",
+      "packageName": "ville.data",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Single-value data binding mixin (`bind`, `removeBinding`, `removeAllBindings`) included on `ville.core.Object` in `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.data.MBinding",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.data.SingleValueBinding": {
+      "name": "ville.data.SingleValueBinding",
+      "shortName": "SingleValueBinding",
+      "packageName": "ville.data",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Reactive property-chain binding engine in `ville-kernel.js` supporting nested paths, converters, and automatic listener teardown.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.data.SingleValueBinding",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": [
+        {
+          "name": "bind",
+          "kind": "method",
+          "params": [
+            "source",
+            "sourcePath",
+            "target",
+            "targetPath",
+            "options"
+          ]
+        },
+        {
+          "name": "removeBindingFromObject",
+          "kind": "method",
+          "params": [
+            "source",
+            "id"
+          ]
+        },
+        {
+          "name": "removeAllBindingsForObject",
+          "kind": "method",
+          "params": [
+            "obj"
+          ]
+        }
+      ]
+    },
+    "ville.data.Array": {
+      "name": "ville.data.Array",
+      "shortName": "Array",
+      "packageName": "ville.data",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Observable array data structure in `ville-kernel.js` firing `change` and `changeLength` events for reactive lists, tables, and controllers.",
+      "examples": [],
+      "extends": "ville.core.Object",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.data.Array",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.data.IListData": {
+      "name": "ville.data.IListData",
+      "shortName": "IListData",
+      "packageName": "ville.data",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Core observable list interface implemented by `ville.data.Array` in `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.data.IListData",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.io.PartLoader": {
+      "name": "ville.io.PartLoader",
+      "shortName": "PartLoader",
+      "packageName": "ville.io",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Lightweight part-loading compatibility shim provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.io.PartLoader",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.theme.manager.Appearance": {
+      "name": "ville.theme.manager.Appearance",
+      "shortName": "Appearance",
+      "packageName": "ville.theme.manager",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Runtime appearance resolver singleton in `ville-kernel.js` bridging widget appearance IDs and states to theme styles.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.theme.manager.Appearance",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.util.AliasManager": {
+      "name": "ville.util.AliasManager",
+      "shortName": "AliasManager",
+      "packageName": "ville.util",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Resource alias resolver singleton provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.util.AliasManager",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.util.ResourceManager": {
+      "name": "ville.util.ResourceManager",
+      "shortName": "ResourceManager",
+      "packageName": "ville.util",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Asset/resource URI lookup singleton provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.util.ResourceManager",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.util.DeferredCall": {
+      "name": "ville.util.DeferredCall",
+      "shortName": "DeferredCall",
+      "packageName": "ville.util",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Microtask/frame-coalesced deferred callback scheduler provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.util.DeferredCall",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.util.PropertyUtil": {
+      "name": "ville.util.PropertyUtil",
+      "shortName": "PropertyUtil",
+      "packageName": "ville.util",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Property introspection utilities (`getProperties`, `getAllProperties`, `getInitValue`) provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.util.PropertyUtil",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.util.OOUtil": {
+      "name": "ville.util.OOUtil",
+      "shortName": "OOUtil",
+      "packageName": "ville.util",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Object-oriented reflection utilities (`getPropertyDefinition`, `hasInterface`, `hasMixin`, `supportsEvent`) provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.util.OOUtil",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.util.Delegate": {
+      "name": "ville.util.Delegate",
+      "shortName": "Delegate",
+      "packageName": "ville.util",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Delegate helper utility (`getMethod`, `containsMethod`) provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.util.Delegate",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.util.DisposeUtil": {
+      "name": "ville.util.DisposeUtil",
+      "shortName": "DisposeUtil",
+      "packageName": "ville.util",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Batch disposal utilities (`disposeArray`, `disposeMap`, `disposeObjects`, `destroyContainer`) provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.util.DisposeUtil",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.application.IApplication": {
+      "name": "ville.application.IApplication",
+      "shortName": "IApplication",
+      "packageName": "ville.application",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Application lifecycle contract (`main()`, `finalize()`, `close()`, `terminate()`) defined in `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [
+        "ville.ui.application.AbstractGui"
+      ],
+      "qxEquivalent": "qx.application.IApplication",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.lang.Array": {
+      "name": "ville.lang.Array",
+      "shortName": "Array",
+      "packageName": "ville.lang",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Array helper utilities (`clone`, `contains`, `remove`, `insertAt`, `equals`, `unique`) provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.lang.Array",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.lang.Number": {
+      "name": "ville.lang.Number",
+      "shortName": "Number",
+      "packageName": "ville.lang",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Numeric helper utilities (`isInRange`, `limit`) provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.lang.Number",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.lang.Object": {
+      "name": "ville.lang.Object",
+      "shortName": "Object",
+      "packageName": "ville.lang",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Plain-object helper utilities (`clone`, `mergeWith`, `isEmpty`, `getKeys`, `getValues`) provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.lang.Object",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.lang.Type": {
+      "name": "ville.lang.Type",
+      "shortName": "Type",
+      "packageName": "ville.lang",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Runtime type-checking utilities (`getClass`, `isString`, `isArray`, `isObject`, `isFunction`, `isBoolean`, `isNumber`) provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.lang.Type",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.lang.Function": {
+      "name": "ville.lang.Function",
+      "shortName": "Function",
+      "packageName": "ville.lang",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "Function binding and throttling utilities (`bind`, `curry`, `delay`, `create`) provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.lang.Function",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.lang.String": {
+      "name": "ville.lang.String",
+      "shortName": "String",
+      "packageName": "ville.lang",
+      "type": "kernel",
+      "classType": null,
+      "sourcePath": "source/resource/ville/core/ville-kernel.js",
+      "description": "String formatting and escaping utilities (`firstUp`, `firstLow`, `camelCase`, `hyphenate`, `escapeHtml`, `stripTags`) provided by `ville-kernel.js`.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.lang.String",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
     }
   },
   "qxMap": {
@@ -41696,6 +42874,10 @@ globalThis.__VILLE_API_INDEX__ = {
     "qx.ui.table.celleditor.CheckBox": "ville.ui.table.celleditor.CheckBox",
     "qx.ui.table.celleditor.SelectBox": "ville.ui.table.celleditor.SelectBox",
     "qx.ui.table.celleditor.ComboBox": "ville.ui.table.celleditor.ComboBox",
-    "qx.ui.table.celleditor.Dynamic": "ville.ui.table.celleditor.Dynamic"
+    "qx.ui.table.celleditor.Dynamic": "ville.ui.table.celleditor.Dynamic",
+    "qx.core.Init": "ville.core.Init",
+    "qx.data.SingleValueBinding": "ville.data.SingleValueBinding",
+    "qx.io.PartLoader": "ville.io.PartLoader",
+    "qx.application.IApplication": "ville.application.IApplication"
   }
 };

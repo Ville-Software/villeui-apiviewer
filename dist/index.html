@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ville UI v1.0.0 API Viewer — 237 Path B Classes (ville Theme)</title>
+  <title>Ville UI v1.0.0 API Viewer — 269 Classes &amp; Kernel (ville Theme)</title>
   <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg">
   <script>
     (function () {
@@ -44,6 +44,8 @@
       --api-type-interface-soft: rgba(2, 132, 199, 0.11);
       --api-type-theme: #e11d48;
       --api-type-theme-soft: rgba(225, 29, 72, 0.11);
+      --api-type-kernel: #ea580c;
+      --api-type-kernel-soft: rgba(234, 88, 12, 0.12);
       --api-vis-public: #15803d;
       --api-vis-public-soft: rgba(43, 147, 46, 0.12);
       --api-vis-protected: #b45309;
@@ -83,6 +85,8 @@
       --api-type-interface-soft: rgba(56, 189, 248, 0.14);
       --api-type-theme: #fb7185;
       --api-type-theme-soft: rgba(251, 113, 133, 0.14);
+      --api-type-kernel: #fb923c;
+      --api-type-kernel-soft: rgba(251, 146, 60, 0.15);
       --api-vis-public: #4ade80;
       --api-vis-public-soft: rgba(74, 222, 128, 0.14);
       --api-vis-protected: #fbbf24;
@@ -384,6 +388,7 @@
     .ville-apiviewer-type-badge--mixin { color: var(--api-type-mixin) !important; background-color: var(--api-type-mixin-soft) !important; border-color: color-mix(in oklab, var(--api-type-mixin) 28%, transparent) !important; }
     .ville-apiviewer-type-badge--interface { color: var(--api-type-interface) !important; background-color: var(--api-type-interface-soft) !important; border-color: color-mix(in oklab, var(--api-type-interface) 28%, transparent) !important; }
     .ville-apiviewer-type-badge--theme { color: var(--api-type-theme) !important; background-color: var(--api-type-theme-soft) !important; border-color: color-mix(in oklab, var(--api-type-theme) 28%, transparent) !important; }
+    .ville-apiviewer-type-badge--kernel { color: var(--api-type-kernel) !important; background-color: var(--api-type-kernel-soft) !important; border-color: color-mix(in oklab, var(--api-type-kernel) 28%, transparent) !important; }
     .ville-apiviewer-badge-public { color: var(--api-vis-public) !important; background-color: var(--api-vis-public-soft) !important; border-color: color-mix(in oklab, var(--api-vis-public) 28%, transparent) !important; }
     .ville-apiviewer-badge-protected { color: var(--api-vis-protected) !important; background-color: var(--api-vis-protected-soft) !important; border-color: color-mix(in oklab, var(--api-vis-protected) 28%, transparent) !important; }
     .ville-apiviewer-badge-private { color: var(--api-vis-private) !important; background-color: var(--api-vis-private-soft) !important; border-color: color-mix(in oklab, var(--api-vis-private) 28%, transparent) !important; }
