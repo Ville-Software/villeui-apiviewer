@@ -148,7 +148,7 @@ qx.Class.define("villeapiviewer.Application", {
       logoImg.setStyles({ flexShrink: "0" });
       const appTitle = new ville.ui.typography.Title(3, "Ville UI API Viewer");
       const countBadge = new ville.ui.form.Tag(
-        `v1.0.0 Guadalupe · ${this.__apiIndex.getClassCount()} Path B Classes`
+        `v1.0.0 Guadalupe · ${this.__apiIndex.getClassCount()} Classes & Kernel`
       );
       brandGroup.add(logoImg, appTitle, countBadge);
 
@@ -373,6 +373,12 @@ qx.Class.define("villeapiviewer.Application", {
           badge: "Theme",
           cls: "ville-apiviewer-type-badge ville-apiviewer-type-badge--theme",
           desc: "Theme definition (qx.Theme.define) for colors, tokens, and appearances."
+        },
+        {
+          icon: "API_KERNEL",
+          badge: "Kernel",
+          cls: "ville-apiviewer-type-badge ville-apiviewer-type-badge--kernel",
+          desc: "Core runtime primitive provided by ville-kernel.js (OOP, properties, events, and binding mirrored on ville.* and qx.*)."
         },
         {
           icon: "FOLDER",

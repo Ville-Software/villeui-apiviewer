@@ -630,6 +630,276 @@ function buildApiViewer() {
     };
   }
 
+  // 2b. Inject core runtime kernel primitives from `source/resource/ville/core/ville-kernel.js`
+  const kernelSpecs = [
+    {
+      name: "ville.Bootstrap",
+      qx: "qx.Bootstrap",
+      description: "Low-level class and bootstrap registry provided by `ville-kernel.js`. Supports `define()`, `extendClass()`, `getByName()`, and runtime class introspection before full OOP initialization.",
+      statics: [
+        { name: "define", kind: "method", params: ["name", "config"] },
+        { name: "getByName", kind: "method", params: ["name"] },
+        { name: "getClass", kind: "method", params: ["value"] }
+      ]
+    },
+    {
+      name: "ville.Class",
+      qx: "qx.Class",
+      description: "Core OOP class definition engine provided by `ville-kernel.js`. Implements `define(name, config)` with single inheritance (`extend`), `include` (mixins), `implement` (interfaces), `properties`, `events`, `statics`, `members`, `construct`, `destruct`, and `defer`.",
+      statics: [
+        { name: "define", kind: "method", params: ["name", "config"] },
+        { name: "getByName", kind: "method", params: ["name"] },
+        { name: "isDefined", kind: "method", params: ["name"] },
+        { name: "isSubClassOf", kind: "method", params: ["clazz", "superClass"] },
+        { name: "include", kind: "method", params: ["clazz", "mixin"] },
+        { name: "patch", kind: "method", params: ["clazz", "mixin"] },
+        { name: "hasInterface", kind: "method", params: ["clazz", "iface"] },
+        { name: "hasMixin", kind: "method", params: ["clazz", "mixin"] }
+      ]
+    },
+    {
+      name: "ville.Mixin",
+      qx: "qx.Mixin",
+      description: "Core reusable trait engine provided by `ville-kernel.js`. Defines composable `properties`, `events`, and `members` mixed into classes via `include`.",
+      statics: [
+        { name: "define", kind: "method", params: ["name", "config"] },
+        { name: "getByName", kind: "method", params: ["name"] },
+        { name: "isDefined", kind: "method", params: ["name"] }
+      ]
+    },
+    {
+      name: "ville.Interface",
+      qx: "qx.Interface",
+      description: "Core interface contract engine provided by `ville-kernel.js`. Declares required `properties`, `events`, and `members` enforced when a class declares `implement`.",
+      statics: [
+        { name: "define", kind: "method", params: ["name", "config"] },
+        { name: "getByName", kind: "method", params: ["name"] },
+        { name: "isDefined", kind: "method", params: ["name"] },
+        { name: "assert", kind: "method", params: ["clazz", "iface"] }
+      ]
+    },
+    {
+      name: "ville.Theme",
+      qx: "qx.Theme",
+      description: "Core theme definition registry provided by `ville-kernel.js`. Registers meta, color, font, decoration, and appearance themes for dynamic runtime switching.",
+      statics: [
+        { name: "define", kind: "method", params: ["name", "config"] },
+        { name: "getByName", kind: "method", params: ["name"] },
+        { name: "isDefined", kind: "method", params: ["name"] }
+      ]
+    },
+    {
+      name: "ville.core.Object",
+      qx: "qx.core.Object",
+      description: "Root base class for all Ville UI objects and widgets in `ville-kernel.js`. Provides hash code identity, property `get()`/`set()`/`reset()`, event listeners (`addListener`, `removeListener`, `fireDataEvent`), single-value data binding (`bind`), and deterministic `dispose()` lifecycle management.",
+      methods: [
+        { name: "set", visibility: "public", params: [{ name: "mapOrKey", type: "Object|string" }, { name: "value", type: "any", optional: true }], returnType: "this", description: "Sets one or more property values." },
+        { name: "get", visibility: "public", params: [{ name: "prop", type: "string" }], returnType: "any", description: "Returns the current value of a declared property." },
+        { name: "reset", visibility: "public", params: [{ name: "prop", type: "string" }], returnType: "void", description: "Resets a property back to its init value." },
+        { name: "addListener", visibility: "public", params: [{ name: "type", type: "string" }, { name: "listener", type: "Function" }, { name: "self", type: "Object", optional: true }], returnType: "string", description: "Registers an event listener and returns its listener ID." },
+        { name: "addListenerOnce", visibility: "public", params: [{ name: "type", type: "string" }, { name: "listener", type: "Function" }, { name: "self", type: "Object", optional: true }], returnType: "string", description: "Registers a one-time event listener." },
+        { name: "removeListener", visibility: "public", params: [{ name: "type", type: "string" }, { name: "listener", type: "Function" }, { name: "self", type: "Object", optional: true }], returnType: "boolean", description: "Removes a registered event listener." },
+        { name: "fireEvent", visibility: "public", params: [{ name: "type", type: "string" }], returnType: "boolean", description: "Dispatches a simple event." },
+        { name: "fireDataEvent", visibility: "public", params: [{ name: "type", type: "string" }, { name: "data", type: "any" }, { name: "oldData", type: "any", optional: true }], returnType: "boolean", description: "Dispatches a data event with payload." },
+        { name: "bind", visibility: "public", params: [{ name: "sourcePropertyChain", type: "string" }, { name: "targetObject", type: "ville.core.Object" }, { name: "targetProperty", type: "string" }, { name: "options", type: "Object", optional: true }], returnType: "string", description: "Binds a source property path to a target object's property." },
+        { name: "toHashCode", visibility: "public", params: [], returnType: "string", description: "Returns the unique runtime hash code for this instance." },
+        { name: "isDisposed", visibility: "public", params: [], returnType: "boolean", description: "Returns true if this instance has been disposed." },
+        { name: "dispose", visibility: "public", params: [], returnType: "void", description: "Disposes the object, cleans up listeners/bindings, and invokes destruct." }
+      ]
+    },
+    {
+      name: "ville.core.ObjectRegistry",
+      qx: "qx.core.ObjectRegistry",
+      description: "Central hash-code registry for active `ville.core.Object` instances in `ville-kernel.js`.",
+      statics: [
+        { name: "register", kind: "method", params: ["obj"] },
+        { name: "unregister", kind: "method", params: ["obj"] },
+        { name: "fromHashCode", kind: "method", params: ["hash"] },
+        { name: "toHashCode", kind: "method", params: ["obj"] }
+      ]
+    },
+    {
+      name: "ville.core.Property",
+      qx: "qx.core.Property",
+      description: "Runtime property engine in `ville-kernel.js` that synthesizes `get*`, `set*`, `reset*`, `init*`, `is*`, and `toggle*` accessors, type checking, `apply` hooks, and change events.",
+      statics: [
+        { name: "attachMethods", kind: "method", params: ["clazz", "name", "config"] },
+        { name: "executeOptimizedGetter", kind: "method", params: ["instance", "clazz", "name"] },
+        { name: "executeOptimizedSetter", kind: "method", params: ["instance", "clazz", "name", "args"] }
+      ]
+    },
+    {
+      name: "ville.core.MEvent",
+      qx: "qx.core.MEvent",
+      description: "Core event-dispatching mixin baked into `ville.core.Object` inside `ville-kernel.js`."
+    },
+    {
+      name: "ville.core.Environment",
+      qx: "qx.core.Environment",
+      description: "Feature-detection and runtime environment flag store in `ville-kernel.js` (`get`, `add`, `select`).",
+      statics: [
+        { name: "get", kind: "method", params: ["key"] },
+        { name: "add", kind: "method", params: ["key", "check"] },
+        { name: "select", kind: "method", params: ["key", "values"] }
+      ]
+    },
+    {
+      name: "ville.core.Assert",
+      qx: "qx.core.Assert",
+      description: "Runtime assertion helpers (`assert`, `assertTrue`, `assertEquals`, `assertString`, `assertFunction`, `assertObject`, etc.) provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.core.Init",
+      qx: "qx.core.Init",
+      description: "Application lifecycle singleton holder in `ville-kernel.js` providing `getApplication()` and `setApplication()`."
+    },
+    {
+      name: "ville.core.IDisposable",
+      qx: "qx.core.IDisposable",
+      description: "Core disposable contract (`dispose()`, `isDisposed()`) defined in `ville-kernel.js`."
+    },
+    {
+      name: "ville.data.MBinding",
+      qx: "qx.data.MBinding",
+      description: "Single-value data binding mixin (`bind`, `removeBinding`, `removeAllBindings`) included on `ville.core.Object` in `ville-kernel.js`."
+    },
+    {
+      name: "ville.data.SingleValueBinding",
+      qx: "qx.data.SingleValueBinding",
+      description: "Reactive property-chain binding engine in `ville-kernel.js` supporting nested paths, converters, and automatic listener teardown.",
+      statics: [
+        { name: "bind", kind: "method", params: ["source", "sourcePath", "target", "targetPath", "options"] },
+        { name: "removeBindingFromObject", kind: "method", params: ["source", "id"] },
+        { name: "removeAllBindingsForObject", kind: "method", params: ["obj"] }
+      ]
+    },
+    {
+      name: "ville.data.Array",
+      qx: "qx.data.Array",
+      extends: "ville.core.Object",
+      description: "Observable array data structure in `ville-kernel.js` firing `change` and `changeLength` events for reactive lists, tables, and controllers."
+    },
+    {
+      name: "ville.data.IListData",
+      qx: "qx.data.IListData",
+      description: "Core observable list interface implemented by `ville.data.Array` in `ville-kernel.js`."
+    },
+    {
+      name: "ville.io.PartLoader",
+      qx: "qx.io.PartLoader",
+      description: "Lightweight part-loading compatibility shim provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.theme.manager.Appearance",
+      qx: "qx.theme.manager.Appearance",
+      description: "Runtime appearance resolver singleton in `ville-kernel.js` bridging widget appearance IDs and states to theme styles."
+    },
+    {
+      name: "ville.util.AliasManager",
+      qx: "qx.util.AliasManager",
+      description: "Resource alias resolver singleton provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.util.ResourceManager",
+      qx: "qx.util.ResourceManager",
+      description: "Asset/resource URI lookup singleton provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.util.DeferredCall",
+      qx: "qx.util.DeferredCall",
+      description: "Microtask/frame-coalesced deferred callback scheduler provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.util.PropertyUtil",
+      qx: "qx.util.PropertyUtil",
+      description: "Property introspection utilities (`getProperties`, `getAllProperties`, `getInitValue`) provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.util.OOUtil",
+      qx: "qx.util.OOUtil",
+      description: "Object-oriented reflection utilities (`getPropertyDefinition`, `hasInterface`, `hasMixin`, `supportsEvent`) provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.util.Delegate",
+      qx: "qx.util.Delegate",
+      description: "Delegate helper utility (`getMethod`, `containsMethod`) provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.util.DisposeUtil",
+      qx: "qx.util.DisposeUtil",
+      description: "Batch disposal utilities (`disposeArray`, `disposeMap`, `disposeObjects`, `destroyContainer`) provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.application.IApplication",
+      qx: "qx.application.IApplication",
+      description: "Application lifecycle contract (`main()`, `finalize()`, `close()`, `terminate()`) defined in `ville-kernel.js`."
+    },
+    {
+      name: "ville.lang.Array",
+      qx: "qx.lang.Array",
+      description: "Array helper utilities (`clone`, `contains`, `remove`, `insertAt`, `equals`, `unique`) provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.lang.Number",
+      qx: "qx.lang.Number",
+      description: "Numeric helper utilities (`isInRange`, `limit`) provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.lang.Object",
+      qx: "qx.lang.Object",
+      description: "Plain-object helper utilities (`clone`, `mergeWith`, `isEmpty`, `getKeys`, `getValues`) provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.lang.Type",
+      qx: "qx.lang.Type",
+      description: "Runtime type-checking utilities (`getClass`, `isString`, `isArray`, `isObject`, `isFunction`, `isBoolean`, `isNumber`) provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.lang.Function",
+      qx: "qx.lang.Function",
+      description: "Function binding and throttling utilities (`bind`, `curry`, `delay`, `create`) provided by `ville-kernel.js`."
+    },
+    {
+      name: "ville.lang.String",
+      qx: "qx.lang.String",
+      description: "String formatting and escaping utilities (`firstUp`, `firstLow`, `camelCase`, `hyphenate`, `escapeHtml`, `stripTags`) provided by `ville-kernel.js`."
+    }
+  ];
+
+  for (const spec of kernelSpecs) {
+    if (classes[spec.name]) continue;
+    const parts = spec.name.split(".");
+    const shortName = parts[parts.length - 1];
+    const packageName = parts.slice(0, -1).join(".");
+    if (spec.qx && !qxToVille[spec.qx]) {
+      qxToVille[spec.qx] = spec.name;
+    }
+    classes[spec.name] = {
+      name: spec.name,
+      shortName,
+      packageName,
+      type: "kernel",
+      classType: null,
+      sourcePath: "source/resource/ville/core/ville-kernel.js",
+      description: spec.description,
+      examples: [],
+      extends: spec.extends || null,
+      include: [],
+      implement: [],
+      childClasses: [],
+      mixedInto: [],
+      implementedBy: [],
+      qxEquivalent: spec.qx || null,
+      appearanceSelector: null,
+      semanticTag: null,
+      construct: null,
+      properties: [],
+      events: [],
+      methods: spec.methods || [],
+      statics: spec.statics || []
+    };
+  }
+
   // 3. Populate reverse inheritance & relationship graphs (`childClasses`, `mixedInto`, `implementedBy`)
   for (const info of Object.values(classes)) {
     if (info.extends && classes[info.extends]) {
@@ -776,7 +1046,7 @@ function buildApiViewer() {
     `<head>`,
     `  <meta charset="utf-8">`,
     `  <meta name="viewport" content="width=device-width, initial-scale=1.0">`,
-    `  <title>Ville UI v1.0.0 API Viewer — 237 Path B Classes (ville Theme)</title>`,
+    `  <title>Ville UI v1.0.0 API Viewer — ${indexPayload.totalClasses} Classes &amp; Kernel (ville Theme)</title>`,
     `  <link rel="icon" type="image/svg+xml" href="./assets/villeui_logo.svg">`,
     `  <script>`,
     `    (function () {`,
@@ -817,6 +1087,8 @@ function buildApiViewer() {
     `      --api-type-interface-soft: rgba(2, 132, 199, 0.11);`,
     `      --api-type-theme: #e11d48;`,
     `      --api-type-theme-soft: rgba(225, 29, 72, 0.11);`,
+    `      --api-type-kernel: #ea580c;`,
+    `      --api-type-kernel-soft: rgba(234, 88, 12, 0.12);`,
     `      --api-vis-public: #15803d;`,
     `      --api-vis-public-soft: rgba(43, 147, 46, 0.12);`,
     `      --api-vis-protected: #b45309;`,
@@ -856,6 +1128,8 @@ function buildApiViewer() {
     `      --api-type-interface-soft: rgba(56, 189, 248, 0.14);`,
     `      --api-type-theme: #fb7185;`,
     `      --api-type-theme-soft: rgba(251, 113, 133, 0.14);`,
+    `      --api-type-kernel: #fb923c;`,
+    `      --api-type-kernel-soft: rgba(251, 146, 60, 0.15);`,
     `      --api-vis-public: #4ade80;`,
     `      --api-vis-public-soft: rgba(74, 222, 128, 0.14);`,
     `      --api-vis-protected: #fbbf24;`,
@@ -1157,6 +1431,7 @@ function buildApiViewer() {
     `    .ville-apiviewer-type-badge--mixin { color: var(--api-type-mixin) !important; background-color: var(--api-type-mixin-soft) !important; border-color: color-mix(in oklab, var(--api-type-mixin) 28%, transparent) !important; }`,
     `    .ville-apiviewer-type-badge--interface { color: var(--api-type-interface) !important; background-color: var(--api-type-interface-soft) !important; border-color: color-mix(in oklab, var(--api-type-interface) 28%, transparent) !important; }`,
     `    .ville-apiviewer-type-badge--theme { color: var(--api-type-theme) !important; background-color: var(--api-type-theme-soft) !important; border-color: color-mix(in oklab, var(--api-type-theme) 28%, transparent) !important; }`,
+    `    .ville-apiviewer-type-badge--kernel { color: var(--api-type-kernel) !important; background-color: var(--api-type-kernel-soft) !important; border-color: color-mix(in oklab, var(--api-type-kernel) 28%, transparent) !important; }`,
     `    .ville-apiviewer-badge-public { color: var(--api-vis-public) !important; background-color: var(--api-vis-public-soft) !important; border-color: color-mix(in oklab, var(--api-vis-public) 28%, transparent) !important; }`,
     `    .ville-apiviewer-badge-protected { color: var(--api-vis-protected) !important; background-color: var(--api-vis-protected-soft) !important; border-color: color-mix(in oklab, var(--api-vis-protected) 28%, transparent) !important; }`,
     `    .ville-apiviewer-badge-private { color: var(--api-vis-private) !important; background-color: var(--api-vis-private-soft) !important; border-color: color-mix(in oklab, var(--api-vis-private) 28%, transparent) !important; }`,

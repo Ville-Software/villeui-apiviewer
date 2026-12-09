@@ -205,7 +205,7 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
 
       const titleRow = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
       const typeKind =
-        info.type === "mixin" || info.type === "interface" || info.type === "theme"
+        info.type === "kernel" || info.type === "mixin" || info.type === "interface" || info.type === "theme"
           ? info.type
           : info.classType || "class";
       const typeLabelMap = {
@@ -215,7 +215,8 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
         singleton: "Singleton",
         mixin: "Mixin",
         interface: "Interface",
-        theme: "Theme"
+        theme: "Theme",
+        kernel: "Kernel"
       };
       const typeLabel = typeLabelMap[typeKind] || "Class";
       const typeTag = new ville.ui.form.Tag(typeLabel);
@@ -268,7 +269,7 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
       );
 
       const superchain = this.__apiIndex.getSuperchain(info.name);
-      if (superchain.length > 0 && info.type === "class") {
+      if (superchain.length > 0 && (info.type === "class" || info.type === "kernel")) {
         const chainRow = new ville.ui.layout.HGroup({ gap: "xs", align: "center" });
         chainRow.setStyles({ "flex-wrap": "wrap", margin: "0.5rem 0" });
         const chainLabel = new ville.ui.typography.Text("Extends:");

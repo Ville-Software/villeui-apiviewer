@@ -23,7 +23,9 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
 
     // 1. Instant Search Input (searches class names, qx.* aliases, properties, methods, events)
     this.__searchInput = new ville.ui.form.TextField("");
-    this.__searchInput.setPlaceholder("Filter 237 classes, qx.*, props...");
+    this.__searchInput.setPlaceholder(
+      `Filter ${this.__apiIndex.getClassCount()} classes, qx.*, props...`
+    );
     this.__searchInput.addListener("input", (e) => {
       this._onSearchQueryChange(e.getData() || "");
     });
@@ -223,6 +225,15 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
         markup:
           '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>'
       };
+      glyphs.API_KERNEL = {
+        id: "ville-icon-api-kernel",
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "var(--api-type-kernel)",
+        strokeWidth: "2",
+        markup:
+          '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>'
+      };
     },
 
     /**
@@ -233,6 +244,7 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
      * @protected
      */
     _resolveIconForDef(clsInfo) {
+      if (clsInfo.type === "kernel") return "API_KERNEL";
       if (clsInfo.type === "mixin") return "API_MIXIN";
       if (clsInfo.type === "interface") return "API_INTERFACE";
       if (clsInfo.type === "theme") return "API_THEME";
