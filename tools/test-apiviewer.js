@@ -15,7 +15,7 @@
  *   5. `Inherited` (`setShowInherited(true)`) and `Protected` (`setShowProtected(true)`) toggles merge superclass
  *      and mixin properties, events, and `_protected` methods with provenance links.
  *   6. Semantic HTML5 serialization of the live API Viewer (`ville.html.Serializer.serialize`) emits clean markup
- *      with zero `[object Object]` or legacy `qx.*` leaks.
+ *      with zero `[object Object]` or unresolved `qx.*` leaks.
  */
 
 const assert = require("assert");
