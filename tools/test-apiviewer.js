@@ -38,19 +38,28 @@ function runApiViewerTestSuite() {
   const bundle = require(bundlePath);
   const { ville, qx, villeapiviewer, API_INDEX } = bundle;
 
-  // 1. Verify all 237 Path B classes are indexed with 0 cssuc remnants
+  // 1. Verify all 269 definitions (236 Path B classes + 33 kernel primitives) are indexed with 0 cssuc/TestRenderer remnants
   const apiIndex = villeapiviewer.dao.ApiIndex.getInstance(API_INDEX);
   const totalCount = apiIndex.getClassCount();
   assert.strictEqual(
     totalCount,
-    237,
-    `Expected 237 Path B definitions in ApiIndex, got ${totalCount}`
+    269,
+    `Expected 269 definitions (236 Path B + 33 kernel) in ApiIndex, got ${totalCount}`
   );
   const allNames = apiIndex.getClassNames();
   const cssucLeaks = allNames.filter((n) => n.toLowerCase().includes("cssuc"));
   assert.strictEqual(cssucLeaks.length, 0, "0 cssuc class names in API Viewer index");
+  assert.strictEqual(
+    apiIndex.getClassInfo("ville.ui.form.renderer.TestRenderer"),
+    null,
+    "Unused TestRenderer class is excluded from API Viewer index"
+  );
+  const kernelClass = apiIndex.getClassInfo("ville.Class");
+  assert.ok(kernelClass && kernelClass.type === "kernel", "ville.Class is indexed as a kernel primitive");
+  const kernelObj = apiIndex.getClassInfo("ville.core.Object");
+  assert.ok(kernelObj && kernelObj.type === "kernel", "ville.core.Object is indexed as a kernel primitive");
   console.log(
-    `✅ [1/6] Indexed all ${totalCount} Path B classes, mixins, interfaces & themes (0 cssuc remnants).`
+    `✅ [1/6] Indexed all ${totalCount} definitions (236 Path B + 33 kernel primitives, 0 cssuc/TestRenderer remnants).`
   );
 
   // 2. Verify inheritance hierarchy, mixins/interfaces, subclasses & Qooxdoo v7.9 equivalents
@@ -85,8 +94,8 @@ function runApiViewerTestSuite() {
   const topPackages = Object.keys(pkgTreeData.subpackages).sort();
   assert.deepStrictEqual(
     topPackages,
-    ["core", "data", "dom", "html", "io", "locale", "native", "theme", "ui"],
-    "All 9 top-level ville.* packages present in package tree"
+    ["application", "core", "data", "dom", "html", "io", "lang", "locale", "native", "theme", "ui", "util"],
+    "All 12 top-level ville.* packages (including kernel packages) present in package tree"
   );
 
   const qxAliasHits = apiIndex.search("qx.data.store.Json");
@@ -101,7 +110,7 @@ function runApiViewerTestSuite() {
     "Searching property name 'bearerToken' finds ville.data.store.Fetch"
   );
   console.log(
-    "✅ [3/6] PackageTree hierarchy (9 top-level packages, 237 nodes) & instant qx.*/property/method search verified."
+    `✅ [3/6] PackageTree hierarchy (12 top-level packages, ${totalCount} nodes) & instant qx.*/property/method search verified.`
   );
 
   // 4. Boot villeapiviewer.Application in Flagship Green 'ville' theme
