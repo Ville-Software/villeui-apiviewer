@@ -1933,7 +1933,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/data/marshal/Json.js",
-      "description": "ES2025 `Proxy`-backed reactive JSON marshaler (`ville.data.marshal.Json` — `STRAT-CORE-09` #2).\n\nReplaces Qooxdoo's legacy `qx.data.marshal.Json` (which recursively traversed every\nJSON payload twice and dynamically executed `qx.Class.define(\"qx.data.model.\" + hash)`\nat runtime for every distinct JSON object shape).\n\nArchitectural capabilities:\n- Wraps any plain JavaScript object (POJO) in a lightweight `ville.core.Object` /\n  `qx.core.Object` subclass fronted by a native ECMAScript `Proxy`.\n- Supports BOTH classic Qooxdoo `model.getCustomer().getName()` / `model.setName(\"...\")`\n  method calls AND modern JavaScript direct property access (`model.customer.name = \"...\"`).\n- Lazily marshals nested child objects and arrays into reactive `Proxy` models or\n  `qx.data.Array` instances on access or initialization.\n- Fires standard Qooxdoo `change<Property>` events and deep `changeBubble` events so\n  `source.bind(\"customer.address.city\", textField, \"value\")` and `ville.data.controller.*`\n  work out of the box with zero runtime class-registry pollution.\n- Can also be used as a 100% drop-in Qooxdoo v7 plugin (`@villeui/qx7-proxy-marshal`, `STRAT-QX7-01`).",
+      "description": "ES2025 `Proxy`-backed reactive JSON marshaler (`ville.data.marshal.Json` — `STRAT-CORE-09` #2).\n\nStandards-first counterpart to classic `qx.data.marshal.Json` (which recursively traversed every\nJSON payload twice and dynamically executed `qx.Class.define(\"qx.data.model.\" + hash)`\nat runtime for every distinct JSON object shape).\n\nArchitectural capabilities:\n- Wraps any plain JavaScript object (POJO) in a lightweight `ville.core.Object` /\n  `qx.core.Object` subclass fronted by a native ECMAScript `Proxy`.\n- Supports BOTH classic Qooxdoo `model.getCustomer().getName()` / `model.setName(\"...\")`\n  method calls AND modern JavaScript direct property access (`model.customer.name = \"...\"`).\n- Lazily marshals nested child objects and arrays into reactive `Proxy` models or\n  `qx.data.Array` instances on access or initialization.\n- Fires standard Qooxdoo `change<Property>` events and deep `changeBubble` events so\n  `source.bind(\"customer.address.city\", textField, \"value\")` and `ville.data.controller.*`\n  work out of the box with zero runtime class-registry pollution.\n- Can also be used as a 100% drop-in Qooxdoo v7 plugin (`@villeui/qx7-proxy-marshal`, `STRAT-QX7-01`).",
       "examples": [],
       "extends": "ville.core.Object",
       "include": [],
@@ -1979,7 +1979,7 @@ globalThis.__VILLE_API_INDEX__ = {
             }
           ],
           "returnType": "void",
-          "description": "No-op compatibility method for legacy `qx.data.store.Json` callers that invoke\n`marshaler.toClass(data, includeBubbleEvents)` prior to `toModel()`.",
+          "description": "No-op compatibility method for existing `qx.data.store.Json` callers that invoke\n`marshaler.toClass(data, includeBubbleEvents)` prior to `toModel()`.",
           "isDeprecated": false,
           "isOverride": false
         },
@@ -3702,7 +3702,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/html/Node.js",
-      "description": "Mode 3 virtual DOM base node (`ville.html.Node`) wrapping a browser DOM `Node`\n(`HTMLElement`, `SVGElement`, or `Text`).\n\nReplaces `qx.html.Node` with a zero-legacy-dependency implementation that\ncompletely omits `qx.event.Registration`, `qx.event.Manager`, `qx.html.Factory`,\n`qx.html.Serializer`, `qx.html.Iframe`, `qx.html.Input`, and `qx.bom.element.Attribute`.",
+      "description": "Mode 3 virtual DOM base node (`ville.html.Node`) wrapping a browser DOM `Node`\n(`HTMLElement`, `SVGElement`, or `Text`).\n\nReplaces `qx.html.Node` with a standalone ES2025 implementation that\ncompletely omits `qx.event.Registration`, `qx.event.Manager`, `qx.html.Factory`,\n`qx.html.Serializer`, `qx.html.Iframe`, `qx.html.Input`, and `qx.bom.element.Attribute`.",
       "examples": [],
       "extends": "ville.core.Object",
       "include": [],
@@ -4887,7 +4887,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "mixin",
       "classType": null,
       "sourcePath": "source/class/ville/locale/MTranslation.js",
-      "description": "Browser-native `Intl`-backed localization mixin (`ville.locale.MTranslation` — `STRAT-BUILD-01`).\n\nReplaces `qx.locale.MTranslation`, `qx.locale.Manager` (15.2 KB), `qx.locale.LocalizedString`,\n`qx.locale.Date`, and `qx.util.format.DateFormat` with a lightweight, zero-CLDR\nimplementation powered by standard ECMAScript `Intl` APIs (`Intl.PluralRules`,\n`Intl.DateTimeFormat`, `Intl.NumberFormat`, `Intl.RelativeTimeFormat`).\n\nPreserves 100% backward compatibility with Qooxdoo's `this.tr()`, `this.trn()`,\n`this.trc()`, `this.trnc()`, and `this.marktr()` APIs while adding `this.formatDate()`,\n`this.formatNumber()`, and zero-legacy dynamic locale change listeners.",
+      "description": "Browser-native `Intl`-backed localization mixin (`ville.locale.MTranslation` — `STRAT-BUILD-01`).\n\nReplaces `qx.locale.MTranslation`, `qx.locale.Manager` (15.2 KB), `qx.locale.LocalizedString`,\n`qx.locale.Date`, and `qx.util.format.DateFormat` with a lightweight, zero-CLDR\nimplementation powered by standard ECMAScript `Intl` APIs (`Intl.PluralRules`,\n`Intl.DateTimeFormat`, `Intl.NumberFormat`, `Intl.RelativeTimeFormat`).\n\nPreserves 100% backward compatibility with Qooxdoo's `this.tr()`, `this.trn()`,\n`this.trc()`, `this.trnc()`, and `this.marktr()` APIs while adding `this.formatDate()`,\n`this.formatNumber()`, and native dynamic locale change listeners.",
       "examples": [],
       "extends": null,
       "include": [],
@@ -6606,7 +6606,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": "abstract",
       "sourcePath": "source/class/ville/ui/application/AbstractGui.js",
-      "description": "Mode 3 abstract base class for GUI applications (`ville.ui.application.AbstractGui`),\ndecoupled from `qx.ui.core.queue.Manager`, `qx.bom.webfonts.*`, and legacy Qooxdoo\nlayout engines (`STRAT-BUILD-07`, `STRAT-CSS-04`).",
+      "description": "Mode 3 abstract base class for GUI applications (`ville.ui.application.AbstractGui`),\ndecoupled from `qx.ui.core.queue.Manager`, `qx.bom.webfonts.*`, and classic Qooxdoo\nlayout engines (`STRAT-BUILD-07`, `STRAT-CSS-04`).",
       "examples": [],
       "extends": "ville.core.Object",
       "include": [
@@ -6809,7 +6809,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/application/Standalone.js",
-      "description": "Concrete Mode 3 standalone application base class (`ville.ui.application.Standalone`).\n\nSets `ville.cssLayout` to `true` and mounts a pure DOM root widget\n(`ville.ui.root.Application`) inside `<div id=\"ville-app\">` without loading\nQooxdoo's legacy layout engine or DOM event handlers.",
+      "description": "Concrete Mode 3 standalone application base class (`ville.ui.application.Standalone`).\n\nSets `ville.cssLayout` to `true` and mounts a pure DOM root widget\n(`ville.ui.root.Application`) inside `<div id=\"ville-app\">` without loading\nQooxdoo v7's JS layout engine or DOM event handlers.",
       "examples": [
         "qx.Class.define(\"myapp.Application\", {\n  extend: ville.ui.application.Standalone,\n  members: {\n    main() {\n      super.main();\n      const btn = new ville.ui.form.Button(\"Hello Mode 3\");\n      this.getRoot().add(btn);\n    }\n  }\n});"
       ],
@@ -7998,7 +7998,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/container/Composite.js",
-      "description": "Qooxdoo-compatible generic layout container (`ville.ui.container.Composite` — `STRAT-LAYOUT-01`).\n\nExtends `ville.ui.core.Box` (`MChildrenHandling` + `MLayoutHandling`) so legacy\nQooxdoo code and new Ville UI views can instantiate `new Composite(new Grid(12, 8))`\nor `new Composite(new HBox(10))` and call `comp.add(child, options)` with 0ms\nJS layout-queue overhead.",
+      "description": "Qooxdoo-compatible generic layout container (`ville.ui.container.Composite` — `STRAT-LAYOUT-01`).\n\nExtends `ville.ui.core.Box` (`MChildrenHandling` + `MLayoutHandling`) so existing\nQooxdoo code and new Ville UI views can instantiate `new Composite(new Grid(12, 8))`\nor `new Composite(new HBox(10))` and call `comp.add(child, options)` with 0ms\nJS layout-queue overhead.",
       "examples": [],
       "extends": "ville.ui.core.Box",
       "include": [],
@@ -8078,7 +8078,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/container/Scroll.js",
-      "description": "Native CSS overflow scroll container with Baseline 2025 `scrollend` support.\n\nReplaces the legacy synthetic `qx.ui.core.scroll.AbstractScrollArea` and its\ntwo-scrollbar child controls with hardware-accelerated native browser overflow\nscrolling (`overflow-x` / `overflow-y`, `scroll-behavior`, `overscroll-behavior`).",
+      "description": "Native CSS overflow scroll container with Baseline 2025 `scrollend` support.\n\nStandards-first counterpart to `qx.ui.core.scroll.AbstractScrollArea` and its\ntwo-scrollbar child controls with hardware-accelerated native browser overflow\nscrolling (`overflow-x` / `overflow-y`, `scroll-behavior`, `overscroll-behavior`).",
       "examples": [],
       "extends": "ville.ui.core.Box",
       "include": [
@@ -8382,7 +8382,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/container/SlideBar.js",
-      "description": "Container which provides an overflow scroll viewport and optional\nforward/backward step buttons when content overflows the available space.\n\nBuilt on native overflow scrolling and the Baseline 2025 `scrollend` event\n(zero legacy `qx.ui.core.scroll.ScrollPane`).",
+      "description": "Container which provides an overflow scroll viewport and optional\nforward/backward step buttons when content overflows the available space.\n\nBuilt on native overflow scrolling and the Baseline 2025 `scrollend` event\n(native CSS scroll without `qx.ui.core.scroll.ScrollPane`).",
       "examples": [],
       "extends": "ville.ui.core.Box",
       "include": [
@@ -8577,7 +8577,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/container/Stack.js",
-      "description": "The stack container shows only one of its child widgets at a time.\nAll other children are hidden using `visibility: \"excluded\"`.\n\nUses `ville.ui.core.Box` + `ville.ui.core.ISingleSelection` (zero legacy `qx.ui.*`).",
+      "description": "The stack container shows only one of its child widgets at a time.\nAll other children are hidden using `visibility: \"excluded\"`.\n\nUses `ville.ui.core.Box` + `ville.ui.core.ISingleSelection` (standalone `@villeui/core` runtime).",
       "examples": [],
       "extends": "ville.ui.core.Box",
       "include": [],
@@ -8921,7 +8921,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/control/ColorSelector.js",
-      "description": "Mode 3 / Path B ColorSelector & ColorPopup Controls (`ville.ui.control.ColorSelector` & `ColorPopup` — `STRAT-WIDGET-06`).\n\nReplaces the 39 KB legacy `qx.ui.control.ColorSelector` with a standards-first\nnative `<input type=\"color\">` picker (`ville.ui.form.core.Input`) plus an optional\ndelegated preset swatch strip and hex readout (`getValue()` / `setValue()` returning\n`\"#rrggbb\"` strings as well as `red`, `green`, `blue` integer properties for\nlegacy Qooxdoo compatibility).",
+      "description": "Mode 3 / Path B ColorSelector & ColorPopup Controls (`ville.ui.control.ColorSelector` & `ColorPopup` — `STRAT-WIDGET-06`).\n\nStandards-first counterpart to classic `qx.ui.control.ColorSelector` with a standards-first\nnative `<input type=\"color\">` picker (`ville.ui.form.core.Input`) plus an optional\ndelegated preset swatch strip and hex readout (`getValue()` / `setValue()` returning\n`\"#rrggbb\"` strings as well as `red`, `green`, `blue` integer properties for\nclassic Qooxdoo compatibility).",
       "examples": [],
       "extends": "ville.ui.layout.HGroup",
       "include": [
@@ -9076,7 +9076,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/control/DateChooser.js",
-      "description": "Mode 3 / Path B Inline Calendar DateChooser Control (`ville.ui.control.DateChooser` — `STRAT-WIDGET-06`).\n\nReplaces the 23 KB legacy `qx.ui.control.DateChooser` with a lightweight,\n`Intl.DateTimeFormat`-powered calendar grid using a single delegated click\nhandler for day cells and zero child `Widget` instances per day cell.",
+      "description": "Mode 3 / Path B Standalone & Popover Calendar Control (`ville.ui.control.DateChooser` — `STRAT-WIDGET-06`).\n\nStandards-first counterpart to classic `qx.ui.control.DateChooser` powered by\n`Intl.DateTimeFormat`, a single delegated click/keyboard handler, and zero child\n`Widget` instances per day cell. Usable both standalone and inside `ville.ui.form.DateField`'s\ntop-layer popover.",
       "examples": [],
       "extends": "ville.ui.core.Box",
       "include": [
@@ -9098,10 +9098,10 @@ globalThis.__VILLE_API_INDEX__ = {
         "params": [
           {
             "name": "date",
-            "type": "Date|null",
+            "type": "Date|string|null",
             "optional": true,
             "defaultValue": null,
-            "description": "Optional initial selected date."
+            "description": "Optional initial selected date (`Date` or `\"YYYY-MM-DD\"`)."
           }
         ]
       },
@@ -9149,16 +9149,111 @@ globalThis.__VILLE_API_INDEX__ = {
           "themeable": false,
           "refine": false,
           "group": null
+        },
+        {
+          "name": "minDate",
+          "check": null,
+          "init": "null",
+          "event": null,
+          "apply": "_applyBounds",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "maxDate",
+          "check": null,
+          "init": "null",
+          "event": null,
+          "apply": "_applyBounds",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "firstDayOfWeek",
+          "check": "Integer",
+          "init": "0",
+          "event": null,
+          "apply": "_applyBounds",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "showTodayButton",
+          "check": "Boolean",
+          "init": "true",
+          "event": null,
+          "apply": "_applyShowTodayButton",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
         }
       ],
       "events": [
         {
           "name": "execute",
           "type": "qx.event.type.Event",
-          "description": "Fired when a date cell is activated/selected."
+          "description": "Fired when a date cell is activated/selected by user interaction."
         }
       ],
       "methods": [
+        {
+          "name": "_coerceDate",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "input",
+              "type": "Date|string|null|undefined",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "Date|null",
+          "description": "Converts a `Date` or `\"YYYY-MM-DD\"` string into a local midnight `Date`, or `null`.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_toIsoKey",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "dt",
+              "type": "Date",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "string",
+          "description": "Formats a local `Date` as `\"YYYY-MM-DD\"`.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_isDateDisabled",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "dt",
+              "type": "Date",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "boolean",
+          "description": "Returns `true` if `dt` falls outside `[minDate, maxDate]`.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
         {
           "name": "_createChildControlImpl",
           "visibility": "protected",
@@ -9212,7 +9307,7 @@ globalThis.__VILLE_API_INDEX__ = {
           "visibility": "protected",
           "params": [],
           "returnType": "void",
-          "description": "Renders weekday headers and day buttons inside `date-pane` using native `Intl.DateTimeFormat`.",
+          "description": "Renders localized weekday headers and a fixed 6-week (42-cell) day grid\ninside `date-pane` using native `Intl.DateTimeFormat`.",
           "isDeprecated": false,
           "isOverride": false
         },
@@ -9229,12 +9324,55 @@ globalThis.__VILLE_API_INDEX__ = {
             }
           ],
           "returnType": "void",
-          "description": "Delegated click listener on `date-pane` (`[data-ville-day]`).",
+          "description": "Delegated click listener on `date-pane` (`[data-ville-date]`).",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_onDatePaneKeyDown",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "e",
+              "type": "Object",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "Keyboard grid navigation (`Arrow*`, `PageUp`/`PageDown`, `Home`/`End`, `Enter`/`Space`).",
           "isDeprecated": false,
           "isOverride": false
         },
         {
           "name": "_applyValue",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyBounds",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyShowTodayButton",
           "visibility": "protected",
           "params": [
             {
@@ -10923,7 +11061,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "mixin",
       "classType": null,
       "sourcePath": "source/class/ville/ui/core/MExecutable.js",
-      "description": "Mode 3 executable mixin (`ville.ui.core.MExecutable`) included by interactive\naction widgets such as `ville.ui.core.AbstractButton`, `ville.ui.form.Button`,\nand `ville.ui.menu.Button`.\n\nArchitectural differences from legacy `qx.ui.core.MExecutable`:\n- Binds `command` to `ville.ui.command.Command` instead of `qx.ui.command.Command`,\n  eliminating the transitive `qx.ui.menu.Menu` -> `qx.ui.core.Widget` dependency leak.\n- Implements the Mode 3 two-tier hybrid event dispatch inside `execute()`:\n  1. Fires the Qooxdoo `\"execute\"` event (`qx.core.MEvent`) for controller/binding compatibility.\n  2. Dispatches a bubbling native `CustomEvent(\"ville:execute\", { detail: { command } })`\n     via `_dispatchNativeEvent()` when mixed into a `ville.ui.core.Widget`.\n- Replaces legacy `this.$$resyncNeeded = true` and `qx.util.PropertyUtil.getThemeValue`\n  with `ville.ui.core.Widget#syncAppearance()`.",
+      "description": "Mode 3 executable mixin (`ville.ui.core.MExecutable`) included by interactive\naction widgets such as `ville.ui.core.AbstractButton`, `ville.ui.form.Button`,\nand `ville.ui.menu.Button`.\n\nArchitectural differences from classic `qx.ui.core.MExecutable`:\n- Binds `command` to `ville.ui.command.Command` instead of `qx.ui.command.Command`,\n  eliminating the transitive `qx.ui.menu.Menu` -> `qx.ui.core.Widget` dependency leak.\n- Implements the Mode 3 two-tier hybrid event dispatch inside `execute()`:\n  1. Fires the Qooxdoo `\"execute\"` event (`qx.core.MEvent`) for controller/binding compatibility.\n  2. Dispatches a bubbling native `CustomEvent(\"ville:execute\", { detail: { command } })`\n     via `_dispatchNativeEvent()` when mixed into a `ville.ui.core.Widget`.\n- Replaces `this.$$resyncNeeded = true` and `qx.util.PropertyUtil.getThemeValue`\n  with `ville.ui.core.Widget#syncAppearance()`.",
       "examples": [],
       "extends": null,
       "include": [],
@@ -11807,7 +11945,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "mixin",
       "classType": null,
       "sourcePath": "source/class/ville/ui/core/MScrollShadow.js",
-      "description": "Hero UI-inspired `ScrollShadow` Mixin (`ville.ui.core.MScrollShadow`).\n\nAdds zero-wrapper-bloat CSS `mask-image: linear-gradient(...)` scroll edge fade\nindicators (`data-scroll-shadow=\"none|left|right|both|top|bottom|both-v\"`) to any\nscrollable widget or child control whenever its content overflows:\n - Avoids extra overlay `<div>` elements or hardcoded background-color gradients by\n   fading the scrolling container's alpha mask (`--ville-scroll-shadow-size`, default `32px`),\n   so it works seamlessly across all 7 light/dark vendor themes and over any surface.\n - Automatically attaches a passive `\"scroll\"` listener and `ResizeObserver` to the\n   target scrollable element and updates `data-scroll-shadow` in real time.",
+      "description": "Hero UI-inspired `ScrollShadow` Mixin (`ville.ui.core.MScrollShadow`).\n\nAdds zero-wrapper CSS `mask-image: linear-gradient(...)` scroll edge fade\nindicators (`data-scroll-shadow=\"none|left|right|both|top|bottom|both-v\"`) to any\nscrollable widget or child control whenever its content overflows:\n - Avoids extra overlay `<div>` elements or hardcoded background-color gradients by\n   fading the scrolling container's alpha mask (`--ville-scroll-shadow-size`, default `32px`),\n   so it works seamlessly across all 7 light/dark vendor themes and over any surface.\n - Automatically attaches a passive `\"scroll\"` listener and `ResizeObserver` to the\n   target scrollable element and updates `data-scroll-shadow` in real time.",
       "examples": [],
       "extends": null,
       "include": [],
@@ -12065,6 +12203,7 @@ globalThis.__VILLE_API_INDEX__ = {
         "ville.ui.form.CheckBox",
         "ville.ui.form.CheckedSelectBox",
         "ville.ui.form.ComboBox",
+        "ville.ui.form.DateField",
         "ville.ui.form.NativeSelect",
         "ville.ui.form.SelectBox",
         "ville.ui.form.core.Input",
@@ -14965,7 +15104,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/form/CheckBox.js",
-      "description": "Path B Semantic Checkbox Widget (`STRAT-STATE-02` & `STRAT-WIDGET-03`).\n\nReplaces legacy `qx.ui.form.CheckBox` + child `Atom` / `Icon` widgets with\nsemantic HTML (`<label>` root containing `<input type=\"checkbox\">`, an inline\ncheck/indeterminate SVG indicator from `ville.ui.icon.Default`, and a raw\n`ville.html.Text` label node) with zero child `Widget` instance overhead.\n\nDelegates `:checked`, `:indeterminate`, `:disabled`, `:focus-visible`, and\n`:user-invalid` styling directly to the browser C++ CSS selector engine.",
+      "description": "Path B Semantic Checkbox Widget (`STRAT-STATE-02` & `STRAT-WIDGET-03`).\n\nStandards-first counterpart to `qx.ui.form.CheckBox` + child `Atom` / `Icon` widgets with\nsemantic HTML (`<label>` root containing `<input type=\"checkbox\">`, an inline\ncheck/indeterminate SVG indicator from `ville.ui.icon.Default`, and a raw\n`ville.html.Text` label node) with zero child `Widget` instance overhead.\n\nDelegates `:checked`, `:indeterminate`, `:disabled`, `:focus-visible`, and\n`:user-invalid` styling directly to the browser C++ CSS selector engine.",
       "examples": [],
       "extends": "ville.ui.core.Widget",
       "include": [
@@ -15495,7 +15634,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/form/CheckedSelectBox.js",
-      "description": "Mode 3 / Path B Multi-Select CheckedSelectBox (`ville.ui.form.CheckedSelectBox` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).\n\nReplaces Qooxdoo v7.9's `qx.ui.form.CheckedSelectBox` (which depended on legacy\n`AbstractSelectBox`, `qx.ui.popup.Popup`, `qx.ui.basic.Atom`, and per-row `CheckBox` widgets)\nwith a zero-leak Path B multi-select dropdown:\n - **Trigger Tag Bar**: Displays removable `ville.ui.form.Tag` chips for checked options\n   (emitting Qooxdoo's `attachResultsTag` and `detachResultsTag` events so applications can\n   customize chip appearance or models) or a placeholder caption when empty, plus a hidden\n   `<input type=\"hidden\">` for native `<form>` `FormData` submission.\n - **Top-Layer Popover (`ville.ui.overlay.Popup`, `popover=\"auto\"`)**: Hosts an optional\n   `\"All / None\"` header bar (`showAllNone: true`) with live `\"X of Y checked\"` counter and\n   an embedded `ville.ui.form.CheckedList` (`MDataView`) that stays open while checking\n   multiple options and dismisses automatically on outside click or `Escape`.\n - **100% Qooxdoo v7.9 Contract**: Implements `IMultiSelection`, `IModelSelection`, `IField`,\n   and `IForm` (`getChecked`, `setChecked`, `resetChecked`, `selectAll`, `addToSelection`,\n   `removeFromSelection`, `getSelection`, `setSelection`, `getModelSelection`, `changeChecked`,\n   `changeSelection`, `changeValue`).",
+      "description": "Mode 3 / Path B Multi-Select CheckedSelectBox (`ville.ui.form.CheckedSelectBox` — `STRAT-WIDGET-08`, `STRAT-CORE-09`).\n\nReplaces Qooxdoo v7.9's `qx.ui.form.CheckedSelectBox` (which depended on classic\n`AbstractSelectBox`, `qx.ui.popup.Popup`, `qx.ui.basic.Atom`, and per-row `CheckBox` widgets)\nwith a zero-leak Path B multi-select dropdown:\n - **Trigger Tag Bar**: Displays removable `ville.ui.form.Tag` chips for checked options\n   (emitting Qooxdoo's `attachResultsTag` and `detachResultsTag` events so applications can\n   customize chip appearance or models) or a placeholder caption when empty, plus a hidden\n   `<input type=\"hidden\">` for native `<form>` `FormData` submission.\n - **Top-Layer Popover (`ville.ui.overlay.Popup`, `popover=\"auto\"`)**: Hosts an optional\n   `\"All / None\"` header bar (`showAllNone: true`) with live `\"X of Y checked\"` counter and\n   an embedded `ville.ui.form.CheckedList` (`MDataView`) that stays open while checking\n   multiple options and dismisses automatically on outside click or `Escape`.\n - **100% Qooxdoo v7.9 Contract**: Implements `IMultiSelection`, `IModelSelection`, `IField`,\n   and `IForm` (`getChecked`, `setChecked`, `resetChecked`, `selectAll`, `addToSelection`,\n   `removeFromSelection`, `getSelection`, `setSelection`, `getModelSelection`, `changeChecked`,\n   `changeSelection`, `changeValue`).",
       "examples": [],
       "extends": "ville.ui.core.Widget",
       "include": [
@@ -16611,9 +16750,9 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/form/DateField.js",
-      "description": "Mode 3 / Path B Native Date Input Widget (`ville.ui.form.DateField` — `STRAT-WIDGET-06`, `STRAT-CORE-06`).\n\nWraps a semantic `<input type=\"date\">` via `ville.ui.form.core.Input` with\nbidirectional ISO date string (`\"YYYY-MM-DD\"`) and `Date` object support\n(`getDateValue()` / `setDateValue()`).",
+      "description": "Mode 3 / Path B Popover-Backed DateField Widget (`ville.ui.form.DateField` — `STRAT-WIDGET-06`).\n\nStandards-first counterpart to `qx.ui.form.DateField` combining:\n - Editable text input (`textfield` child control) supporting ISO (`\"YYYY-MM-DD\"`)\n   and locale-friendly typed dates (`\"MM/DD/YYYY\"`, etc.).\n - Calendar toggle button (`button` child control with `CALENDAR` icon) placed via\n   `buttonPosition` (`\"inside-end\"` default, `\"inside-start\"`, `\"inline-end\"`, `\"inline-start\"`).\n - Top-Layer Popover (`popup` child control via `ville.ui.overlay.Popup` + `MPlacement`)\n   hosting a live themed `ville.ui.control.DateChooser` (`list` child control) that\n   adapts automatically across all 7 Chameleon themes and Light/Dark color schemes.",
       "examples": [],
-      "extends": "ville.ui.form.core.Input",
+      "extends": "ville.ui.core.Widget",
       "include": [
         "ville.ui.form.MForm"
       ],
@@ -16628,7 +16767,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": "datefield",
-      "semanticTag": "date",
+      "semanticTag": null,
       "construct": {
         "description": "",
         "params": [
@@ -16654,6 +16793,83 @@ globalThis.__VILLE_API_INDEX__ = {
           "group": null
         },
         {
+          "name": "variant",
+          "check": null,
+          "init": "\"default\"",
+          "event": "changeVariant",
+          "apply": "_applyVariant",
+          "nullable": true,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "size",
+          "check": null,
+          "init": "\"sm\"",
+          "event": "changeSize",
+          "apply": "_applySize",
+          "nullable": true,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "radius",
+          "check": null,
+          "init": "\"md\"",
+          "event": "changeRadius",
+          "apply": "_applyRadius",
+          "nullable": true,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "buttonPosition",
+          "check": null,
+          "init": "\"inside-end\"",
+          "event": "changeButtonPosition",
+          "apply": "_applyButtonPosition",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "value",
+          "check": "String",
+          "init": "\"\"",
+          "event": "changeValue",
+          "apply": "_applyValue",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "name",
+          "check": "String",
+          "init": "null",
+          "event": null,
+          "apply": "_applyName",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "placeholder",
+          "check": "String",
+          "init": "\"YYYY-MM-DD\"",
+          "event": null,
+          "apply": "_applyPlaceholder",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
           "name": "minDate",
           "check": "String",
           "init": "null",
@@ -16674,10 +16890,56 @@ globalThis.__VILLE_API_INDEX__ = {
           "themeable": false,
           "refine": false,
           "group": null
+        },
+        {
+          "name": "firstDayOfWeek",
+          "check": "Integer",
+          "init": "0",
+          "event": null,
+          "apply": "_applyFirstDayOfWeek",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "opened",
+          "check": "Boolean",
+          "init": "false",
+          "event": "changeOpened",
+          "apply": "_applyOpened",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
         }
       ],
       "events": [],
       "methods": [
+        {
+          "name": "_createChildControlImpl",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "id",
+              "type": "string",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "hash",
+              "type": "*",
+              "optional": true,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "ville.ui.core.Widget|null",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": true
+        },
         {
           "name": "formatIsoDate",
           "visibility": "public",
@@ -16692,6 +16954,32 @@ globalThis.__VILLE_API_INDEX__ = {
           ],
           "returnType": "string",
           "description": "Formats a JavaScript `Date` instance as an ISO `\"YYYY-MM-DD\"` string.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "parseDate",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "input",
+              "type": "string|Date|null",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "Date|null",
+          "description": "Parses `\"YYYY-MM-DD\"`, `\"MM/DD/YYYY\"`, or standard date strings into a local `Date`.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "isEmpty",
+          "visibility": "public",
+          "params": [],
+          "returnType": "boolean",
+          "description": "Returns `true` when the date field has no selected value.",
           "isDeprecated": false,
           "isOverride": false
         },
@@ -16719,31 +17007,205 @@ globalThis.__VILLE_API_INDEX__ = {
           "returnType": "void",
           "description": "Sets the date value from a JavaScript `Date` object or ISO `\"YYYY-MM-DD\"` string.",
           "isDeprecated": false,
-          "isOverride": true
+          "isOverride": false
         },
         {
-          "name": "setValue",
-          "visibility": "public",
+          "name": "_transformValue",
+          "visibility": "protected",
           "params": [
             {
               "name": "value",
-              "type": "Date|string|null",
+              "type": "Date|string|null|undefined",
               "optional": false,
               "defaultValue": null,
               "description": ""
             }
           ],
-          "returnType": "void",
-          "description": "Overridden `setValue` to accept both `Date` instances and ISO `\"YYYY-MM-DD\"` strings.",
+          "returnType": "string",
+          "description": "Normalizes `Date` instances and strings into ISO `\"YYYY-MM-DD\"` strings.",
           "isDeprecated": false,
-          "isOverride": true
+          "isOverride": false
+        },
+        {
+          "name": "open",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Opens the top-layer `DateChooser` calendar popover.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "close",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Closes the top-layer `DateChooser` calendar popover.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "toggle",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Toggles the top-layer `DateChooser` calendar popover.",
+          "isDeprecated": false,
+          "isOverride": false
         },
         {
           "name": "showPicker",
           "visibility": "public",
           "params": [],
           "returnType": "void",
-          "description": "Opens the browser's native date picker (`HTMLInputElement.prototype.showPicker()`).",
+          "description": "Alias for `open()` matching HTMLInputElement's `showPicker()` convention.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyVariant",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySize",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyRadius",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyButtonPosition",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyValue",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyName",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyPlaceholder",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
           "isDeprecated": false,
           "isOverride": false
         },
@@ -16766,6 +17228,40 @@ globalThis.__VILLE_API_INDEX__ = {
         },
         {
           "name": "_applyMaxDate",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyFirstDayOfWeek",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyOpened",
           "visibility": "protected",
           "params": [
             {
@@ -19751,7 +20247,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/form/ListItem.js",
-      "description": "Lightweight, non-DOM option/item descriptor for Ville UI data views\n(`SelectBox`, `ComboBox`, `List`, `CheckedList` — `STRAT-WIDGET-08`).\n\nUnlike legacy `qx.ui.form.ListItem` (which allocated a full `Widget` + `Atom` +\n`Image` + `Label` layout hierarchy per option), `ville.ui.form.ListItem` is a\npure reactive data descriptor (`ville.core.Object`) whose rows are materialized\nin C++ via `ville.ui.core.MDataView`'s pre-compiled `<template>` cloner.\n\nPreserves 100% API compatibility with classic Qooxdoo `new ListItem(label, icon, model)`\nand `MModelSelection` (`getModel()`, `setModel()`).",
+      "description": "Lightweight, non-DOM option/item descriptor for Ville UI data views\n(`SelectBox`, `ComboBox`, `List`, `CheckedList` — `STRAT-WIDGET-08`).\n\nUnlike classic `qx.ui.form.ListItem` (which allocated a full `Widget` + `Atom` +\n`Image` + `Label` layout hierarchy per option), `ville.ui.form.ListItem` is a\npure reactive data descriptor (`ville.core.Object`) whose rows are materialized\nin C++ via `ville.ui.core.MDataView`'s pre-compiled `<template>` cloner.\n\nPreserves 100% API compatibility with classic Qooxdoo `new ListItem(label, icon, model)`\nand `MModelSelection` (`getModel()`, `setModel()`).",
       "examples": [],
       "extends": "ville.core.Object",
       "include": [
@@ -20655,7 +21151,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/form/PinInput.js",
-      "description": "Segmented OTP / TOTP PIN Input Widget (`ville.ui.form.PinInput`).\n\nA modern form control not present in legacy Qooxdoo, designed for Two-Factor\nAuthentication (2FA / TOTP), one-time passcodes, and verification PINs:\n - Renders `length` (default `6`) single-character `<input>` cells inside a semantic\n   `role=\"group\"` container (`.ville-pin-input`).\n - Supports automatic focus advance on digit entry, `Backspace` retreat and clear,\n   `ArrowLeft` / `ArrowRight` cell navigation, and full multi-character clipboard\n   `paste` distribution across cells.\n - Fires `changeValue` on every edit and `complete` as soon as all `length` cells\n   are populated.\n - Implements `IField`, `IForm`, and `IStringForm` so `ville.ui.form.Form` validates\n   and reads `PinInput` like any standard form field.",
+      "description": "Segmented OTP / TOTP PIN Input Widget (`ville.ui.form.PinInput`).\n\nA modern form control beyond classic Qooxdoo v7, designed for Two-Factor\nAuthentication (2FA / TOTP), one-time passcodes, and verification PINs:\n - Renders `length` (default `6`) single-character `<input>` cells inside a semantic\n   `role=\"group\"` container (`.ville-pin-input`).\n - Supports automatic focus advance on digit entry, `Backspace` retreat and clear,\n   `ArrowLeft` / `ArrowRight` cell navigation, and full multi-character clipboard\n   `paste` distribution across cells.\n - Fires `changeValue` on every edit and `complete` as soon as all `length` cells\n   are populated.\n - Implements `IField`, `IForm`, and `IStringForm` so `ville.ui.form.Form` validates\n   and reads `PinInput` like any standard form field.",
       "examples": [],
       "extends": "ville.ui.core.Box",
       "include": [
@@ -21083,7 +21579,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/form/RadioButtonGroup.js",
-      "description": "Path B Semantic Radio Button Group (`STRAT-FORM-04` & `STRAT-CORE-09`).\n\nReplaces legacy `qx.ui.form.RadioButtonGroup` + `qx.ui.form.RadioGroup`\nmanager with a standards-backed `<div role=\"radiogroup\">` container that:\n1. Assigns a shared `name` attribute to every child `ville.ui.form.RadioButton`\n   so the browser natively handles mutual exclusion and arrow-key roving focus.\n2. Listens to a single bubbling native `\"change\"` event on the group container.\n3. Preserves Qooxdoo's `ISingleSelection` (`getSelection`, `setSelection`,\n   `resetSelection`, `getSelectables`) and `MModelSelection` (`getModelSelection`,\n   `setModelSelection`) contracts so `ville.data.controller.Form` binds cleanly.",
+      "description": "Path B Semantic Radio Button Group (`STRAT-FORM-04` & `STRAT-CORE-09`).\n\nStandards-first counterpart to `qx.ui.form.RadioButtonGroup` + `qx.ui.form.RadioGroup`\nmanager with a standards-backed `<div role=\"radiogroup\">` container that:\n1. Assigns a shared `name` attribute to every child `ville.ui.form.RadioButton`\n   so the browser natively handles mutual exclusion and arrow-key roving focus.\n2. Listens to a single bubbling native `\"change\"` event on the group container.\n3. Preserves Qooxdoo's `ISingleSelection` (`getSelection`, `setSelection`,\n   `resetSelection`, `getSelectables`) and `MModelSelection` (`getModelSelection`,\n   `setModelSelection`) contracts so `ville.data.controller.Form` binds cleanly.",
       "examples": [],
       "extends": "ville.ui.core.Box",
       "include": [
@@ -22203,7 +22699,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/form/Slider.js",
-      "description": "Mode 3 / Path B Range Slider Widget (`ville.ui.form.Slider` — `STRAT-WIDGET-06`, `STRAT-CORE-06`).\n\nReplaces the 30 KB legacy `qx.ui.form.Slider` (which manually computed pixel knob offsets\nin JS) with a single semantic `<input type=\"range\">` element via `ville.ui.form.core.Input`.",
+      "description": "Mode 3 / Path B Range Slider Widget (`ville.ui.form.Slider` — `STRAT-WIDGET-06`, `STRAT-CORE-06`).\n\nStandards-first counterpart to classic `qx.ui.form.Slider` (which manually computed pixel knob offsets\nin JS) with a single semantic `<input type=\"range\">` element via `ville.ui.form.core.Input`.",
       "examples": [],
       "extends": "ville.ui.form.core.Input",
       "include": [
@@ -22942,7 +23438,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/form/Tag.js",
-      "description": "Path B Semantic Pill/Chip Tag Widget (`ville.ui.form.Tag` — `STRAT-CORE-09`).\n\nReplaces the legacy `qx.ui.basic.Atom`-backed `qx.ui.form.Tag` with a lightweight\nsemantic `<span>` chip used inside `ville.ui.form.CheckedSelectBox` (and standalone\nfilter/status tag bars) with optional icon and removable `×` button.",
+      "description": "Path B Semantic Pill/Chip Tag Widget (`ville.ui.form.Tag` — `STRAT-CORE-09`).\n\nStandards-first counterpart to the `qx.ui.basic.Atom`-backed `qx.ui.form.Tag` with a lightweight\nsemantic `<span>` chip used inside `ville.ui.form.CheckedSelectBox` (and standalone\nfilter/status tag bars) with optional icon and removable `×` button.",
       "examples": [],
       "extends": "ville.ui.core.Box",
       "include": [],
@@ -23107,7 +23603,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/form/TextArea.js",
-      "description": "Path B Semantic `<textarea>` Widget (`STRAT-FORM-01` & `STRAT-WIDGET-03`).\n\nReplaces legacy `qx.ui.form.TextArea` (`qx.ui.form.AbstractField`) by extending\n`ville.ui.form.core.Input` directly with a `<textarea>` root tag, supporting\n`rows`, `wrap`, and CSS `field-sizing: content` (`autoSize`).",
+      "description": "Path B Semantic `<textarea>` Widget (`STRAT-FORM-01` & `STRAT-WIDGET-03`).\n\nStandards-first counterpart to `qx.ui.form.TextArea` (`qx.ui.form.AbstractField`) by extending\n`ville.ui.form.core.Input` directly with a `<textarea>` root tag, supporting\n`rows`, `wrap`, and CSS `field-sizing: content` (`autoSize`).",
       "examples": [],
       "extends": "ville.ui.form.core.Input",
       "include": [],
@@ -23921,7 +24417,6 @@ globalThis.__VILLE_API_INDEX__ = {
         "ville.ui.form.IField"
       ],
       "childClasses": [
-        "ville.ui.form.DateField",
         "ville.ui.form.PasswordField",
         "ville.ui.form.Slider",
         "ville.ui.form.Spinner",
@@ -25257,7 +25752,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/indicator/ProgressBar.js",
-      "description": "Mode 3 / Path B Semantic HTML5 `<progress>` Widget (`ville.ui.indicator.ProgressBar` — `STRAT-CORE-06`).\n\nReplaces legacy `qx.ui.indicator.ProgressBar` (which nested `Composite` + `Canvas`\ndivs and calculated percentages in JS) with a single native `<progress>` element.\nWhen `value` is `null`, the `<progress>` element automatically enters the native\nbrowser `:indeterminate` animation state.",
+      "description": "Mode 3 / Path B Semantic HTML5 `<progress>` Widget (`ville.ui.indicator.ProgressBar` — `STRAT-CORE-06`).\n\nStandards-first counterpart to `qx.ui.indicator.ProgressBar` (which nested `Composite` + `Canvas`\ndivs and calculated percentages in JS) with a single native `<progress>` element.\nWhen `value` is `null`, the `<progress>` element automatically enters the native\nbrowser `:indeterminate` animation state.",
       "examples": [],
       "extends": "ville.ui.core.Widget",
       "include": [],
@@ -28406,7 +28901,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/menu/CheckBox.js",
-      "description": "Mode 3 / Path B Checkable Menu Item (`ville.ui.menu.CheckBox` — `STRAT-CORE-09`).\n\nExtends `ville.ui.menu.Button` (`<button role=\"menuitemcheckbox\">`) with a reactive\nboolean `value` property, `aria-checked` state, and `<svg><use>` `CHECK` sprite icon\nwhen checked—eliminating legacy `qx.ui.menu.AbstractButton` and `ButtonLayout`.",
+      "description": "Mode 3 / Path B Checkable Menu Item (`ville.ui.menu.CheckBox` — `STRAT-CORE-09`).\n\nExtends `ville.ui.menu.Button` (`<button role=\"menuitemcheckbox\">`) with a reactive\nboolean `value` property, `aria-checked` state, and `<svg><use>` `CHECK` sprite icon\nwhen checked—using semantic HTML instead of `qx.ui.menu.AbstractButton` and `ButtonLayout`.",
       "examples": [],
       "extends": "ville.ui.menu.Button",
       "include": [],
@@ -28789,7 +29284,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/menu/RadioButton.js",
-      "description": "Mode 3 / Path B Radio Menu Item (`ville.ui.menu.RadioButton` — `STRAT-CORE-09`).\n\nExtends `ville.ui.menu.Button` (`<button role=\"menuitemradio\">`) managed by\n`ville.ui.form.RadioGroup`, syncing `aria-checked` and `CHECK` sprite indicator\nwith zero legacy `qx.ui.menu.AbstractButton` overhead.",
+      "description": "Mode 3 / Path B Radio Menu Item (`ville.ui.menu.RadioButton` — `STRAT-CORE-09`).\n\nExtends `ville.ui.menu.Button` (`<button role=\"menuitemradio\">`) managed by\n`ville.ui.form.RadioGroup`, syncing `aria-checked` and `CHECK` sprite indicator\nwithout `qx.ui.menu.AbstractButton` wrapper overhead.",
       "examples": [],
       "extends": "ville.ui.menu.Button",
       "include": [
@@ -29951,7 +30446,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/overlay/Modal.js",
-      "description": "Path B Top-Layer Semantic `<dialog>` Modal Widget (`STRAT-EVENT-02` & `STRAT-CORE-09`).\n\nReplaces legacy `qx.ui.window.Window` + `qx.ui.window.Manager` with the native\nHTML5 `<dialog class=\"ville-modal\">` element (`showModal()`, `close()`,\n`::backdrop`, top-layer promotion, native focus trapping, `Escape` cancel,\nand W3C Invoker Commands `command=\"show-modal\"` / `command=\"close\"`).\n\nIncludes `MRemoteChildrenHandling` and `MRemoteLayoutHandling` so calling\n`modal.add(child)` transparently populates the inner `pane` child control.",
+      "description": "Path B Top-Layer Semantic `<dialog>` Modal Widget (`STRAT-EVENT-02` & `STRAT-CORE-09`).\n\nStandards-first counterpart to `qx.ui.window.Window` + `qx.ui.window.Manager` with the native\nHTML5 `<dialog class=\"ville-modal\">` element (`showModal()`, `close()`,\n`::backdrop`, top-layer promotion, native focus trapping, `Escape` cancel,\nand W3C Invoker Commands `command=\"show-modal\"` / `command=\"close\"`).\n\nIncludes `MRemoteChildrenHandling` and `MRemoteLayoutHandling` so calling\n`modal.add(child)` transparently populates the inner `pane` child control.",
       "examples": [],
       "extends": "ville.ui.core.Widget",
       "include": [
@@ -30765,7 +31260,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/overlay/Popup.js",
-      "description": "Path B Top-Layer Popover Widget (`STRAT-EVENT-02` & `STRAT-CORE-09`).\n\nReplaces legacy `qx.ui.popup.Popup` + `qx.ui.popup.Manager` with the native\nHTML5 Popover API (`popover=\"auto\" | \"manual\" | \"hint\"`), `#top-layer`\nrendering, native light-dismiss, and CSS Anchor Positioning via\n`ville.ui.core.MPlacement`.",
+      "description": "Path B Top-Layer Popover Widget (`STRAT-EVENT-02` & `STRAT-CORE-09`).\n\nStandards-first counterpart to `qx.ui.popup.Popup` + `qx.ui.popup.Manager` with the native\nHTML5 Popover API (`popover=\"auto\" | \"manual\" | \"hint\"`), `#top-layer`\nrendering, native light-dismiss, and CSS Anchor Positioning via\n`ville.ui.core.MPlacement`.",
       "examples": [],
       "extends": "ville.ui.core.Box",
       "include": [
@@ -31473,7 +31968,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": "abstract",
       "sourcePath": "source/class/ville/ui/root/Abstract.js",
-      "description": "Abstract shared base class for Mode 3 root widgets (`ville.ui.root.*`).\n\nExtends `ville.ui.core.Widget` directly and includes `ville.ui.core.MChildrenHandling`\nto expose the public container API (`add`, `addAt`, `addBefore`, `addAfter`,\n`remove`, `removeAt`, `removeAll`, `getChildren`, `hasChildren`, `indexOf`)\nfor mounting top-level widgets without legacy layout or focus-handler queues.",
+      "description": "Abstract shared base class for Mode 3 root widgets (`ville.ui.root.*`).\n\nExtends `ville.ui.core.Widget` directly and includes `ville.ui.core.MChildrenHandling`\nto expose the public container API (`add`, `addAt`, `addBefore`, `addAfter`,\n`remove`, `removeAt`, `removeAll`, `getChildren`, `hasChildren`, `indexOf`)\nfor mounting top-level widgets without JS layout or focus-handler queues.",
       "examples": [],
       "extends": "ville.ui.core.Widget",
       "include": [
@@ -31593,7 +32088,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/splitpane/Pane.js",
-      "description": "A SplitPane divides an area into two resizable regions separated by a draggable splitter bar.\n\nBaseline 2025 Architecture:\n- Built on native CSS Flexbox (`HBox` for `\"horizontal\"`, `VBox` for `\"vertical\"`) and\n  W3C Pointer Events with `Element.setPointerCapture(e.pointerId)` on the splitter bar.\n- Eliminates the legacy `SplitPaneLayout` pixel-calculation engine and the `blocker` overlay div:\n  pointer capture routes all `pointermove` / `pointerup` events directly to the splitter even\n  over iframes or outside the window.",
+      "description": "A SplitPane divides an area into two resizable regions separated by a draggable splitter bar.\n\nBaseline 2025 Architecture:\n- Built on native CSS Flexbox (`HBox` for `\"horizontal\"`, `VBox` for `\"vertical\"`) and\n  W3C Pointer Events with `Element.setPointerCapture(e.pointerId)` on the splitter bar.\n- Replaces the JS `SplitPaneLayout` pixel-calculation engine and `blocker` overlay div with CSS Flexbox:\n  pointer capture routes all `pointermove` / `pointerup` events directly to the splitter even\n  over iframes or outside the window.",
       "examples": [],
       "extends": "ville.ui.core.Box",
       "include": [],
@@ -32249,7 +32744,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "interface",
       "classType": null,
       "sourcePath": "source/class/ville/ui/table/ITableModel.js",
-      "description": "Table Model Interface (`ville.ui.table.ITableModel` — `STRAT-CORE-09`, `STRAT-WIDGET-08`).\n\nPreserves Qooxdoo's timeless `qx.ui.table.ITableModel` contract while decoupling\nfrom legacy `TableScroller` / `TableClipper` DOM internals.",
+      "description": "Table Model Interface (`ville.ui.table.ITableModel` — `STRAT-CORE-09`, `STRAT-WIDGET-08`).\n\nPreserves Qooxdoo's timeless `qx.ui.table.ITableModel` contract while decoupling\nfrom classic `TableScroller` / `TableClipper` DOM internals.",
       "examples": [],
       "extends": null,
       "include": [],
@@ -32806,7 +33301,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/table/Table.js",
-      "description": "Ville UI's `QxLayout`-Style Take on `qx.ui.table.Table` (`ville.ui.table.Table` — `STRAT-WIDGET-08`, `STRAT-CORE-07`, `STRAT-CORE-09`).\n\nLayers Qooxdoo's high-level `qx.ui.table.Table` developer ergonomics directly onto\nVille UI's pure semantic HTML5 `<table>` foundation (`SimpleTable`):\n - **Zero `TableScroller` / `TableClipper` / `TablePane` Bloat**: Renders a real semantic\n   `<table>` (`<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th scope=\"col\">`, `<td>`) inside a\n   native overflow scroll container (`scrollend`) with sticky `<thead>` (`position: sticky`).\n - **100% `ITableModel` / `ville.ui.table.model.Simple` Contract**:\n   Accepts `new ville.ui.table.Table(tableModel)` or `setTableModel(model)`, automatically\n   synchronizing columns, sorting (`sortByColumn`), filtering (`searchQuery`), and edits (`setValue`).\n - **Two-Tier Vertical Scaling (`STRAT-WIDGET-08`)**:\n   * **Tier 1 (< `virtualThreshold` rows, default 250)**: Native CSS `content-visibility: auto` on `<tr>`.\n   * **Tier 2 (>= `virtualThreshold` rows, up to 100,000+ rows)**: Windowed `<tbody>` rendering\n     only the visible viewport slice (~35 rows) + top/bottom `<tr class=\"ville-table-spacer\">` rows\n     driven by native `scroll` / `scrollend` events at 60/120 FPS.\n - **Wide-Table & Pinned Columns Architecture (`2026-12-04`)**:\n   * Supports dozens of columns cleanly via `wideMode` (`\"auto\" | \"true\" | \"false\"`), `minColumnWidth`,\n     horizontal `MScrollShadow`, **Frozen/Pinned Left & Right Columns** (`pinnedLeftColumns`,\n     `pinnedRightColumns` via CSS `position: sticky` + dynamic scroll-edge elevation shadow),\n     per-column visibility (`setColumnVisible(col, bool)`), and an interactive `#top-layer`\n     **Column Visibility Chooser Popover** (`columnMenuVisible: true`).\n - **Inline Double-Click Cell Editing**, **Pointer-Captured Column Resizing**, and\n   **Zero-DOM-Mutation Live Search Highlighting (`CSS.highlights`)**.",
+      "description": "Ville UI's `QxLayout`-Style Take on `qx.ui.table.Table` (`ville.ui.table.Table` — `STRAT-WIDGET-08`, `STRAT-CORE-07`, `STRAT-CORE-09`).\n\nLayers Qooxdoo's high-level `qx.ui.table.Table` developer ergonomics directly onto\nVille UI's pure semantic HTML5 `<table>` foundation (`SimpleTable`):\n - **Direct Semantic `<table>` Architecture**: Renders a real semantic\n   `<table>` (`<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th scope=\"col\">`, `<td>`) inside a\n   native overflow scroll container (`scrollend`) with sticky `<thead>` (`position: sticky`).\n - **100% `ITableModel` / `ville.ui.table.model.Simple` Contract**:\n   Accepts `new ville.ui.table.Table(tableModel)` or `setTableModel(model)`, automatically\n   synchronizing columns, sorting (`sortByColumn`), filtering (`searchQuery`), and edits (`setValue`).\n - **Two-Tier Vertical Scaling (`STRAT-WIDGET-08`)**:\n   * **Tier 1 (< `virtualThreshold` rows, default 250)**: Native CSS `content-visibility: auto` on `<tr>`.\n   * **Tier 2 (>= `virtualThreshold` rows, up to 100,000+ rows)**: Windowed `<tbody>` rendering\n     only the visible viewport slice (~35 rows) + top/bottom `<tr class=\"ville-table-spacer\">` rows\n     driven by native `scroll` / `scrollend` events at 60/120 FPS.\n - **Wide-Table & Pinned Columns Architecture (`2026-12-04`)**:\n   * Supports dozens of columns cleanly via `wideMode` (`\"auto\" | \"true\" | \"false\"`), `minColumnWidth`,\n     horizontal `MScrollShadow`, **Frozen/Pinned Left & Right Columns** (`pinnedLeftColumns`,\n     `pinnedRightColumns` via CSS `position: sticky` + dynamic scroll-edge elevation shadow),\n     per-column visibility (`setColumnVisible(col, bool)`), and an interactive `#top-layer`\n     **Column Visibility Chooser Popover** (`columnMenuVisible: true`).\n - **Inline Double-Click Cell Editing**, **Pointer-Captured Column Resizing**, and\n   **Zero-DOM-Mutation Live Search Highlighting (`CSS.highlights`)**.",
       "examples": [],
       "extends": "ville.ui.core.Box",
       "include": [],
@@ -33630,7 +34125,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/table/cellrenderer/Boolean.js",
-      "description": "Boolean Table Data Cell Renderer (`ville.ui.table.cellrenderer.Boolean` / `qx.ui.table.cellrenderer.Boolean`).\n\nRenders boolean values as a centered semantic `<input type=\"checkbox\" disabled>` indicator\ninside `<td>` with zero legacy image sprites required.",
+      "description": "Boolean Table Data Cell Renderer (`ville.ui.table.cellrenderer.Boolean` / `qx.ui.table.cellrenderer.Boolean`).\n\nRenders boolean values as a centered semantic `<input type=\"checkbox\" disabled>` indicator\ninside `<td>` with no image sprites required.",
       "examples": [],
       "extends": "ville.ui.table.cellrenderer.Abstract",
       "include": [],
@@ -35616,7 +36111,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/table/model/Filtered.js",
-      "description": "Qooxdoo compatibility subclass for `ville.ui.table.model.Filtered`.\n\nSince `ville.ui.table.model.Simple` natively includes `filter()`, `setSearchQuery()`,\nand `resetFilter()`, `Filtered` extends `Simple` directly and adds `addNumericFilter()`\nand `addBetweenFilter()` helpers for legacy Qooxdoo applications.",
+      "description": "Qooxdoo compatibility subclass for `ville.ui.table.model.Filtered`.\n\nSince `ville.ui.table.model.Simple` natively includes `filter()`, `setSearchQuery()`,\nand `resetFilter()`, `Filtered` extends `Simple` directly and adds `addNumericFilter()`\nand `addBetweenFilter()` helpers for existing Qooxdoo applications.",
       "examples": [],
       "extends": "ville.ui.table.model.Simple",
       "include": [],
