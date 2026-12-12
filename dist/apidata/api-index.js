@@ -25347,6 +25347,11 @@ globalThis.__VILLE_API_INDEX__ = {
           "value": "{"
         },
         {
+          "name": "MORE_HORIZONTAL",
+          "kind": "constant",
+          "value": "{"
+        },
+        {
           "name": "ensureSpriteSymbol",
           "kind": "method",
           "params": [
@@ -29002,7 +29007,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "type": "class",
       "classType": null,
       "sourcePath": "source/class/ville/ui/menu/Menu.js",
-      "description": "Mode 3 Menu widget (`ville.ui.menu.Menu`) backed by the native HTML Popover API\n(`popover=\"auto\"`).\n\nEliminates `qx.ui.menu.Manager`, `MPlacement`, `Blocker`, and `MenuSlideBar` in favor\nof top-layer popover promotion, native light-dismiss, CSS `:hover` / `:focus`, and\nCSS overflow scrolling.",
+      "description": "Mode 3 Menu widget (`ville.ui.menu.Menu`) backed by the native HTML Popover API\n(`popover=\"auto\"`).\n\nEliminates `qx.ui.menu.Manager`, `MPlacement`, `Blocker`, and `MenuSlideBar` in favor\nof top-layer popover promotion, native light-dismiss, CSS `:hover` / `:focus`,\nnested submenu coordination (hover-intent + `ArrowRight`/`ArrowLeft` keyboard nav),\nand CSS overflow scrolling.",
       "examples": [],
       "extends": "ville.ui.core.Box",
       "include": [],
@@ -29159,6 +29164,24 @@ globalThis.__VILLE_API_INDEX__ = {
           "isOverride": false
         },
         {
+          "name": "_cancelHoverTimers",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "Cancels any pending hover-intent open/close timers on this menu\n(and propagates upward so moving diagonally into a submenu keeps parents open).",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "focusFirstItem",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Focuses the first selectable item in this menu (used on keyboard submenu open).",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
           "name": "_onPopoverToggle",
           "visibility": "protected",
           "params": [
@@ -29188,7 +29211,7 @@ globalThis.__VILLE_API_INDEX__ = {
             }
           ],
           "returnType": "void",
-          "description": "Property apply handler for `open`. Calls `showPopover()` / `hidePopover()`\nonly when out of sync with `:popover-open`.",
+          "description": "Property apply handler for `open`. Calls `showPopover({ source })` / `hidePopover()`\nonly when out of sync with `:popover-open`.",
           "isDeprecated": false,
           "isOverride": false
         },
@@ -29270,7 +29293,24 @@ globalThis.__VILLE_API_INDEX__ = {
             }
           ],
           "returnType": "void",
-          "description": "Coordinates opening/closing nested submenus when hovering over menu items.\nVisual hover highlighting is controlled purely by CSS `:hover` without DOM attribute churn.",
+          "description": "Coordinates opening/closing nested submenus when hovering over menu items,\nwith brief hover-intent delays so diagonal pointer movement into a submenu\nfeels smooth and never flickers.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_onKeyDown",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "e",
+              "type": "Object",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Keydown event wrapper."
+            }
+          ],
+          "returnType": "void",
+          "description": "WAI-ARIA keyboard navigation (`ArrowDown`, `ArrowUp`, `Home`, `End`,\n`ArrowRight` to open submenu, `ArrowLeft` / `Escape` to close submenu).",
           "isDeprecated": false,
           "isOverride": false
         }
@@ -38959,6 +38999,17 @@ globalThis.__VILLE_API_INDEX__ = {
           "group": null
         },
         {
+          "name": "overflowMode",
+          "check": null,
+          "init": "\"auto\"",
+          "event": null,
+          "apply": "_applyOverflowMode",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
           "name": "useViewTransition",
           "check": "Boolean",
           "init": "false",
@@ -39132,6 +39183,95 @@ globalThis.__VILLE_API_INDEX__ = {
           "isOverride": false
         },
         {
+          "name": "_renderOverflowButtonIcon",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_setupVendorThemeListener",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_onVendorThemeChange",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyOverflowMode",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_getEffectiveOverflowMode",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_ensureOverflowMenu",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_toggleOverflowMenu",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_clearOverflowMenuArtifacts",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_updateMenuOverflowState",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "horizontal",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
           "name": "_setupOverflowObserver",
           "visibility": "protected",
           "params": [],
@@ -39145,7 +39285,7 @@ globalThis.__VILLE_API_INDEX__ = {
           "visibility": "protected",
           "params": [],
           "returnType": "void",
-          "description": "Evaluates tab bar overflow dimensions and updates Hero UI `ScrollShadow`\n(`data-scroll-shadow=\"none|left|right|both|top|bottom\"`) and the `<` / `>`\noverflow scroll buttons.",
+          "description": "Evaluates tab bar overflow dimensions and updates either:\n- Fluent 2 `...` overflow menu mode (`overflowMode=\"menu\"` or `fluent` theme)\n- ScrollShadow + `<` / `>` prev/next scroll buttons mode (all other themes)",
           "isDeprecated": false,
           "isOverride": false
         },

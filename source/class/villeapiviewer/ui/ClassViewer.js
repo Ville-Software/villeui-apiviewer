@@ -175,23 +175,145 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
       return box;
     },
 
-    renderClassView() {
+    renderWelcomeView() {
       this.removeAll();
+      const totalCount = this.__apiIndex.getClassCount();
+
+      // 1. Developer Welcome Card (Chris / SQville)
+      const heroPaper = new ville.ui.core.Paper();
+      heroPaper.addClass("ville-apiviewer-card ville-apiviewer-welcome-hero");
+
+      const heroTop = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      heroTop.setStyles({ "flex-wrap": "wrap" });
+      const heroLogo = new ville.ui.basic.Image("./assets/villeui_logo.svg", "Ville UI Logo", 32, 32);
+      heroLogo.setStyles({ flexShrink: "0" });
+      const heroTitle = new ville.ui.typography.Title(1, "Welcome to Ville UI");
+      const heroBadge = new ville.ui.form.Tag(`v1.0.0 Guadalupe · ${totalCount} Definitions`);
+      heroBadge.addClass("ville-apiviewer-type-badge ville-apiviewer-type-badge--class");
+      heroTop.add(heroLogo, heroTitle, heroBadge);
+
+      const devNote = new ville.ui.core.Box("div");
+      devNote.addClass("ville-apiviewer-prose ville-apiviewer-welcome-note");
+      devNote.getContentElement().setAttribute(
+        "html",
+        `<p>Hey there — thanks for stopping by to explore the <strong>Ville UI API Viewer</strong>. ` +
+          `I'm <strong>Chris (SQville)</strong>, and I built Ville UI to bring the structured OOP widget ergonomics of classic Qooxdoo ` +
+          `into modern, zero-build ES2025 JavaScript and semantic HTML5. Whether you are evaluating Ville UI for a new application, ` +
+          `migrating from Qooxdoo v7, or diving into the widget hierarchy, you can inspect every class, mixin, interface, theme, and kernel primitive right here.</p>` +
+          `<p class="ville-apiviewer-welcome-sig">— Chris (SQville)</p>`
+      );
+
+      heroPaper.add(heroTop, devNote);
+      this.add(heroPaper);
+
+      // 2. Mini-Bento Box of Ville UI Features (inspired by the MindMap static site)
+      const bentoSection = new ville.ui.core.Box("section");
+      bentoSection.addClass("ville-apiviewer-welcome-bento-wrap");
+
+      const bentoHeading = new ville.ui.typography.Title(3, "Ville UI at a Glance");
+      bentoHeading.addClass("ville-apiviewer-welcome-subhead");
+      bentoSection.add(bentoHeading);
+
+      const bentoGrid = new ville.ui.core.Box("div");
+      bentoGrid.addClass("ville-apiviewer-bento-grid");
+
+      const bentoTiles = [
+        {
+          tag: "Core OOP",
+          title: "Pure ES2025 Classes & Kernel",
+          desc: "Single inheritance, mixins, interfaces, and typed properties with zero build step and zero framework lock-in.",
+          target: "ville.Class",
+          featured: true
+        },
+        {
+          tag: "HTML5",
+          title: "Semantic DOM & Popover API",
+          desc: "Native <dialog>, popover, and accessible HTML5 elements styled cleanly with CSS custom properties.",
+          target: "ville.ui.overlay.Modal"
+        },
+        {
+          tag: "Theming",
+          title: "7 Live Light/Dark Themes",
+          desc: "Hot-swap Ville, Mantine, Fluent 2, Shadcn, HeroUI, DaisyUI, and Qooxdoo Classic at runtime.",
+          target: "ville.ui.theme.manager.Meta"
+        },
+        {
+          tag: "Data",
+          title: "Reactive Properties & Binding",
+          desc: "Observable arrays, single-value property binding, and Fetch stores that keep views in sync.",
+          target: "ville.data.store.Fetch"
+        },
+        {
+          tag: "Enterprise",
+          title: "Virtual Data Table",
+          desc: "Virtualized rows, column sorting, custom cell renderers, and desktop-grade keyboard navigation.",
+          target: "ville.ui.table.Table"
+        },
+        {
+          tag: "Migration",
+          title: "Qooxdoo v7 → Ville UI Bridge",
+          desc: "Familiar qx.* class patterns, namespaces, and built-in v7.9 alias resolution for smooth upgrades.",
+          target: "ville.locale.Manager"
+        }
+      ];
+
+      for (const tile of bentoTiles) {
+        const card = new ville.ui.core.Box("button");
+        card.addClass(
+          tile.featured
+            ? "ville-apiviewer-bento-tile ville-apiviewer-bento-tile--featured"
+            : "ville-apiviewer-bento-tile"
+        );
+        card.getContentElement().setAttributes({
+          type: "button",
+          "data-target-class": tile.target,
+          html:
+            `<span class="ville-apiviewer-bento-tag">${tile.tag}</span>` +
+            `<strong class="ville-apiviewer-bento-title">${tile.title}</strong>` +
+            `<span class="ville-apiviewer-bento-desc">${this._formatInlineDoc(tile.desc)}</span>` +
+            `<span class="ville-apiviewer-bento-link">Inspect ${tile.target} →</span>`
+        });
+        card.addListener("click", () => {
+          this.fireDataEvent("navigateClass", tile.target);
+        });
+        bentoGrid.add(card);
+      }
+
+      bentoSection.add(bentoGrid);
+      this.add(bentoSection);
+
+      // 3. API Viewer Application Features List
+      const featuresPaper = new ville.ui.core.Paper();
+      featuresPaper.addClass("ville-apiviewer-card ville-apiviewer-welcome-features");
+
+      const featuresTitle = new ville.ui.typography.Title(3, "API Viewer Features");
+      const featuresList = new ville.ui.core.Box("div");
+      featuresList.addClass("ville-apiviewer-welcome-feature-list");
+      featuresList.getContentElement().setAttribute(
+        "html",
+        `<ul>` +
+          `<li><strong>Instant Search &amp; qx.* Aliases:</strong> Filter across all ${totalCount} indexed definitions (236 classes, mixins, interfaces, and themes plus 33 kernel primitives), Qooxdoo v7.9 aliases, properties, methods, and events.</li>` +
+          `<li><strong>Hierarchical Package Explorer:</strong> Browse all 12 <code>ville.*</code> namespaces with semantic type icons and one-click Expand / Collapse controls in the sidebar.</li>` +
+          `<li><strong>Inherited &amp; Protected Views:</strong> Toggle <strong>Inherited</strong> in the toolbar to merge superclass and mixin members with origin links, or toggle <strong>Protected</strong> to inspect <code>_protected</code> subclass hooks.</li>` +
+          `<li><strong>Icon &amp; Visibility Key:</strong> Open <strong>Key</strong> in the top bar anytime for a quick reference to every file icon and visibility badge.</li>` +
+          `<li><strong>Resizable Workspace &amp; Deep-Linking:</strong> Drag the SplitPane divider to resize the sidebar, toggle Light/Dark mode (persisted in <code>localStorage</code>), and share direct <code>#className</code> URLs.</li>` +
+        `</ul>`
+      );
+
+      featuresPaper.add(featuresTitle, featuresList);
+      this.add(featuresPaper);
+    },
+
+    renderClassView() {
       const className = this.getCurrentClass();
-      const info = this.__apiIndex.getClassInfo(className);
+      const info = className ? this.__apiIndex.getClassInfo(className) : null;
 
       if (!info) {
-        const emptyCard = new ville.ui.core.Paper();
-        emptyCard.addClass("ville-apiviewer-card");
-        emptyCard.add(
-          new ville.ui.typography.Title(2, "Select a class from the package tree"),
-          new ville.ui.typography.Text(
-            `Browse all ${this.__apiIndex.getClassCount()} Path B classes, mixins, interfaces, and themes in @villeui/core v1.0.0 (Guadalupe).`
-          )
-        );
-        this.add(emptyCard);
+        this.renderWelcomeView();
         return;
       }
+
+      this.removeAll();
 
       const includeInherited = this.getShowInherited();
       const includeProtected = this.getShowProtected();

@@ -212,6 +212,9 @@ qx.Class.define("villeapiviewer.Application", {
       this.__packageTree.addListener("selectClass", (e) => {
         this.selectClass(e.getData(), true);
       });
+      this.__packageTree.addListener("selectWelcome", () => {
+        this.showWelcome(true);
+      });
       leftPane.add(this.__packageTree);
 
       const rightPane = new ville.ui.core.Box("div");
@@ -254,24 +257,49 @@ qx.Class.define("villeapiviewer.Application", {
         }
       }
 
-      // Wire URL hash deep-linking (#ville.ui.table.Table)
+      // Wire URL hash deep-linking (#ville.ui.table.Table) or default to Welcome Page
       const initialHash =
         typeof window !== "undefined" && window.location && window.location.hash
-          ? window.location.hash.slice(1)
+          ? window.location.hash.slice(1).trim()
           : "";
-      const initialClass =
-        this.__apiIndex.getClassInfo(initialHash)
-          ? initialHash
-          : "ville.ui.table.Table";
-      this.selectClass(initialClass, false);
+      if (initialHash && this.__apiIndex.getClassInfo(initialHash)) {
+        this.selectClass(initialHash, false);
+      } else {
+        this.showWelcome(false);
+      }
 
       if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
         window.addEventListener("hashchange", () => {
           const target = (window.location.hash || "").replace(/^#/, "").trim();
-          if (target && this.__apiIndex.getClassInfo(target)) {
+          if (!target || target.toLowerCase() === "welcome") {
+            this.showWelcome(false);
+          } else if (this.__apiIndex.getClassInfo(target)) {
             this.selectClass(target, false);
           }
         });
+      }
+    },
+
+    /**
+     * Displays the API Viewer Welcome Page, highlights the Welcome nav item,
+     * clears package tree selection, and optionally clears `window.location.hash`.
+     *
+     * @param {boolean} [updateHash=true] Whether to clear `window.location.hash`.
+     */
+    showWelcome(updateHash = true) {
+      this.__classViewer.setCurrentClass(null);
+      this.__classViewer.renderWelcomeView();
+      this.__packageTree.setWelcomeSelected(true);
+      if (updateHash && typeof window !== "undefined" && window.location && window.location.hash) {
+        if (window.history && typeof window.history.replaceState === "function") {
+          window.history.replaceState(
+            null,
+            "",
+            window.location.pathname + window.location.search
+          );
+        } else {
+          window.location.hash = "";
+        }
       }
     },
 
@@ -285,6 +313,7 @@ qx.Class.define("villeapiviewer.Application", {
     selectClass(className, updateHash = true) {
       const info = this.__apiIndex.getClassInfo(className);
       if (!info) return;
+      this.__packageTree.setWelcomeSelected(false);
       this.__classViewer.setCurrentClass(info.name);
       this.__packageTree.selectClassNode(info.name);
       if (

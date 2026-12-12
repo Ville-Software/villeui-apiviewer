@@ -129,15 +129,36 @@ function runApiViewerTestSuite() {
   );
   assert.strictEqual(
     app.getClassViewer().getCurrentClass(),
-    "ville.ui.table.Table",
-    "Default initial class is ville.ui.table.Table"
+    null,
+    "Default initial view is the Welcome Page (currentClass is null)"
   );
 
-  // Verify Expand All / Collapse to Top-Level on PackageTree
+  // Verify Welcome Page is selected and all left nav folders start collapsed
   const pkgTreeWidget = app.getPackageTree();
-  pkgTreeWidget.expandAll();
+  assert.strictEqual(
+    pkgTreeWidget.isWelcomeSelected(),
+    true,
+    "Welcome nav item is selected on initial boot"
+  );
   const rootFolder = pkgTreeWidget.getTree().getRoot();
   const topFolders = rootFolder.getChildren().filter((c) => c.isFolder());
+  assert.strictEqual(
+    rootFolder.getOpen(),
+    true,
+    "Root 'ville' folder starts open on initial boot so top-level namespaces and classes are visible"
+  );
+  assert.ok(
+    topFolders.every((f) => !f.getOpen()),
+    "All top-level package folders underneath 'ville' start collapsed on initial boot"
+  );
+
+  const welcomeHtml = ville.html.Serializer.serialize(app.getAppShell());
+  assert.ok(welcomeHtml.includes("Welcome to Ville UI"), "Initial HTML renders Welcome Page heading");
+  assert.ok(welcomeHtml.includes("Chris (SQville)"), "Initial HTML includes developer welcome message");
+  assert.ok(welcomeHtml.includes("API Viewer Features"), "Initial HTML includes API Viewer features section");
+
+  // Verify Expand All / Collapse to Top-Level on PackageTree
+  pkgTreeWidget.expandAll();
   assert.ok(
     rootFolder.getOpen() && topFolders.every((f) => f.getOpen()),
     "expandAll() opens root and all top-level/nested package folders"
@@ -160,8 +181,26 @@ function runApiViewerTestSuite() {
     "ville.locale.Manager",
     "selectClass('qx.locale.Manager') navigates to ville.locale.Manager"
   );
+  assert.strictEqual(
+    pkgTreeWidget.isWelcomeSelected(),
+    false,
+    "Selecting a class deselects the Welcome nav item"
+  );
+
+  // Return to Welcome Page cleanly
+  app.showWelcome(false);
+  assert.strictEqual(
+    app.getClassViewer().getCurrentClass(),
+    null,
+    "showWelcome() returns to Welcome Page"
+  );
+  assert.strictEqual(
+    pkgTreeWidget.isWelcomeSelected(),
+    true,
+    "showWelcome() re-selects the Welcome nav item"
+  );
   console.log(
-    "✅ [4/6] villeapiviewer.Application boots in Flagship Green 'ville' theme, expand/collapse tree & qx-alias navigation verified."
+    "✅ [4/6] villeapiviewer.Application boots on Welcome Page with collapsed tree, expand/collapse & qx-alias navigation verified."
   );
 
   // 5. Verify 'Inherited' and 'Protected' toggles on ville.ui.form.Button

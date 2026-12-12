@@ -9,7 +9,10 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
 
   events: {
     /** Fired when a class, mixin, interface, or theme is selected (`data`: full class name). */
-    selectClass: "qx.event.type.Data"
+    selectClass: "qx.event.type.Data",
+
+    /** Fired when the user selects the Welcome Page navigation item. */
+    selectWelcome: "qx.event.type.Event"
   },
 
   construct(apiIndex) {
@@ -17,6 +20,7 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
     this.__apiIndex = apiIndex || villeapiviewer.dao.ApiIndex.getInstance();
     this.__fileNodeMap = new Map();
     this.__folderNodeMap = new Map();
+    this.__welcomeSelected = false;
     this._registerApiTypeGlyphs();
 
     this.addClass("ville-apiviewer-sidebar");
@@ -33,7 +37,35 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
       this._onSearchQueryChange(e.getData() || "");
     });
 
-    // 2. Section header row (`API PACKAGES (237)` + Expand All / Collapse All buttons)
+    // 2. Dedicated Welcome Page navigation section (below Filter, above API Packages)
+    this.__welcomeSection = new ville.ui.core.Box("div");
+    this.__welcomeSection.addClass("ville-apiviewer-welcome-nav");
+
+    const homeIconSvg =
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>' +
+      '<path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' +
+      "</svg>";
+
+    this.__welcomeNavItem = new ville.ui.core.Box("button");
+    this.__welcomeNavItem.addClass("ville-apiviewer-welcome-nav-item");
+    this.__welcomeNavItem.getContentElement().setAttributes({
+      type: "button",
+      "data-selected": "false",
+      html:
+        `<span class="ville-apiviewer-welcome-nav-icon">${homeIconSvg}</span>` +
+        `<span class="ville-apiviewer-welcome-nav-text">Welcome</span>`
+    });
+    this.__welcomeNavItem.addListener("click", () => {
+      if (this.__searchInput && this.__searchInput.getValue()) {
+        this.__searchInput.setValue("");
+        this._onSearchQueryChange("");
+      }
+      this.fireEvent("selectWelcome");
+    });
+    this.__welcomeSection.add(this.__welcomeNavItem);
+
+    // 3. Section header row (`API PACKAGES (269)` + Expand All / Collapse All buttons)
     this.__statusText = new ville.ui.typography.Text(
       `API Packages (${this.__apiIndex.getClassCount()})`
     );
@@ -83,7 +115,7 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
     this.__sectionHeader.addClass("ville-apiviewer-section-header");
     this.__sectionHeader.add(this.__statusText, this.__treeActions);
 
-    // 3. Hierarchical Package Tree (`ville.ui.tree.Tree` styled as `ville` nav tree)
+    // 4. Hierarchical Package Tree (`ville.ui.tree.Tree` styled as `ville` nav tree)
     this.__tree = new ville.ui.tree.Tree();
     this.__tree.addClass("ville-apiviewer-nav-tree");
     this.__tree.setWithLines(false);
@@ -100,12 +132,13 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
       }
     });
 
-    // 4. Filtered Search Results Container (shown when search query is non-empty)
+    // 5. Filtered Search Results Container (shown when search query is non-empty)
     this.__searchResultsBox = new ville.ui.layout.VStack({ gap: "xs" });
     this.__searchResultsBox.setVisibility("excluded");
 
     this.add(
       this.__searchInput,
+      this.__welcomeSection,
       this.__sectionHeader,
       this.__tree,
       this.__searchResultsBox
@@ -118,6 +151,15 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
 
     /** @type {ville.ui.form.TextField} @private */
     __searchInput: null,
+
+    /** @type {ville.ui.core.Box} @private */
+    __welcomeSection: null,
+
+    /** @type {ville.ui.core.Box} @private */
+    __welcomeNavItem: null,
+
+    /** @type {boolean} @private */
+    __welcomeSelected: false,
 
     /** @type {ville.ui.typography.Text} @private */
     __statusText: null,
@@ -270,7 +312,7 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
           const subFolder = new ville.ui.tree.TreeFolder(
             `${subPkg.name} (${subPkg.totalCount})`
           );
-          subFolder.setOpen(depth < 2);
+          subFolder.setOpen(false);
           subFolder.setModel(subPkg.fullPackage);
           this.__folderNodeMap.set(subPkg.fullPackage, subFolder);
           populateFolder(subPkg, subFolder, depth + 1);
@@ -337,6 +379,38 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
     },
 
     /**
+     * Highlights or clears the dedicated Welcome Page navigation item.
+     * When selected, clears any active selection in the package tree.
+     *
+     * @param {boolean} selected Whether the Welcome Page is currently active.
+     */
+    setWelcomeSelected(selected) {
+      const isSelected = Boolean(selected);
+      this.__welcomeSelected = isSelected;
+      if (this.__welcomeNavItem) {
+        const el = this.__welcomeNavItem.getContentElement();
+        el.setAttribute("data-selected", isSelected ? "true" : "false");
+        if (isSelected) {
+          el.setAttribute("aria-current", "page");
+        } else {
+          el.setAttribute("aria-current", null);
+        }
+      }
+      if (isSelected && this.__tree) {
+        this.__tree.setSelection([]);
+      }
+    },
+
+    /**
+     * Returns whether the Welcome Page navigation item is currently selected.
+     *
+     * @returns {boolean}
+     */
+    isWelcomeSelected() {
+      return this.__welcomeSelected;
+    },
+
+    /**
      * Programmatically highlights a class node in the package tree and opens
      * its parent package folders.
      *
@@ -345,6 +419,8 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
     selectClassNode(className) {
       const node = this.__fileNodeMap.get(className);
       if (!node) return;
+
+      this.setWelcomeSelected(false);
 
       const parts = className.split(".");
       for (let i = 1; i < parts.length; i++) {
