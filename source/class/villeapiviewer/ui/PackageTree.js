@@ -31,7 +31,11 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
       `Filter ${this.__apiIndex.getClassCount()} classes, qx.*, props...`
     );
     this.__searchInput.addListener("input", (e) => {
-      this._onSearchQueryChange(e.getData() || "");
+      const val =
+        e && typeof e.getData === "function"
+          ? e.getData()
+          : this.__searchInput.getValue();
+      this._onSearchQueryChange(val || "");
     });
     this.__searchInput.addListener("changeValue", (e) => {
       this._onSearchQueryChange(e.getData() || "");
@@ -65,7 +69,7 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
     });
     this.__welcomeSection.add(this.__welcomeNavItem);
 
-    // 3. Section header row (`API PACKAGES (269)` + Expand All / Collapse All buttons)
+    // 3. Section header row (`API PACKAGES (274)` + Expand All / Collapse All buttons)
     this.__statusText = new ville.ui.typography.Text(
       `API Packages (${this.__apiIndex.getClassCount()})`
     );
@@ -319,7 +323,7 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
           folderWidget.add(subFolder);
         }
 
-        const sortedClasses = (pkgNode.classes || []).slice().sort((a, b) =>
+        const sortedClasses = (pkgNode.classes || []).toSorted((a, b) =>
           a.shortName.localeCompare(b.shortName)
         );
         for (const clsInfo of sortedClasses) {

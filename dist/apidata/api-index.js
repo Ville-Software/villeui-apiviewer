@@ -2,7 +2,7 @@ globalThis.__VILLE_API_INDEX__ = {
   "version": "1.0.0",
   "release": "Guadalupe",
   "theme": "ville",
-  "totalClasses": 269,
+  "totalClasses": 274,
   "classes": {
     "ville.core.Router": {
       "name": "ville.core.Router",
@@ -6283,6 +6283,102 @@ globalThis.__VILLE_API_INDEX__ = {
       "methods": [],
       "statics": []
     },
+    "ville.theme.clean.Appearance": {
+      "name": "ville.theme.clean.Appearance",
+      "shortName": "Appearance",
+      "packageName": "ville.theme.clean",
+      "type": "theme",
+      "classType": null,
+      "sourcePath": "source/class/ville/theme/clean/Appearance.js",
+      "description": "ville.Clean Complete 65-Widget Appearance Theme (`ville.theme.clean.Appearance`).\n\nSemantic UI-inspired appearance mapping across Ville UI's complete widget catalog\nand 4-Tier states (`disabled`, `loading`, `invalid`, `checked`, `active`, `opened`,\n`expanded`, `variant-*`, `size-*`, `radius-*`, `gap-*`, `justify-*`, `align-*`).\nEmits Semantic UI-flavored `.ui-*` slot classes alongside `.ville-*` semantic hooks\nbacked by `source/resource/ville/css/vendors/clean/{tokens,components}.css` across\nall three variants (`Clean - Default`, `Clean - Raised`, `Clean - Classic`) in\nboth Light and Dark modes.",
+      "examples": [],
+      "extends": "ville.theme.ville.Appearance",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.theme.clean.Classic": {
+      "name": "ville.theme.clean.Classic",
+      "shortName": "Classic",
+      "packageName": "ville.theme.clean",
+      "type": "theme",
+      "classType": null,
+      "sourcePath": "source/class/ville/theme/clean/Classic.js",
+      "description": "ville.Clean Meta Theme — Classic Variant (`ville.theme.clean.Classic`).\n\nSemantic UI-inspired classic tactile variant with subtle vertical gradients,\ninset bevel highlights, recessed input depth, and Light & Dark mode support.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.theme.clean.Raised": {
+      "name": "ville.theme.clean.Raised",
+      "shortName": "Raised",
+      "packageName": "ville.theme.clean",
+      "type": "theme",
+      "classType": null,
+      "sourcePath": "source/class/ville/theme/clean/Raised.js",
+      "description": "ville.Clean Meta Theme — Raised Variant (`ville.theme.clean.Raised`).\n\nSemantic UI-inspired tactile elevated variant with layered soft drop-shadows,\nsubtle button bottom-edge depth, and Light & Dark mode support.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
+    "ville.theme.clean.Theme": {
+      "name": "ville.theme.clean.Theme",
+      "shortName": "Theme",
+      "packageName": "ville.theme.clean",
+      "type": "theme",
+      "classType": null,
+      "sourcePath": "source/class/ville/theme/clean/Theme.js",
+      "description": "ville.Clean Meta Theme — Default Variant (`ville.theme.clean.Theme`).\n\nSemantic UI-inspired clean, flat, bordered design system honoring Chris Eskew's\nclassic Qooxdoo `ville.Clean` theme with full Light & Dark mode support.",
+      "examples": [],
+      "extends": null,
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": null,
+      "properties": [],
+      "events": [],
+      "methods": [],
+      "statics": []
+    },
     "ville.theme.fluent.Appearance": {
       "name": "ville.theme.fluent.Appearance",
       "shortName": "Appearance",
@@ -6561,6 +6657,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implement": [],
       "childClasses": [
         "ville.theme.carbon.Appearance",
+        "ville.theme.clean.Appearance",
         "ville.theme.fluent.Appearance",
         "ville.theme.mui.Appearance"
       ],
@@ -19771,6 +19868,23 @@ globalThis.__VILLE_API_INDEX__ = {
           "isOverride": true
         },
         {
+          "name": "_applyDomId",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "string|null",
+              "optional": false,
+              "defaultValue": null,
+              "description": "New DOM `id`."
+            }
+          ],
+          "returnType": "void",
+          "description": "Forwards explicit `domId` assignments to the inner `<input>` so the wrapper\n`<div>` never duplicates the control's `id`.",
+          "isDeprecated": false,
+          "isOverride": true
+        },
+        {
           "name": "_applyVariant",
           "visibility": "protected",
           "params": [
@@ -19849,6 +19963,59 @@ globalThis.__VILLE_API_INDEX__ = {
         {
           "name": "_bindInnerInputEvents",
           "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "getInputElement",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "setName",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "name",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "getName",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "checkValidity",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "reportValidity",
+          "visibility": "public",
           "params": [],
           "returnType": "void",
           "description": "",
@@ -21244,6 +21411,17 @@ globalThis.__VILLE_API_INDEX__ = {
           "group": null
         },
         {
+          "name": "name",
+          "check": "String",
+          "init": "null",
+          "event": null,
+          "apply": "_applyName",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
           "name": "value",
           "check": "String",
           "init": "\"\"",
@@ -21270,6 +21448,68 @@ globalThis.__VILLE_API_INDEX__ = {
       "methods": [
         {
           "name": "_applyLength",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_getBaseCellId",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_getBaseCellName",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "getLabelTargetId",
+          "visibility": "public",
+          "params": [],
+          "returnType": "string",
+          "description": "Returns the first digit cell's `<input>` ID so `<label for=\"...\">` targets\na valid labelable form control without duplicating the group container's `id`.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyDomId",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": true
+        },
+        {
+          "name": "_applyName",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_syncCellIdentifiers",
           "visibility": "protected",
           "params": [],
           "returnType": "void",
@@ -21454,6 +21694,15 @@ globalThis.__VILLE_API_INDEX__ = {
               "description": ""
             }
           ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "checkValidity",
+          "visibility": "public",
+          "params": [],
           "returnType": "void",
           "description": "",
           "isDeprecated": false,
@@ -24930,7 +25179,8 @@ globalThis.__VILLE_API_INDEX__ = {
         "ville.ui.form.IFormRenderer"
       ],
       "childClasses": [
-        "ville.ui.form.renderer.AbstractVStackRenderer"
+        "ville.ui.form.renderer.AbstractVStackRenderer",
+        "ville.ui.form.renderer.Single"
       ],
       "mixedInto": [],
       "implementedBy": [],
@@ -25136,6 +25386,156 @@ globalThis.__VILLE_API_INDEX__ = {
       "properties": [],
       "events": [],
       "methods": [],
+      "statics": []
+    },
+    "ville.ui.form.renderer.Single": {
+      "name": "ville.ui.form.renderer.Single",
+      "shortName": "Single",
+      "packageName": "ville.ui.form.renderer",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/form/renderer/Single.js",
+      "description": "Canonical Single-Column Semantic Form Renderer (`ville.ui.form.renderer.Single`).\n\nConcrete Path B counterpart to Qooxdoo's `qx.ui.form.renderer.Single` built on\n{@link ville.ui.form.renderer.Abstract}:\n - Renders a semantic `<form novalidate>` vertical stack (`VStack`).\n - Wires `<label for=\"...\">` to every field via `ville.ui.form.Label` (supporting\n   `options.rightAccessory`, `options.hideLabel`, and reactive `<small role=\"alert\">`\n   validation feedback).\n - Groups action buttons in a `.ville-form-actions` container supporting `\"start\"`,\n   `\"end\"`, and `\"stretch\"` (full-width auth-card buttons) alignments, automatically\n   marking the first button `type=\"submit\"` and secondary buttons `type=\"button\"`.\n - Supports an optional hidden `autocomplete=\"username\"` input (`autocompleteUsername`)\n   for password-only forms (e.g., Confirm Password / Update Password) to satisfy\n   browser password-manager accessibility heuristics.",
+      "examples": [],
+      "extends": "ville.ui.form.renderer.Abstract",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "form",
+            "type": "ville.ui.form.Form",
+            "optional": false,
+            "defaultValue": null,
+            "description": "The form instance to render."
+          },
+          {
+            "name": "options",
+            "type": "any",
+            "optional": true,
+            "defaultValue": "null",
+            "description": ""
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "buttonAlign",
+          "check": null,
+          "init": "\"start\"",
+          "event": null,
+          "apply": "_applyButtonAlign",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "autocompleteUsername",
+          "check": "String",
+          "init": "null",
+          "event": null,
+          "apply": "_applyAutocompleteUsername",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [],
+      "methods": [
+        {
+          "name": "_render",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": true
+        },
+        {
+          "name": "addButton",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "button",
+              "type": "ville.ui.form.Button",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "options",
+              "type": "Object|null",
+              "optional": true,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "Adds an action button into the grouped `.ville-form-actions` row.",
+          "isDeprecated": false,
+          "isOverride": true
+        },
+        {
+          "name": "_applyButtonAlign",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyAutocompleteUsername",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_syncAutocompleteUsername",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "string|null",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Username or email string."
+            }
+          ],
+          "returnType": "void",
+          "description": "Inserts, updates, or removes the hidden `autocomplete=\"username\"` field\nat the top of the `<form>` for password-only forms.",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
       "statics": []
     },
     "ville.ui.icon.Default": {

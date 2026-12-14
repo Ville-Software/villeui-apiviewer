@@ -252,7 +252,7 @@ qx.Class.define("villeapiviewer.Application", {
           this.__appShell.getContentElement() &&
           this.__appShell.getContentElement().getDomElement();
         if (mountEl && domEl && !mountEl.contains(domEl)) {
-          mountEl.innerHTML = "";
+          mountEl.replaceChildren();
           mountEl.appendChild(domEl);
         }
       }

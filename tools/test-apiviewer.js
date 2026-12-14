@@ -38,13 +38,13 @@ function runApiViewerTestSuite() {
   const bundle = require(bundlePath);
   const { ville, qx, villeapiviewer, API_INDEX } = bundle;
 
-  // 1. Verify all 269 definitions (236 Path B classes + 33 kernel primitives) are indexed with 0 cssuc/TestRenderer remnants
+  // 1. Verify all 274 definitions (241 Path B classes + 33 kernel primitives) are indexed with 0 cssuc/TestRenderer remnants
   const apiIndex = villeapiviewer.dao.ApiIndex.getInstance(API_INDEX);
   const totalCount = apiIndex.getClassCount();
   assert.strictEqual(
     totalCount,
-    269,
-    `Expected 269 definitions (236 Path B + 33 kernel) in ApiIndex, got ${totalCount}`
+    274,
+    `Expected 274 definitions (241 Path B + 33 kernel) in ApiIndex, got ${totalCount}`
   );
   const allNames = apiIndex.getClassNames();
   const cssucLeaks = allNames.filter((n) => n.toLowerCase().includes("cssuc"));
@@ -59,7 +59,7 @@ function runApiViewerTestSuite() {
   const kernelObj = apiIndex.getClassInfo("ville.core.Object");
   assert.ok(kernelObj && kernelObj.type === "kernel", "ville.core.Object is indexed as a kernel primitive");
   console.log(
-    `✅ [1/6] Indexed all ${totalCount} definitions (236 Path B + 33 kernel primitives, 0 cssuc/TestRenderer remnants).`
+    `✅ [1/6] Indexed all ${totalCount} definitions (241 Path B + 33 kernel primitives, 0 cssuc/TestRenderer remnants).`
   );
 
   // 2. Verify inheritance hierarchy, mixins/interfaces, subclasses & Qooxdoo v7.9 equivalents
