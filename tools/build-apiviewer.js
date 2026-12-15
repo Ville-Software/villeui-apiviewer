@@ -17,6 +17,10 @@
 
 const fs = require("fs");
 const path = require("path");
+const { runModernWebGuidanceCheck } = require(path.resolve(
+  __dirname,
+  "../../ville/tools/check-modern-web-guidance.js"
+));
 
 const ROOT = path.resolve(__dirname, "..");
 const VILLE_REPO = path.resolve(ROOT, "../ville");
@@ -1812,6 +1816,7 @@ function buildApiViewer() {
 
 if (require.main === module) {
   buildApiViewer();
+  runModernWebGuidanceCheck(ROOT, { label: "@villesoftware/villeui-apiviewer" });
 }
 
 module.exports = { buildApiViewer };
