@@ -3,7 +3,7 @@
 /**
  * tools/build-apiviewer.js — Ville UI v1.0.0 (`Guadalupe` — Iteration 1) API Viewer Builder
  *
- * Introspects all 237 pure Path B classes, mixins, interfaces, and themes from
+ * Introspects all pure Path B classes, mixins, interfaces, and themes from
  * `../ville/source/class/ville/**` and `../ville/dist/index.cjs`, extracts full JSDoc
  * descriptions, `@example` blocks, `@param`/`@returns` tags, inheritance chains,
  * direct subclasses, mixin inclusions, interface implementations, and Qooxdoo v7.9
@@ -533,7 +533,7 @@ function buildApiViewer() {
     }
   }
 
-  // 2. Scan all 237 source files in ../ville/source/class/ville/**
+  // 2. Scan all source files in ../ville/source/class/ville/**
   const sourceClassRoot = path.join(VILLE_REPO, "source/class/ville");
   const jsFiles = walkJsFiles(sourceClassRoot);
   const classes = {};

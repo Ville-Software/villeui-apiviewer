@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "release": "Guadalupe",
   "theme": "ville",
-  "totalClasses": 274,
+  "totalClasses": 290,
   "classes": {
     "ville.core.Router": {
       "name": "ville.core.Router",
@@ -6935,6 +6935,263 @@
       ],
       "statics": []
     },
+    "ville.ui.basic.Avatar": {
+      "name": "ville.ui.basic.Avatar",
+      "shortName": "Avatar",
+      "packageName": "ville.ui.basic",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/basic/Avatar.js",
+      "description": "Path B Semantic Avatar Primitive (`ville.ui.basic.Avatar` — v1.0 Core Gap Batch).\n\nLightweight `<span>` avatar supporting lazy-loaded `<img>`, automatic 2-letter initials\nfallback from `name` (including automatic fallback if the image fails to load), size/radius\nscales, and an optional presence status indicator dot.",
+      "examples": [],
+      "extends": "ville.ui.core.Box",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "avatar",
+      "semanticTag": "img",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "name",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Person or entity name (used for `aria-label` and fallback initials)."
+          },
+          {
+            "name": "src",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Optional image URL."
+          },
+          {
+            "name": "size",
+            "type": "\"xs\"|\"sm\"|\"md\"|\"lg\"|\"xl\"",
+            "optional": true,
+            "defaultValue": "\"md\"",
+            "description": "Avatar size scale."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"avatar\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "src",
+          "check": "String",
+          "init": "null",
+          "event": "changeSrc",
+          "apply": "_applySrc",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "alt",
+          "check": "String",
+          "init": "null",
+          "event": "changeAlt",
+          "apply": "_applyAccessibleLabel",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "name",
+          "check": "String",
+          "init": "null",
+          "event": "changeName",
+          "apply": "_applyName",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "initials",
+          "check": "String",
+          "init": "null",
+          "event": "changeInitials",
+          "apply": "_applyInitials",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "size",
+          "check": null,
+          "init": "\"md\"",
+          "event": "changeSize",
+          "apply": "_applySize",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "radius",
+          "check": null,
+          "init": "\"full\"",
+          "event": "changeRadius",
+          "apply": "_applyRadius",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "status",
+          "check": null,
+          "init": "null",
+          "event": "changeStatus",
+          "apply": "_applyStatus",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [],
+      "methods": [
+        {
+          "name": "_syncVisual",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySrc",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyName",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyInitials",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyAccessibleLabel",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySize",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyRadius",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyStatus",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": [
+        {
+          "name": "computeInitials",
+          "kind": "method",
+          "params": [
+            "name"
+          ]
+        }
+      ]
+    },
     "ville.ui.basic.Element": {
       "name": "ville.ui.basic.Element",
       "shortName": "Element",
@@ -8082,6 +8339,364 @@
           ],
           "returnType": "ville.ui.command.Group|null",
           "description": "Internal lookup helper that finds a registered group by reference.",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": []
+    },
+    "ville.ui.container.Card": {
+      "name": "ville.ui.container.Card",
+      "shortName": "Card",
+      "packageName": "ville.ui.container",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/container/Card.js",
+      "description": "Path B Semantic Card Container (`ville.ui.container.Card` — v1.0 Core Gap Batch).\n\nSemantic `<article>` surface container with structured `header`, `body`, and `footer` slots,\nCSS `@container` responsiveness, and 4-Tier `data-*` styling (distinct from bare `core.Paper`).\nCalling `card.add(child)` populates the inner `body` container cleanly.",
+      "examples": [],
+      "extends": "ville.ui.core.Widget",
+      "include": [
+        "ville.ui.core.MRemoteChildrenHandling",
+        "ville.ui.core.MRemoteLayoutHandling"
+      ],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "card",
+      "semanticTag": "article",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "title",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Optional card header title."
+          },
+          {
+            "name": "subtitle",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Optional card header subtitle."
+          },
+          {
+            "name": "variant",
+            "type": "\"elevated\"|\"outlined\"|\"filled\"",
+            "optional": true,
+            "defaultValue": "\"outlined\"",
+            "description": "Card surface variant."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"card\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "title",
+          "check": "String",
+          "init": "null",
+          "event": "changeTitle",
+          "apply": "_applyTitle",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "subtitle",
+          "check": "String",
+          "init": "null",
+          "event": "changeSubtitle",
+          "apply": "_applySubtitle",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "variant",
+          "check": null,
+          "init": "\"outlined\"",
+          "event": "changeVariant",
+          "apply": "_applyVariant",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "padding",
+          "check": null,
+          "init": "\"md\"",
+          "event": "changePadding",
+          "apply": "_applyPadding",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "radius",
+          "check": null,
+          "init": "\"md\"",
+          "event": "changeRadius",
+          "apply": "_applyRadius",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "interactive",
+          "check": "Boolean",
+          "init": "false",
+          "event": "changeInteractive",
+          "apply": "_applyInteractive",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [],
+      "methods": [
+        {
+          "name": "_createContentElement",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": true
+        },
+        {
+          "name": "getChildrenContainer",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": true
+        },
+        {
+          "name": "_createChildControlImpl",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "id",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": true
+        },
+        {
+          "name": "addToHeader",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "widget",
+              "type": "ville.ui.core.Widget",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Child widget."
+            }
+          ],
+          "returnType": "this",
+          "description": "Add a widget to the card's header slot.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "addToBody",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "widget",
+              "type": "ville.ui.core.Widget",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Child widget."
+            }
+          ],
+          "returnType": "this",
+          "description": "Add a widget to the card's body slot (alias for `add()`).",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "addToFooter",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "widget",
+              "type": "ville.ui.core.Widget",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Child widget."
+            }
+          ],
+          "returnType": "this",
+          "description": "Add a widget to the card's footer slot.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_syncHeaderVisibility",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_syncFooterVisibility",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyTitle",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySubtitle",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyVariant",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyPadding",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyRadius",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyInteractive",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
           "isDeprecated": false,
           "isOverride": false
         }
@@ -9809,6 +10424,7 @@
       ],
       "implement": [],
       "childClasses": [
+        "ville.ui.basic.Avatar",
         "ville.ui.container.Composite",
         "ville.ui.container.Resizer",
         "ville.ui.container.Scroll",
@@ -9818,14 +10434,23 @@
         "ville.ui.core.Paper",
         "ville.ui.disclosure.Accordion",
         "ville.ui.disclosure.Disclosure",
+        "ville.ui.feedback.Alert",
+        "ville.ui.feedback.EmptyState",
+        "ville.ui.form.ButtonGroup",
+        "ville.ui.form.FieldError",
         "ville.ui.form.FieldSet",
         "ville.ui.form.FileUpload",
         "ville.ui.form.InputGroup",
         "ville.ui.form.Label",
         "ville.ui.form.PinInput",
         "ville.ui.form.RadioButtonGroup",
+        "ville.ui.form.SearchField",
+        "ville.ui.form.SegmentedControl",
         "ville.ui.form.SplitButton",
         "ville.ui.form.Tag",
+        "ville.ui.indicator.Badge",
+        "ville.ui.indicator.Loader",
+        "ville.ui.indicator.Skeleton",
         "ville.ui.layout.AppShell",
         "ville.ui.layout.Center",
         "ville.ui.layout.Container",
@@ -9834,6 +10459,8 @@
         "ville.ui.layout.SimpleGrid",
         "ville.ui.layout.VStack",
         "ville.ui.menu.Menu",
+        "ville.ui.navigation.Pagination",
+        "ville.ui.navigation.Stepper",
         "ville.ui.overlay.Affix",
         "ville.ui.overlay.FloatingIndicator",
         "ville.ui.overlay.Overlay",
@@ -10181,7 +10808,8 @@
       "mixedInto": [],
       "implementedBy": [
         "ville.ui.form.CheckedList",
-        "ville.ui.form.CheckedSelectBox"
+        "ville.ui.form.CheckedSelectBox",
+        "ville.ui.tree.Tree"
       ],
       "qxEquivalent": null,
       "appearanceSelector": null,
@@ -11649,6 +12277,7 @@
       "implement": [],
       "childClasses": [],
       "mixedInto": [
+        "ville.ui.container.Card",
         "ville.ui.container.SlideBar",
         "ville.ui.overlay.Modal",
         "ville.ui.toolbar.Part"
@@ -11873,6 +12502,7 @@
       "implement": [],
       "childClasses": [],
       "mixedInto": [
+        "ville.ui.container.Card",
         "ville.ui.container.SlideBar",
         "ville.ui.overlay.Modal"
       ],
@@ -12293,6 +12923,7 @@
         "ville.ui.basic.Icon",
         "ville.ui.basic.Image",
         "ville.ui.basic.Label",
+        "ville.ui.container.Card",
         "ville.ui.core.AbstractButton",
         "ville.ui.core.Box",
         "ville.ui.core.Divider",
@@ -14806,6 +15437,500 @@
       ],
       "statics": []
     },
+    "ville.ui.feedback.Alert": {
+      "name": "ville.ui.feedback.Alert",
+      "shortName": "Alert",
+      "packageName": "ville.ui.feedback",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/feedback/Alert.js",
+      "description": "Path B Semantic Inline Alert Banner (`ville.ui.feedback.Alert` — v1.0 Core Gap Batch).\n\nStandards-first inline status/feedback banner using native `role=\"alert\"` (for warning/error)\nor `role=\"status\"` (for info/success), 4-Tier `data-*` state attributes, optional icon glyph,\ntitle/message slots, and an accessible dismiss button.",
+      "examples": [],
+      "extends": "ville.ui.core.Box",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "alert",
+      "semanticTag": "span",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "title",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Optional bold heading text."
+          },
+          {
+            "name": "message",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Optional body message text."
+          },
+          {
+            "name": "severity",
+            "type": "\"info\"|\"success\"|\"warning\"|\"error\"",
+            "optional": true,
+            "defaultValue": "\"info\"",
+            "description": "Semantic severity level."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"alert\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "title",
+          "check": "String",
+          "init": "null",
+          "event": "changeTitle",
+          "apply": "_applyTitle",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "message",
+          "check": "String",
+          "init": "null",
+          "event": "changeMessage",
+          "apply": "_applyMessage",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "severity",
+          "check": null,
+          "init": "\"info\"",
+          "event": "changeSeverity",
+          "apply": "_applySeverity",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "variant",
+          "check": null,
+          "init": "\"light\"",
+          "event": "changeVariant",
+          "apply": "_applyVariant",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "icon",
+          "check": "String",
+          "init": "null",
+          "event": "changeIcon",
+          "apply": "_applyIcon",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "dismissible",
+          "check": "Boolean",
+          "init": "false",
+          "event": "changeDismissible",
+          "apply": "_applyDismissible",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "dismissed",
+          "check": "Boolean",
+          "init": "false",
+          "event": "changeDismissed",
+          "apply": "_applyDismissed",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [
+        {
+          "name": "close",
+          "type": "qx.event.type.Event",
+          "description": "Fired when the user dismisses the alert via the close button or `dismiss()`."
+        }
+      ],
+      "methods": [
+        {
+          "name": "dismiss",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Dismiss the alert and fire the `close` event.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "showAlert",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Restore a previously dismissed alert.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyTitle",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyMessage",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySeverity",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyVariant",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyIcon",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyDismissible",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyDismissed",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": []
+    },
+    "ville.ui.feedback.EmptyState": {
+      "name": "ville.ui.feedback.EmptyState",
+      "shortName": "EmptyState",
+      "packageName": "ville.ui.feedback",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/feedback/EmptyState.js",
+      "description": "Path B Semantic Empty State (`ville.ui.feedback.EmptyState` — v1.0 Core Gap Batch).\n\nStandardized zero-data placeholder surface (`<section role=\"status\">`) with optional icon,\ntitle, description, and CTA action slot — reusable standalone or inside `Table` & `Tree`.",
+      "examples": [],
+      "extends": "ville.ui.core.Box",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "emptystate",
+      "semanticTag": "div",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "title",
+            "type": "string",
+            "optional": true,
+            "defaultValue": "\"No data\"",
+            "description": "Primary empty-state heading."
+          },
+          {
+            "name": "description",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Supporting guidance text."
+          },
+          {
+            "name": "icon",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Optional icon glyph key (`ville.ui.icon.Default`)."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"emptystate\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "title",
+          "check": "String",
+          "init": "\"No data\"",
+          "event": "changeTitle",
+          "apply": "_applyTitle",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "description",
+          "check": "String",
+          "init": "null",
+          "event": "changeDescription",
+          "apply": "_applyDescription",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "icon",
+          "check": "String",
+          "init": "null",
+          "event": "changeIcon",
+          "apply": "_applyIcon",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "size",
+          "check": null,
+          "init": "\"md\"",
+          "event": "changeSize",
+          "apply": "_applySize",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [],
+      "methods": [
+        {
+          "name": "addAction",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "widget",
+              "type": "ville.ui.core.Widget",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Action control."
+            }
+          ],
+          "returnType": "this",
+          "description": "Append a CTA button or widget to the empty-state action bar.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyTitle",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyDescription",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyIcon",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySize",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": []
+    },
     "ville.ui.form.ActionIcon": {
       "name": "ville.ui.form.ActionIcon",
       "shortName": "ActionIcon",
@@ -15188,6 +16313,152 @@
           ],
           "returnType": "void",
           "description": "Property apply handler for `loading`. Toggles `\"loading\"` state\nand locks interactive disabled attributes.",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": []
+    },
+    "ville.ui.form.ButtonGroup": {
+      "name": "ville.ui.form.ButtonGroup",
+      "shortName": "ButtonGroup",
+      "packageName": "ville.ui.form",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/form/ButtonGroup.js",
+      "description": "Path B Semantic Button Group (`ville.ui.form.ButtonGroup` — v1.0 Core Gap Batch).\n\nSemantic `role=\"group\"` container that visually joins buttons horizontally or vertically\nwith collapsed interior borders and shared corner radii (`attached: true` by default).",
+      "examples": [],
+      "extends": "ville.ui.core.Box",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "buttongroup",
+      "semanticTag": "div",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "orientation",
+            "type": "\"horizontal\"|\"vertical\"",
+            "optional": true,
+            "defaultValue": "\"horizontal\"",
+            "description": "Group layout axis."
+          },
+          {
+            "name": "attached",
+            "type": "boolean",
+            "optional": true,
+            "defaultValue": "true",
+            "description": "Whether adjacent buttons share borders and joined radii."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"buttongroup\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "orientation",
+          "check": null,
+          "init": "\"horizontal\"",
+          "event": "changeOrientation",
+          "apply": "_applyOrientation",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "attached",
+          "check": "Boolean",
+          "init": "true",
+          "event": "changeAttached",
+          "apply": "_applyAttached",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "ariaLabel",
+          "check": "String",
+          "init": "null",
+          "event": null,
+          "apply": "_applyAriaLabel",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [],
+      "methods": [
+        {
+          "name": "_applyOrientation",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyAttached",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyAriaLabel",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
           "isDeprecated": false,
           "isOverride": false
         }
@@ -17359,6 +18630,134 @@
         },
         {
           "name": "_applyOpened",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": []
+    },
+    "ville.ui.form.FieldError": {
+      "name": "ville.ui.form.FieldError",
+      "shortName": "FieldError",
+      "packageName": "ville.ui.form",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/form/FieldError.js",
+      "description": "Path B Semantic Field Error (`ville.ui.form.FieldError` — `STRAT-FORM-01`, v1.0 Core Gap Batch).\n\nAccessible inline validation message (`<span role=\"alert\" aria-live=\"polite\">`) that\nautomatically hides when empty and pairs cleanly with `ville.ui.form.Validator.bindField()`.",
+      "examples": [],
+      "extends": "ville.ui.core.Box",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "fielderror",
+      "semanticTag": "span",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "message",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Initial validation error message."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"fielderror\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "message",
+          "check": "String",
+          "init": "null",
+          "event": "changeMessage",
+          "apply": "_applyMessage",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [],
+      "methods": [
+        {
+          "name": "getErrorId",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Returns the DOM `id` of this error element for `aria-describedby` linking.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "clear",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Clears the current error message.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "linkTo",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "field",
+              "type": "ville.ui.core.Widget",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Form field widget."
+            }
+          ],
+          "returnType": "this",
+          "description": "Associates this `FieldError` with a form control via `aria-describedby` and syncs\n`aria-invalid` whenever `message` changes.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_syncLinkedFieldInvalid",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "isInvalid",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyMessage",
           "visibility": "protected",
           "params": [
             {
@@ -22451,6 +23850,460 @@
       ],
       "statics": []
     },
+    "ville.ui.form.SearchField": {
+      "name": "ville.ui.form.SearchField",
+      "shortName": "SearchField",
+      "packageName": "ville.ui.form",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/form/SearchField.js",
+      "description": "Path B Semantic Search Field (`ville.ui.form.SearchField` — v1.0 Core Gap Batch).\n\nNative `<input type=\"search\">` wrapped with a leading search indicator, accessible clear\nbutton (`Escape`-to-clear), IME composition guard, and optional debounced `\"search\"` event.",
+      "examples": [],
+      "extends": "ville.ui.core.Box",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "searchfield",
+      "semanticTag": "span",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "placeholder",
+            "type": "string",
+            "optional": true,
+            "defaultValue": "\"Search...\"",
+            "description": "Placeholder text."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "optional": true,
+            "defaultValue": "\"\"",
+            "description": "Initial query value."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"searchfield\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "value",
+          "check": "String",
+          "init": "\"\"",
+          "event": "changeValue",
+          "apply": "_applyValue",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "placeholder",
+          "check": "String",
+          "init": "\"Search...\"",
+          "event": null,
+          "apply": "_applyPlaceholder",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "clearable",
+          "check": "Boolean",
+          "init": "true",
+          "event": null,
+          "apply": "_syncClearButton",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "debounceMs",
+          "check": "Number",
+          "init": "0",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "size",
+          "check": null,
+          "init": "\"md\"",
+          "event": "changeSize",
+          "apply": "_applySize",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "ariaLabel",
+          "check": "String",
+          "init": "\"Search\"",
+          "event": null,
+          "apply": "_applyAriaLabel",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [
+        {
+          "name": "search",
+          "type": "qx.event.type.Data",
+          "description": "Fired on Enter or after `debounceMs` following input changes."
+        },
+        {
+          "name": "clear",
+          "type": "qx.event.type.Event",
+          "description": "Fired when the user clears the search query."
+        }
+      ],
+      "methods": [
+        {
+          "name": "clear",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Clear the search input and emit `\"clear\"` and `\"search\"(\"\")`.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "focus",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Focus the underlying `<input type=\"search\">` element.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_cancelDebounce",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_scheduleSearch",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "query",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_syncClearButton",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyValue",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyPlaceholder",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyAriaLabel",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySize",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": []
+    },
+    "ville.ui.form.SegmentedControl": {
+      "name": "ville.ui.form.SegmentedControl",
+      "shortName": "SegmentedControl",
+      "packageName": "ville.ui.form",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/form/SegmentedControl.js",
+      "description": "Path B Semantic Segmented Control (`ville.ui.form.SegmentedControl` — v1.0 Core Gap Batch).\n\nAccessible `role=\"radiogroup\"` pill switcher with roving ArrowLeft/ArrowRight keyboard\nnavigation and `role=\"radio\"` / `aria-checked` state attributes.",
+      "examples": [],
+      "extends": "ville.ui.core.Box",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "segmentedcontrol",
+      "semanticTag": "button",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "items",
+            "type": "any",
+            "optional": true,
+            "defaultValue": "[]",
+            "description": ""
+          },
+          {
+            "name": "value",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Initial selected value (defaults to first enabled item)."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"segmentedcontrol\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "items",
+          "check": "Array",
+          "init": "[]",
+          "event": "changeItems",
+          "apply": "_rebuild",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "value",
+          "check": "String",
+          "init": "null",
+          "event": "changeValue",
+          "apply": "_rebuild",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "size",
+          "check": null,
+          "init": "\"md\"",
+          "event": "changeSize",
+          "apply": "_applySize",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "fullWidth",
+          "check": "Boolean",
+          "init": "false",
+          "event": null,
+          "apply": "_applyFullWidth",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "ariaLabel",
+          "check": "String",
+          "init": "\"Options\"",
+          "event": null,
+          "apply": "_applyAriaLabel",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [],
+      "methods": [
+        {
+          "name": "_normalizeItems",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "items",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySize",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyFullWidth",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyAriaLabel",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_rebuild",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": []
+    },
     "ville.ui.form.SelectBox": {
       "name": "ville.ui.form.SelectBox",
       "shortName": "SelectBox",
@@ -24646,6 +26499,63 @@
           "params": [
             "typeof validator === \"function\""
           ]
+        },
+        {
+          "name": "bindField",
+          "kind": "method",
+          "params": [
+            "field",
+            "validator",
+            "errorWidget = null",
+            "options = {}"
+          ]
+        },
+        {
+          "name": "if",
+          "kind": "method",
+          "params": [
+            "errorWidget && typeof errorWidget.linkTo === \"function\""
+          ]
+        },
+        {
+          "name": "if",
+          "kind": "method",
+          "params": [
+            "errorWidget && typeof errorWidget.setMessage === \"function\""
+          ]
+        },
+        {
+          "name": "if",
+          "kind": "method",
+          "params": [
+            "field"
+          ]
+        },
+        {
+          "name": "if",
+          "kind": "method",
+          "params": [
+            "typeof field.setValid === \"function\""
+          ]
+        },
+        {
+          "name": "if",
+          "kind": "method",
+          "params": [
+            "typeof field.setInvalidMessage === \"function\""
+          ]
+        },
+        {
+          "name": "if",
+          "kind": "method",
+          "params": [
+            "typeof field.setAttribute === \"function\""
+          ]
+        },
+        {
+          "name": "dispose",
+          "kind": "method",
+          "params": []
         }
       ]
     },
@@ -24816,6 +26726,39 @@
           "check": "String",
           "event": null,
           "apply": "_applyAutoComplete",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "maxLength",
+          "check": "Integer",
+          "init": "null",
+          "event": "changeMaxLength",
+          "apply": "_applyMaxLength",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "liveUpdate",
+          "check": "Boolean",
+          "init": "true",
+          "event": "changeLiveUpdate",
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "invalidMessage",
+          "check": "String",
+          "init": "\"\"",
+          "event": "changeInvalidMessage",
+          "apply": "_applyInvalidMessage",
           "nullable": true,
           "themeable": false,
           "refine": false,
@@ -25115,6 +27058,40 @@
           ],
           "returnType": "void",
           "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyMaxLength",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "number|null",
+              "optional": false,
+              "defaultValue": null,
+              "description": "New `maxlength` attribute value."
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyInvalidMessage",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "string|null",
+              "optional": false,
+              "defaultValue": null,
+              "description": "New custom validation message."
+            }
+          ],
+          "returnType": "void",
+          "description": "Syncs `invalidMessage` to native `setCustomValidity` and updates the `\"invalid\"` state.",
           "isDeprecated": false,
           "isOverride": false
         },
@@ -25911,6 +27888,407 @@
         }
       ]
     },
+    "ville.ui.indicator.Badge": {
+      "name": "ville.ui.indicator.Badge",
+      "shortName": "Badge",
+      "packageName": "ville.ui.indicator",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/indicator/Badge.js",
+      "description": "Path B Semantic Status / Count Badge (`ville.ui.indicator.Badge` — v1.0 Core Gap Batch).\n\nNon-interactive status, count, or dot indicator distinct from interactive `ville.ui.form.Tag`.\nSupports numeric `count` with `max` overflow formatting (e.g. `99+`), `dot` mode,\nseverity color semantics, and filled/light/outline variants via 4-Tier `data-*` attributes.",
+      "examples": [],
+      "extends": "ville.ui.core.Box",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "badge",
+      "semanticTag": "span",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "labelOrCount",
+            "type": "string|number|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Badge text label or numeric count."
+          },
+          {
+            "name": "severity",
+            "type": "\"neutral\"|\"info\"|\"success\"|\"warning\"|\"error\"",
+            "optional": true,
+            "defaultValue": "\"neutral\"",
+            "description": "Semantic color tone."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"badge\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "label",
+          "check": "String",
+          "init": "null",
+          "event": "changeLabel",
+          "apply": "_syncDisplay",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "count",
+          "check": "Number",
+          "init": "null",
+          "event": "changeCount",
+          "apply": "_syncDisplay",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "max",
+          "check": "Number",
+          "init": "99",
+          "event": null,
+          "apply": "_syncDisplay",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "showZero",
+          "check": "Boolean",
+          "init": "false",
+          "event": null,
+          "apply": "_syncDisplay",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "dot",
+          "check": "Boolean",
+          "init": "false",
+          "event": "changeDot",
+          "apply": "_applyDot",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "severity",
+          "check": null,
+          "init": "\"neutral\"",
+          "event": "changeSeverity",
+          "apply": "_applySeverity",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "variant",
+          "check": null,
+          "init": "\"filled\"",
+          "event": "changeVariant",
+          "apply": "_applyVariant",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "size",
+          "check": null,
+          "init": "\"sm\"",
+          "event": "changeSize",
+          "apply": "_applySize",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [],
+      "methods": [
+        {
+          "name": "_syncDisplay",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyDot",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySeverity",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyVariant",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySize",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": []
+    },
+    "ville.ui.indicator.Loader": {
+      "name": "ville.ui.indicator.Loader",
+      "shortName": "Loader",
+      "packageName": "ville.ui.indicator",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/indicator/Loader.js",
+      "description": "Path B Semantic Loading Indicator (`ville.ui.indicator.Loader` — v1.0 Core Gap Batch).\n\nPure CSS loading indicator distinct from numeric `ville.ui.form.Spinner`.\nUses semantic `role=\"status\"`, `aria-live=\"polite\"`, `aria-busy=\"true\"`, a visually hidden\naccessible label, and respects `prefers-reduced-motion: reduce`.",
+      "examples": [],
+      "extends": "ville.ui.core.Box",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "loader",
+      "semanticTag": "span",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "size",
+            "type": "\"xs\"|\"sm\"|\"md\"|\"lg\"|\"xl\"",
+            "optional": true,
+            "defaultValue": "\"md\"",
+            "description": "Loader size scale."
+          },
+          {
+            "name": "variant",
+            "type": "\"ring\"|\"dots\"|\"bars\"",
+            "optional": true,
+            "defaultValue": "\"ring\"",
+            "description": "Visual animation style."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "optional": true,
+            "defaultValue": "\"Loading...\"",
+            "description": "Accessible status text for screen readers."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"loader\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "size",
+          "check": null,
+          "init": "\"md\"",
+          "event": "changeSize",
+          "apply": "_applySize",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "variant",
+          "check": null,
+          "init": "\"ring\"",
+          "event": "changeVariant",
+          "apply": "_applyVariant",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "label",
+          "check": "String",
+          "init": "\"Loading...\"",
+          "event": "changeLabel",
+          "apply": "_applyLabel",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [],
+      "methods": [
+        {
+          "name": "_applySize",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyVariant",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyLabel",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": []
+    },
     "ville.ui.indicator.Meter": {
       "name": "ville.ui.indicator.Meter",
       "shortName": "Meter",
@@ -26350,6 +28728,242 @@
               "description": ""
             }
           ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": []
+    },
+    "ville.ui.indicator.Skeleton": {
+      "name": "ville.ui.indicator.Skeleton",
+      "shortName": "Skeleton",
+      "packageName": "ville.ui.indicator",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/indicator/Skeleton.js",
+      "description": "Path B Semantic Skeleton Placeholder (`ville.ui.indicator.Skeleton` — v1.0 Core Gap Batch).\n\nPure CSS shimmer placeholder (`aria-hidden=\"true\"`, `prefers-reduced-motion: reduce` safe)\nsupporting `\"rect\"`, `\"text\"` (single or multi-line stack), and `\"circle\"` shapes.",
+      "examples": [],
+      "extends": "ville.ui.core.Box",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "skeleton",
+      "semanticTag": "span",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "shape",
+            "type": "\"rect\"|\"text\"|\"circle\"",
+            "optional": true,
+            "defaultValue": "\"rect\"",
+            "description": "Skeleton silhouette shape."
+          },
+          {
+            "name": "width",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Optional CSS width (e.g. `\"100%\"`, `\"120px\"`)."
+          },
+          {
+            "name": "height",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Optional CSS height (e.g. `\"1rem\"`, `\"48px\"`)."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"skeleton\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "shape",
+          "check": null,
+          "init": "\"rect\"",
+          "event": "changeShape",
+          "apply": "_applyShape",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "radius",
+          "check": null,
+          "init": "\"sm\"",
+          "event": "changeRadius",
+          "apply": "_applyRadius",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "width",
+          "check": "String",
+          "init": "null",
+          "event": null,
+          "apply": "_applyWidth",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "height",
+          "check": "String",
+          "init": "null",
+          "event": null,
+          "apply": "_applyHeight",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "animated",
+          "check": "Boolean",
+          "init": "true",
+          "event": null,
+          "apply": "_applyAnimated",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "lines",
+          "check": "Number",
+          "init": "1",
+          "event": null,
+          "apply": "_syncLines",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [],
+      "methods": [
+        {
+          "name": "_applyShape",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyRadius",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyWidth",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyHeight",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyAnimated",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_syncLines",
+          "visibility": "protected",
+          "params": [],
           "returnType": "void",
           "description": "",
           "isDeprecated": false,
@@ -28707,7 +31321,7 @@
           "check": null,
           "init": "\"single\"",
           "event": null,
-          "apply": null,
+          "apply": "_applySelectionMode",
           "nullable": false,
           "themeable": false,
           "refine": false,
@@ -28801,6 +31415,23 @@
           "name": "_syncFromBoundModel",
           "visibility": "protected",
           "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySelectionMode",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
           "returnType": "void",
           "description": "",
           "isDeprecated": false,
@@ -30012,6 +32643,30 @@
           "isOverride": false
         },
         {
+          "name": "_applySize",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "string|null",
+              "optional": false,
+              "defaultValue": null,
+              "description": "New size token (`\"xs\"`–`\"xl\"`)."
+            },
+            {
+              "name": "old",
+              "type": "string|null",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Previous size token."
+            }
+          ],
+          "returnType": "void",
+          "description": "Property apply handler for `size`. Synchronizes both `\"size-<value>\"`\nwidget state and the `data-size` attribute so all themes honor `setSize()`.",
+          "isDeprecated": false,
+          "isOverride": true
+        },
+        {
           "name": "_applyHref",
           "visibility": "protected",
           "params": [
@@ -30546,6 +33201,495 @@
       ],
       "statics": []
     },
+    "ville.ui.navigation.Pagination": {
+      "name": "ville.ui.navigation.Pagination",
+      "shortName": "Pagination",
+      "packageName": "ville.ui.navigation",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/navigation/Pagination.js",
+      "description": "Path B Semantic Pagination Control (`ville.ui.navigation.Pagination` — v1.0 Core Gap Batch).\n\nAccessible `<nav aria-label=\"Pagination\"><ol>` control with smart ellipsis calculation,\n`aria-current=\"page\"`, Prev/Next + optional First/Last controls, and zero external dependencies.",
+      "examples": [],
+      "extends": "ville.ui.core.Box",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "pagination",
+      "semanticTag": "ol",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "total",
+            "type": "number",
+            "optional": true,
+            "defaultValue": "1",
+            "description": "Total number of pages."
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "optional": true,
+            "defaultValue": "1",
+            "description": "Initial active 1-based page."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"pagination\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "total",
+          "check": "Number",
+          "init": "1",
+          "event": "changeTotal",
+          "apply": "_applyTotal",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "value",
+          "check": "Number",
+          "init": "1",
+          "event": "changeValue",
+          "apply": "_applyValue",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "siblings",
+          "check": "Number",
+          "init": "1",
+          "event": null,
+          "apply": "_rebuild",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "boundaries",
+          "check": "Number",
+          "init": "1",
+          "event": null,
+          "apply": "_rebuild",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "showEdges",
+          "check": "Boolean",
+          "init": "false",
+          "event": null,
+          "apply": "_rebuild",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "size",
+          "check": null,
+          "init": "\"md\"",
+          "event": "changeSize",
+          "apply": "_applySize",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [
+        {
+          "name": "pageChange",
+          "type": "qx.event.type.Data",
+          "description": "Fired whenever the user selects a new page (data = 1-based page number)."
+        }
+      ],
+      "methods": [
+        {
+          "name": "next",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Navigate to the next page if available.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "previous",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Navigate to the previous page if available.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "first",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Navigate to page 1.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "last",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Navigate to the last page.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_selectPage",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "page",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyTotal",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyValue",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySize",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_makeItemButton",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "text",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "ariaLabel",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "disabled",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "active",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "onClick",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_rebuild",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": [
+        {
+          "name": "computeRange",
+          "kind": "method",
+          "params": [
+            "total",
+            "current",
+            "siblings = 1",
+            "boundaries = 1"
+          ]
+        },
+        {
+          "name": "if",
+          "kind": "method",
+          "params": [
+            "totalShown >= safeTotal"
+          ]
+        },
+        {
+          "name": "if",
+          "kind": "method",
+          "params": [
+            "!showLeftDots && showRightDots"
+          ]
+        },
+        {
+          "name": "if",
+          "kind": "method",
+          "params": [
+            "showLeftDots && !showRightDots"
+          ]
+        }
+      ]
+    },
+    "ville.ui.navigation.Stepper": {
+      "name": "ville.ui.navigation.Stepper",
+      "shortName": "Stepper",
+      "packageName": "ville.ui.navigation",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/navigation/Stepper.js",
+      "description": "Path B Semantic Stepper / Progress Indicator (`ville.ui.navigation.Stepper` — v1.0 Core Gap Batch).\n\nSemantic `<ol>` multi-step wizard and progress indicator with `aria-current=\"step\"`,\ncompleted/active/pending/error states, horizontal or vertical orientation, and optional\nnon-linear step click navigation.",
+      "examples": [],
+      "extends": "ville.ui.core.Box",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "stepper",
+      "semanticTag": "li",
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "steps",
+            "type": "any",
+            "optional": true,
+            "defaultValue": "[]",
+            "description": ""
+          },
+          {
+            "name": "active",
+            "type": "number",
+            "optional": true,
+            "defaultValue": "0",
+            "description": "Active 0-based step index."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"stepper\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "steps",
+          "check": "Array",
+          "init": "[]",
+          "event": "changeSteps",
+          "apply": "_rebuild",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "active",
+          "check": "Number",
+          "init": "0",
+          "event": "changeActive",
+          "apply": "_rebuild",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "orientation",
+          "check": null,
+          "init": "\"horizontal\"",
+          "event": "changeOrientation",
+          "apply": "_applyOrientation",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "clickable",
+          "check": "Boolean",
+          "init": "false",
+          "event": "changeClickable",
+          "apply": "_rebuild",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [
+        {
+          "name": "stepClick",
+          "type": "qx.event.type.Data",
+          "description": "Fired when a clickable step is activated (data = `{ index, step }`)."
+        }
+      ],
+      "methods": [
+        {
+          "name": "nextStep",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Advance to the next step (clamped to `steps.length`).",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "prevStep",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Return to the previous step (clamped to `0`).",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "goToStep",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Target 0-based step index."
+            }
+          ],
+          "returnType": "void",
+          "description": "Jump directly to a specific 0-based step index.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyOrientation",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_rebuild",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": []
+    },
     "ville.ui.overlay.Affix": {
       "name": "ville.ui.overlay.Affix",
       "shortName": "Affix",
@@ -30591,6 +33735,216 @@
       ],
       "events": [],
       "methods": [],
+      "statics": []
+    },
+    "ville.ui.overlay.AlertDialog": {
+      "name": "ville.ui.overlay.AlertDialog",
+      "shortName": "AlertDialog",
+      "packageName": "ville.ui.overlay",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/overlay/AlertDialog.js",
+      "description": "Path B Semantic Confirmation Dialog (`ville.ui.overlay.AlertDialog` — v1.0 Core Gap Batch).\n\nExtends `ville.ui.overlay.Modal` on native `<dialog role=\"alertdialog\" aria-modal=\"true\">`\nwith non-dismissible backdrop by default, structured message body, severity semantics,\nand dedicated Cancel / Confirm actions emitting `\"confirm\"` and `\"cancel\"` events.",
+      "examples": [],
+      "extends": "ville.ui.overlay.Modal",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "alertdialog",
+      "semanticTag": null,
+      "construct": {
+        "description": "",
+        "params": [
+          {
+            "name": "caption",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "\"Confirm action\"",
+            "description": "Dialog heading."
+          },
+          {
+            "name": "message",
+            "type": "string|null",
+            "optional": true,
+            "defaultValue": "null",
+            "description": "Confirmation body message."
+          },
+          {
+            "name": "severity",
+            "type": "\"info\"|\"warning\"|\"danger\"",
+            "optional": true,
+            "defaultValue": "\"warning\"",
+            "description": "Action severity tone."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"alertdialog\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "message",
+          "check": "String",
+          "init": "null",
+          "event": "changeMessage",
+          "apply": "_applyMessage",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "confirmLabel",
+          "check": "String",
+          "init": "\"Confirm\"",
+          "event": null,
+          "apply": "_applyConfirmLabel",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "cancelLabel",
+          "check": "String",
+          "init": "\"Cancel\"",
+          "event": null,
+          "apply": "_applyCancelLabel",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "severity",
+          "check": null,
+          "init": "\"warning\"",
+          "event": "changeSeverity",
+          "apply": "_applySeverity",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [
+        {
+          "name": "confirm",
+          "type": "qx.event.type.Event",
+          "description": "Fired when the user confirms the dialog action."
+        },
+        {
+          "name": "cancel",
+          "type": "qx.event.type.Event",
+          "description": "Fired when the user cancels the dialog action."
+        }
+      ],
+      "methods": [
+        {
+          "name": "confirm",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Confirm the action, close the dialog with `\"confirm\"`, and emit `\"confirm\"`.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "cancel",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Cancel the action, close the dialog with `\"cancel\"`, and emit `\"cancel\"`.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyMessage",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyConfirmLabel",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyCancelLabel",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySeverity",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
       "statics": []
     },
     "ville.ui.overlay.Drawer": {
@@ -30879,6 +34233,324 @@
       "methods": [],
       "statics": []
     },
+    "ville.ui.overlay.LightBox": {
+      "name": "ville.ui.overlay.LightBox",
+      "shortName": "LightBox",
+      "packageName": "ville.ui.overlay",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/overlay/LightBox.js",
+      "description": "Path B Full-Screen & Contained Editorial Media LightBox (`ville.ui.overlay.LightBox`).\n\nExtends `ville.ui.overlay.Modal` on native HTML5 `<dialog>` in `#top-layer` with\nzero z-index hacks, native focus trapping, `Escape` dismissal, keyboard `ArrowLeft` /\n`ArrowRight` / `Home` / `End` navigation, and two layout modes:\n  - `\"fullscreen\"` (default): 100dvw × 100dvh edge-to-edge editorial hero lightbox\n    (top-right pill Close, bottom-left headline/copy/CTA over a dark gradient scrim,\n    bottom-right circular Prev/Next controls).\n  - `\"contained\"`: Centered rounded gallery modal (`92dvw × 88dvh`).\n\nZero raw HTML string injection, 100% SSR-safe via `ville.html.Element` & `ville.html.Text`.",
+      "examples": [],
+      "extends": "ville.ui.overlay.Modal",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": null,
+      "appearanceSelector": "lightbox",
+      "semanticTag": "div",
+      "construct": {
+        "description": "`{ img, alt, kicker, title, description, credit, ctaLabel, ctaHref }`.",
+        "params": [
+          {
+            "name": "slides",
+            "type": "Array<Object>",
+            "optional": true,
+            "defaultValue": "[]",
+            "description": "] Slide items:"
+          },
+          {
+            "name": "mode",
+            "type": "\"fullscreen\"|\"contained\"",
+            "optional": true,
+            "defaultValue": "\"fullscreen\"",
+            "description": "LightBox presentation mode."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "appearance",
+          "check": null,
+          "init": "\"lightbox\"",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": true,
+          "group": null
+        },
+        {
+          "name": "slides",
+          "check": "Array",
+          "init": "null",
+          "event": "changeSlides",
+          "apply": "_applySlides",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "activeIndex",
+          "check": "Integer",
+          "init": "0",
+          "event": "changeActiveIndex",
+          "apply": "_applyActiveIndex",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "mode",
+          "check": null,
+          "init": "\"fullscreen\"",
+          "event": "changeMode",
+          "apply": "_applyMode",
+          "nullable": false,
+          "themeable": true,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "loop",
+          "check": "Boolean",
+          "init": "true",
+          "event": null,
+          "apply": null,
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "closeLabel",
+          "check": "String",
+          "init": "\"Close\"",
+          "event": null,
+          "apply": "_applyCloseLabel",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "showCounter",
+          "check": "Boolean",
+          "init": "true",
+          "event": null,
+          "apply": "_applyShowCounter",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "showDots",
+          "check": "Boolean",
+          "init": "true",
+          "event": null,
+          "apply": "_applyShowDots",
+          "nullable": false,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        }
+      ],
+      "events": [
+        {
+          "name": "slideChange",
+          "type": "qx.event.type.Data",
+          "description": "Fired when the active slide changes; data is `{ index, slide }`."
+        }
+      ],
+      "methods": [
+        {
+          "name": "getCurrentSlide",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Returns the currently active slide object, or `null` if empty.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "next",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Advances to the next slide (wraps if `loop` is true).",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "prev",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Moves to the previous slide (wraps if `loop` is true).",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "goTo",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "index",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "Navigates directly to a specific zero-based slide index.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "openAt",
+          "visibility": "public",
+          "params": [
+            {
+              "name": "index",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "Opens the lightbox, optionally jumping directly to a slide index.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applySlides",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyActiveIndex",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyMode",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "old",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyCloseLabel",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyShowCounter",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_applyShowDots",
+          "visibility": "protected",
+          "params": [
+            {
+              "name": "value",
+              "type": "any",
+              "optional": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_rebuildDots",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "_renderSlide",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "void",
+          "description": "",
+          "isDeprecated": false,
+          "isOverride": false
+        }
+      ],
+      "statics": []
+    },
     "ville.ui.overlay.Modal": {
       "name": "ville.ui.overlay.Modal",
       "shortName": "Modal",
@@ -30896,7 +34568,9 @@
       ],
       "implement": [],
       "childClasses": [
+        "ville.ui.overlay.AlertDialog",
         "ville.ui.overlay.Drawer",
+        "ville.ui.overlay.LightBox",
         "ville.ui.overlay.Window"
       ],
       "mixedInto": [],
@@ -32416,7 +36090,8 @@
       ],
       "implement": [],
       "childClasses": [
-        "ville.ui.root.Application"
+        "ville.ui.root.Application",
+        "ville.ui.root.Inline"
       ],
       "mixedInto": [],
       "implementedBy": [],
@@ -32515,6 +36190,62 @@
           "params": [],
           "returnType": "void",
           "description": "Removes the root DOM node and disposes the root widget instance.",
+          "isDeprecated": false,
+          "isOverride": true
+        }
+      ],
+      "statics": []
+    },
+    "ville.ui.root.Inline": {
+      "name": "ville.ui.root.Inline",
+      "shortName": "Inline",
+      "packageName": "ville.ui.root",
+      "type": "class",
+      "classType": null,
+      "sourcePath": "source/class/ville/ui/root/Inline.js",
+      "description": "Inline root widget for embedding Mode 3 (`ville.ui.*`) widgets into any existing\nhost DOM element (Strangler-Fig migrations, Laravel Blade templates, or partial-page\nmounts without taking over `document.body` or `#ville-app`).\n\nReplaces `qx.ui.root.Inline` with a lightweight Path B wrapper around `ville.html.Root`.",
+      "examples": [
+        "const root = new ville.ui.root.Inline(document.getElementById(\"sidebar-widget\"));\nroot.add(new ville.ui.form.Button(\"Save\"));"
+      ],
+      "extends": "ville.ui.root.Abstract",
+      "include": [],
+      "implement": [],
+      "childClasses": [],
+      "mixedInto": [],
+      "implementedBy": [],
+      "qxEquivalent": "qx.ui.root.Inline",
+      "appearanceSelector": null,
+      "semanticTag": null,
+      "construct": {
+        "description": "Creates a new inline root bound to a caller-supplied DOM element (or ID/CSS selector).",
+        "params": [
+          {
+            "name": "el",
+            "type": "HTMLElement|string",
+            "optional": false,
+            "defaultValue": null,
+            "description": "Host DOM element, element ID, or CSS selector."
+          }
+        ]
+      },
+      "properties": [],
+      "events": [],
+      "methods": [
+        {
+          "name": "_createContentElement",
+          "visibility": "protected",
+          "params": [],
+          "returnType": "ville.html.Root",
+          "description": "Resolves the caller-supplied host DOM element and binds a `ville.html.Root` to it.",
+          "isDeprecated": false,
+          "isOverride": false
+        },
+        {
+          "name": "destroy",
+          "visibility": "public",
+          "params": [],
+          "returnType": "void",
+          "description": "Disposes the inline root widget and clears Ville-managed children without\nremoving the host container element from the page.",
           "isDeprecated": false,
           "isOverride": true
         }
@@ -34004,11 +37735,33 @@
           "group": null
         },
         {
+          "name": "rowClassCallback",
+          "check": "Function",
+          "init": "null",
+          "event": null,
+          "apply": "_scheduleTableRender",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
           "name": "highlightQuery",
           "check": "String",
           "init": "null",
           "event": null,
           "apply": "_applyHighlightQuery",
+          "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "contextMenu",
+          "check": null,
+          "init": "null",
+          "event": "changeContextMenu",
+          "apply": null,
           "nullable": true,
           "themeable": false,
           "refine": false,
@@ -34045,6 +37798,11 @@
           "name": "columnVisibilityChanged",
           "type": "qx.event.type.Data",
           "description": "Fired when column visibility changes. Data: `{ columnIndex, visible }`"
+        },
+        {
+          "name": "rowContextMenu",
+          "type": "qx.event.type.Data",
+          "description": "Fired when a table row is right-clicked (`contextmenu`). Data: `{ rowIndex, colIndex, rowData, nativeEvent }`"
         }
       ],
       "methods": [],
@@ -40294,7 +44052,7 @@
       "childClasses": [],
       "mixedInto": [],
       "implementedBy": [],
-      "qxEquivalent": null,
+      "qxEquivalent": "qx.ui.menubar.MenuBar",
       "appearanceSelector": "menubar",
       "semanticTag": null,
       "construct": {
@@ -40333,7 +44091,7 @@
       "childClasses": [],
       "mixedInto": [],
       "implementedBy": [],
-      "qxEquivalent": null,
+      "qxEquivalent": "qx.ui.menubar.Button",
       "appearanceSelector": "menubar-button",
       "semanticTag": null,
       "construct": null,
@@ -41324,7 +45082,8 @@
       "extends": "ville.ui.core.Widget",
       "include": [],
       "implement": [
-        "ville.ui.core.ISingleSelection"
+        "ville.ui.core.ISingleSelection",
+        "ville.ui.core.IMultiSelection"
       ],
       "childClasses": [],
       "mixedInto": [],
@@ -41396,6 +45155,17 @@
           "event": "changeValue",
           "apply": null,
           "nullable": true,
+          "themeable": false,
+          "refine": false,
+          "group": null
+        },
+        {
+          "name": "selectionMode",
+          "check": null,
+          "init": "\"single\"",
+          "event": "changeSelectionMode",
+          "apply": "_applySelectionMode",
+          "nullable": false,
           "themeable": false,
           "refine": false,
           "group": null
@@ -43714,6 +47484,7 @@
   },
   "qxMap": {
     "qx.application.Standalone": "ville.ui.application.Standalone",
+    "qx.ui.root.Inline": "ville.ui.root.Inline",
     "qx.core.Environment": "ville.core.Environment",
     "qx.bom.History": "ville.core.Router",
     "qx.ui.core.Widget": "ville.ui.core.Widget",
@@ -43841,8 +47612,8 @@
     "qx.ui.form.RepeatButton": "ville.ui.form.RepeatButton",
     "qx.ui.form.HoverButton": "ville.ui.form.HoverButton",
     "qx.ui.form.FileSelectorButton": "ville.ui.form.FileSelectorButton",
-    "qx.ui.menubar.MenuBar": "ville.ui.menubar.MenuBar",
-    "qx.ui.menubar.Button": "ville.ui.menubar.Button",
+    "qx.ui.menubar.MenuBar": "ville.ui.toolbar.MenuBar",
+    "qx.ui.menubar.Button": "ville.ui.toolbar.MenuBarButton",
     "qx.ui.menu.CheckBox": "ville.ui.menu.CheckBox",
     "qx.ui.menu.RadioButton": "ville.ui.menu.RadioButton",
     "qx.ui.toolbar.CheckBox": "ville.ui.toolbar.CheckBox",

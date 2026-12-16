@@ -178,6 +178,12 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
     renderWelcomeView() {
       this.removeAll();
       const totalCount = this.__apiIndex.getClassCount();
+      const allNames = this.__apiIndex.getClassNames();
+      const kernelCount = allNames.filter((n) => {
+        const info = this.__apiIndex.getClassInfo(n);
+        return info && info.type === "kernel";
+      }).length;
+      const pathBCount = totalCount - kernelCount;
 
       // 1. Developer Welcome Card (Chris / SQville)
       const heroPaper = new ville.ui.core.Paper();
@@ -233,8 +239,8 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
         },
         {
           tag: "Theming",
-          title: "7 Live Light/Dark Themes",
-          desc: "Hot-swap Ville, Mantine, Fluent 2, Shadcn, HeroUI, DaisyUI, and Qooxdoo Classic at runtime.",
+          title: "8 Live Light/Dark Themes",
+          desc: "Hot-swap Ville, Mantine, Fluent 2, Shadcn, Carbon, MUI, Obsidian, and Clean at runtime.",
           target: "ville.ui.theme.manager.Meta"
         },
         {
@@ -292,7 +298,7 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
       featuresList.getContentElement().setAttribute(
         "html",
         `<ul>` +
-          `<li><strong>Instant Search &amp; qx.* Aliases:</strong> Filter across all ${totalCount} indexed definitions (241 classes, mixins, interfaces, and themes plus 33 kernel primitives), Qooxdoo v7.9 aliases, properties, methods, and events.</li>` +
+          `<li><strong>Instant Search &amp; qx.* Aliases:</strong> Filter across all ${totalCount} indexed definitions (${pathBCount} classes, mixins, interfaces, and themes plus ${kernelCount} kernel primitives), Qooxdoo v7.9 aliases, properties, methods, and events.</li>` +
           `<li><strong>Hierarchical Package Explorer:</strong> Browse all 12 <code>ville.*</code> namespaces with semantic type icons and one-click Expand / Collapse controls in the sidebar.</li>` +
           `<li><strong>Inherited &amp; Protected Views:</strong> Toggle <strong>Inherited</strong> in the toolbar to merge superclass and mixin members with origin links, or toggle <strong>Protected</strong> to inspect <code>_protected</code> subclass hooks.</li>` +
           `<li><strong>Icon &amp; Visibility Key:</strong> Open <strong>Key</strong> in the top bar anytime for a quick reference to every file icon and visibility badge.</li>` +

@@ -5,7 +5,7 @@
  * (`npm run test:api`).
  *
  * Verifies all 6 Iteration 1 requirements in headless Node.js:
- *   1. All 237 Path B classes, mixins, interfaces, and themes are indexed with 0 `cssuc` remnants.
+ *   1. All 290 definitions (257 Path B classes, mixins, interfaces, and themes + 33 kernel primitives) are indexed with 0 `cssuc` remnants.
  *   2. Inheritance chains (`superchain`), direct subclasses (`childClasses`), mixins (`include`/`mixedInto`),
  *      interfaces (`implement`/`implementedBy`), and Qooxdoo v7.9 aliases (`qxEquivalent`) resolve accurately.
  *   3. `villeapiviewer.ui.PackageTree` builds the hierarchical `ville.ui.tree.Tree` across all 9 top-level
@@ -38,13 +38,13 @@ function runApiViewerTestSuite() {
   const bundle = require(bundlePath);
   const { ville, qx, villeapiviewer, API_INDEX } = bundle;
 
-  // 1. Verify all 274 definitions (241 Path B classes + 33 kernel primitives) are indexed with 0 cssuc/TestRenderer remnants
+  // 1. Verify all 290 definitions (257 Path B classes + 33 kernel primitives) are indexed with 0 cssuc/TestRenderer remnants
   const apiIndex = villeapiviewer.dao.ApiIndex.getInstance(API_INDEX);
   const totalCount = apiIndex.getClassCount();
   assert.strictEqual(
     totalCount,
-    274,
-    `Expected 274 definitions (241 Path B + 33 kernel) in ApiIndex, got ${totalCount}`
+    290,
+    `Expected 290 definitions (257 Path B + 33 kernel) in ApiIndex, got ${totalCount}`
   );
   const allNames = apiIndex.getClassNames();
   const cssucLeaks = allNames.filter((n) => n.toLowerCase().includes("cssuc"));
@@ -58,8 +58,34 @@ function runApiViewerTestSuite() {
   assert.ok(kernelClass && kernelClass.type === "kernel", "ville.Class is indexed as a kernel primitive");
   const kernelObj = apiIndex.getClassInfo("ville.core.Object");
   assert.ok(kernelObj && kernelObj.type === "kernel", "ville.core.Object is indexed as a kernel primitive");
+  const recentClasses = [
+    "ville.ui.basic.Avatar",
+    "ville.ui.container.Card",
+    "ville.ui.feedback.Alert",
+    "ville.ui.feedback.EmptyState",
+    "ville.ui.form.ButtonGroup",
+    "ville.ui.form.FieldError",
+    "ville.ui.form.SearchField",
+    "ville.ui.form.SegmentedControl",
+    "ville.ui.indicator.Badge",
+    "ville.ui.indicator.Loader",
+    "ville.ui.indicator.Skeleton",
+    "ville.ui.navigation.Pagination",
+    "ville.ui.navigation.Stepper",
+    "ville.ui.overlay.AlertDialog",
+    "ville.ui.overlay.LightBox",
+    "ville.ui.root.Inline"
+  ];
+  for (const clsName of recentClasses) {
+    assert.ok(apiIndex.getClassInfo(clsName), `Newly added class ${clsName} is indexed`);
+  }
+  assert.strictEqual(
+    apiIndex.getClassInfo("qx.ui.root.Inline")?.name,
+    "ville.ui.root.Inline",
+    "qx.ui.root.Inline alias resolves to ville.ui.root.Inline"
+  );
   console.log(
-    `✅ [1/6] Indexed all ${totalCount} definitions (241 Path B + 33 kernel primitives, 0 cssuc/TestRenderer remnants).`
+    `✅ [1/6] Indexed all ${totalCount} definitions (257 Path B + 33 kernel primitives, 0 cssuc/TestRenderer remnants).`
   );
 
   // 2. Verify inheritance hierarchy, mixins/interfaces, subclasses & Qooxdoo v7.9 equivalents

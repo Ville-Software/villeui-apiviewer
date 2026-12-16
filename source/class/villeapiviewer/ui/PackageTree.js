@@ -69,7 +69,7 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
     });
     this.__welcomeSection.add(this.__welcomeNavItem);
 
-    // 3. Section header row (`API PACKAGES (274)` + Expand All / Collapse All buttons)
+    // 3. Section header row (`API Packages (<count>)` + Expand All / Collapse All buttons)
     this.__statusText = new ville.ui.typography.Text(
       `API Packages (${this.__apiIndex.getClassCount()})`
     );

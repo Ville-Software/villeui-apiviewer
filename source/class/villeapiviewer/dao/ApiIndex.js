@@ -2,7 +2,7 @@
  * Data Access Object & Metadata Registry for the Ville UI API Viewer
  * (`villeapiviewer.dao.ApiIndex`).
  *
- * Holds the introspected API dictionary across all 237 Path B classes, mixins,
+ * Holds the introspected API dictionary across all Path B classes, mixins,
  * interfaces, and themes in `@villeui/core`, resolving inheritance chains,
  * direct subclasses, mixin inclusions, interface implementations, and
  * Qooxdoo v7.9 equivalents (`QX7_TO_VILLEUI_CLASS_MAP.json`).
