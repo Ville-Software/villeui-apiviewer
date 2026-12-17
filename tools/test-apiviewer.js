@@ -61,13 +61,13 @@ async function runApiViewerTestSuite() {
   // Load SSR Serializer on demand in Node test harness (tree-shaken out of browser bundle)
   await import(pathToFileURL(path.resolve(ROOT, "../ville/dist/esm/html/Serializer.js")).href);
 
-  // 1. Verify all 290 definitions (257 Path B classes + 33 kernel primitives) are indexed with 0 cssuc/TestRenderer remnants
+  // 1. Verify all 291 definitions (257 Path B classes + 34 kernel primitives) are indexed with 0 cssuc/TestRenderer remnants
   const apiIndex = villeapiviewer.dao.ApiIndex.getInstance(API_INDEX);
   const totalCount = apiIndex.getClassCount();
   assert.strictEqual(
     totalCount,
-    290,
-    `Expected 290 definitions (257 Path B + 33 kernel) in ApiIndex, got ${totalCount}`
+    291,
+    `Expected 291 definitions (257 Path B + 34 kernel) in ApiIndex, got ${totalCount}`
   );
   const allNames = apiIndex.getClassNames();
   const cssucLeaks = allNames.filter((n) => n.toLowerCase().includes("cssuc"));
@@ -81,6 +81,8 @@ async function runApiViewerTestSuite() {
   assert.ok(kernelClass && kernelClass.type === "kernel", "ville.Class is indexed as a kernel primitive");
   const kernelObj = apiIndex.getClassInfo("ville.core.Object");
   assert.ok(kernelObj && kernelObj.type === "kernel", "ville.core.Object is indexed as a kernel primitive");
+  const kernelTT = apiIndex.getClassInfo("ville.core.TrustedTypes");
+  assert.ok(kernelTT && kernelTT.type === "kernel", "ville.core.TrustedTypes is indexed as a kernel primitive");
   const recentClasses = [
     "ville.ui.basic.Avatar",
     "ville.ui.container.Card",

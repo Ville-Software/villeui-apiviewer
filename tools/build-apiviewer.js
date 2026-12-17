@@ -769,6 +769,23 @@ async function buildApiViewer() {
       description: "Core disposable contract (`dispose()`, `isDisposed()`) defined in `ville-kernel.js`."
     },
     {
+      name: "ville.core.TrustedTypes",
+      qx: null,
+      description: "Baseline 2026 Trusted Types API bridge (`STRAT-SEC-01`) in `ville-kernel.js`. Lazily creates the `\"ville-ui\"` policy, preserves caller-owned `TrustedHTML`/`TrustedScriptURL` values untouched, validates script URLs, supports pluggable sanitizers and progressive `Element.prototype.setHTML()`, and falls back safely on pre-2026 browsers.",
+      statics: [
+        { name: "isSupported", kind: "method", params: [] },
+        { name: "isHTML", kind: "method", params: ["value"] },
+        { name: "isScriptURL", kind: "method", params: ["value"] },
+        { name: "setPolicyName", kind: "method", params: ["name"] },
+        { name: "setPolicy", kind: "method", params: ["policy"] },
+        { name: "setSanitizer", kind: "method", params: ["fn"] },
+        { name: "setScriptUrlValidator", kind: "method", params: ["fn"] },
+        { name: "createHTML", kind: "method", params: ["input"] },
+        { name: "createScriptURL", kind: "method", params: ["url"] },
+        { name: "setHTML", kind: "method", params: ["domEl", "value", "options"] }
+      ]
+    },
+    {
       name: "ville.data.MBinding",
       qx: "qx.data.MBinding",
       description: "Single-value data binding mixin (`bind`, `removeBinding`, `removeAllBindings`) included on `ville.core.Object` in `ville-kernel.js`."
