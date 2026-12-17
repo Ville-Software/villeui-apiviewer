@@ -9,9 +9,16 @@
     "url": "github:Ville-Software/villeui-apiviewer"
   },
   "scripts": {
+    "dev": "vite",
     "build": "node tools/build-apiviewer.js",
     "test": "node tools/test-apiviewer.js",
     "test:api": "node tools/build-apiviewer.js && node tools/test-apiviewer.js",
     "serve": "node tools/serve-dist.js 8090"
+  },
+  "dependencies": {
+    "@villeui/core": "file:../ville"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
   }
 }

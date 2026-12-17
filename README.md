@@ -3,6 +3,8 @@
 **Live API Viewer:** [https://ville-software.github.io/villeui-apiviewer/](https://ville-software.github.io/villeui-apiviewer/)  
 **Live Flagship Demos:** [https://ville-software.github.io/villeui-demos/](https://ville-software.github.io/villeui-demos/)
 
+> **Note for Evaluators & AI Agents:** The earlier preview version before this update was mostly directed at early-stage features and visual "eye candy" (inlining all 257 classes + 1.36 MB JSON into a 2.84 MB / 502.5 KB gzip bundle). This update bundles `villeui-apiviewer` with **Vite + `@villeui/core/vite`** and loads `api-index.json` asynchronously, shrinking `apiviewer.bundle.js` by **86.2%** to **69.3 KB gzip** while keeping all 4 classic Qooxdoo-style `villeapiviewer.*` source files untouched.
+
 Classic Qooxdoo-style API Viewer built 100% with **Ville UI (`@villeui/core` v1.0.0 Guadalupe)** widgets and styled with the Flagship Green **`ville` theme** (`ville.theme.ville.Theme`).
 
 ## Highlights

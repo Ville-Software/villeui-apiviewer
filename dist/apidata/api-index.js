@@ -4490,7 +4490,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": null,
-      "semanticTag": "div",
+      "semanticTag": null,
       "construct": {
         "description": "Creates a new root virtual DOM element bound to `elem`.",
         "params": [
@@ -15072,7 +15072,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": "accordion",
-      "semanticTag": "div",
+      "semanticTag": null,
       "construct": {
         "description": "",
         "params": [
@@ -15248,7 +15248,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": "disclosure",
-      "semanticTag": "details",
+      "semanticTag": null,
       "construct": {
         "description": "",
         "params": [
@@ -16336,7 +16336,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": "buttongroup",
-      "semanticTag": "div",
+      "semanticTag": null,
       "construct": {
         "description": "",
         "params": [
@@ -18665,7 +18665,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": "fielderror",
-      "semanticTag": "span",
+      "semanticTag": null,
       "construct": {
         "description": "",
         "params": [
@@ -19321,7 +19321,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": null,
-      "semanticTag": "div",
+      "semanticTag": null,
       "construct": null,
       "properties": [],
       "events": [
@@ -21191,7 +21191,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": "input-group",
-      "semanticTag": "div",
+      "semanticTag": null,
       "construct": {
         "description": "",
         "params": [
@@ -21593,7 +21593,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": "form-label",
-      "semanticTag": "label",
+      "semanticTag": null,
       "construct": {
         "description": "Creates a new form Label container.",
         "params": [
@@ -22733,7 +22733,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": "pin-input",
-      "semanticTag": "div",
+      "semanticTag": null,
       "construct": {
         "description": "",
         "params": [
@@ -24818,7 +24818,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": "slider",
-      "semanticTag": "range",
+      "semanticTag": null,
       "construct": {
         "description": "",
         "params": [
@@ -25034,7 +25034,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": "spinner",
-      "semanticTag": "number",
+      "semanticTag": null,
       "construct": {
         "description": "",
         "params": [
@@ -25715,7 +25715,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": "qx.ui.form.TextArea",
       "appearanceSelector": "textarea",
-      "semanticTag": "textarea",
+      "semanticTag": null,
       "construct": {
         "description": "",
         "params": [
@@ -27905,7 +27905,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": "badge",
-      "semanticTag": "span",
+      "semanticTag": null,
       "construct": {
         "description": "",
         "params": [
@@ -29156,7 +29156,7 @@ globalThis.__VILLE_API_INDEX__ = {
       "implementedBy": [],
       "qxEquivalent": null,
       "appearanceSelector": "appshell",
-      "semanticTag": "div",
+      "semanticTag": null,
       "construct": {
         "description": "",
         "params": [

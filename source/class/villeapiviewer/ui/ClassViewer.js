@@ -204,7 +204,7 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
         "html",
         `<p>Hey there — thanks for stopping by to explore the <strong>Ville UI API Viewer</strong>. ` +
           `I'm <strong>Chris (SQville)</strong>, and I built Ville UI to bring the structured OOP widget ergonomics of classic Qooxdoo ` +
-          `into modern, zero-build ES2025 JavaScript and semantic HTML5. Whether you are evaluating Ville UI for a new application, ` +
+          `into modern, zero-compiler ES2025 JavaScript and semantic HTML5. Whether you are evaluating Ville UI for a new application, ` +
           `migrating from Qooxdoo v7, or diving into the widget hierarchy, you can inspect every class, mixin, interface, theme, and kernel primitive right here.</p>` +
           `<p class="ville-apiviewer-welcome-sig">— Chris (SQville)</p>`
       );
@@ -227,7 +227,7 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
         {
           tag: "Core OOP",
           title: "Pure ES2025 Classes & Kernel",
-          desc: "Single inheritance, mixins, interfaces, and typed properties with zero build step and zero framework lock-in.",
+          desc: "Single inheritance, mixins, interfaces, and typed properties—zero-build drop-in ready or tree-shakeable ESM for Vite & Turbopack.",
           target: "ville.Class",
           featured: true
         },

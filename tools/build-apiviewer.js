@@ -16,10 +16,16 @@
  */
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
+const zlib = require("zlib");
 const { runModernWebGuidanceCheck } = require(path.resolve(
   __dirname,
   "../../ville/tools/check-modern-web-guidance.js"
+));
+const villeuiPlugin = require(path.resolve(
+  __dirname,
+  "../../ville/tools/vite-plugin-villeui.js"
 ));
 
 const ROOT = path.resolve(__dirname, "..");
@@ -512,7 +518,7 @@ function transpileClassFile(srcText) {
   return res;
 }
 
-function buildApiViewer() {
+async function buildApiViewer() {
   fs.mkdirSync(path.join(DIST_DIR, "apidata"), { recursive: true });
   fs.mkdirSync(path.join(DIST_DIR, "assets"), { recursive: true });
 
@@ -947,23 +953,8 @@ function buildApiViewer() {
 
   // 5. Copy Flagship Green `villeui.css` & `villeui_logo.svg` into `dist/assets/`
   const cssSrc = path.join(VILLE_REPO, "dist/villeui.css");
-  const indexCjsSrc = path.join(VILLE_REPO, "dist/index.cjs");
-  const kernelSrc = path.join(VILLE_REPO, "source/resource/ville/core/ville-kernel.js");
-  const treeSrc = path.join(VILLE_REPO, "source/class/ville/ui/tree/Tree.js");
-  const paneSrc = path.join(VILLE_REPO, "source/class/ville/ui/splitpane/Pane.js");
-  const imgSrc = path.join(VILLE_REPO, "source/class/ville/ui/basic/Image.js");
-  if (
-    !fs.existsSync(cssSrc) ||
-    !fs.existsSync(indexCjsSrc) ||
-    (fs.existsSync(kernelSrc) &&
-      fs.statSync(kernelSrc).mtimeMs > fs.statSync(indexCjsSrc).mtimeMs) ||
-    (fs.existsSync(treeSrc) &&
-      fs.statSync(treeSrc).mtimeMs > fs.statSync(indexCjsSrc).mtimeMs) ||
-    (fs.existsSync(paneSrc) &&
-      fs.statSync(paneSrc).mtimeMs > fs.statSync(indexCjsSrc).mtimeMs) ||
-    (fs.existsSync(imgSrc) &&
-      fs.statSync(imgSrc).mtimeMs > fs.statSync(indexCjsSrc).mtimeMs)
-  ) {
+  const esmManifestSrc = path.join(VILLE_REPO, "dist/esm/manifest.json");
+  if (!fs.existsSync(cssSrc) || !fs.existsSync(esmManifestSrc)) {
     const { buildCorePackage } = require(path.join(
       VILLE_REPO,
       "tools/build-core-package.js"
@@ -986,12 +977,13 @@ function buildApiViewer() {
     fs.copyFileSync(logoSrc, path.join(DIST_DIR, "assets/villeui_logo.svg"));
   }
 
-  // 6. Bundle `@villeui/core` + `villeapiviewer.*` classes into `dist/apiviewer.bundle.js`
-  const coreCjsRaw = fs.readFileSync(path.join(VILLE_REPO, "dist/index.cjs"), "utf8");
-  const coreBrowserBody = coreCjsRaw.replace(
-    /\nmodule\.exports\s*=\s*\{[\s\S]*?\};\s*$/,
-    "\n"
-  );
+  // 6. Bundle ONLY the used `@villeui/core` widgets + `ville` theme + `villeapiviewer.*` via Vite + `@villeui/core/vite`
+  //    Fetches `./apidata/api-index.json` asynchronously on browser boot instead of inlining 1.36 MB JSON into JS.
+  const { build: viteBuild } = await import("vite");
+  const tmpEntryDir = fs.mkdtempSync(path.join(os.tmpdir(), "ville-apiviewer-vite-"));
+  const kernelEsm = path.join(VILLE_REPO, "dist/esm/kernel.js").replace(/\\/g, "/");
+  const metaEsm = path.join(VILLE_REPO, "dist/esm/ui/theme/manager/Meta.js").replace(/\\/g, "/");
+  const villeThemeEsm = path.join(VILLE_REPO, "dist/esm/themes/ville.js").replace(/\\/g, "/");
 
   const appClassFiles = [
     "source/class/villeapiviewer/dao/ApiIndex.js",
@@ -1000,47 +992,78 @@ function buildApiViewer() {
     "source/class/villeapiviewer/Application.js"
   ];
 
-  const appChunks = appClassFiles.map((relPath) => {
-    const raw = fs.readFileSync(path.join(ROOT, relPath), "utf8");
-    return `/* === ${relPath} === */\n${transpileClassFile(raw)}`;
-  });
-
-  const bundleJs = [
-    `/* @villesoftware/villeui-apiviewer v1.0.0 — Classic Qooxdoo-Style API Viewer (ville Theme) */`,
-    coreBrowserBody,
-    `globalThis.__VILLE_API_INDEX__ = ${JSON.stringify(indexPayload)};`,
-    ...appChunks,
-    `(function () {`,
-    `  if (typeof document !== "undefined" && typeof window !== "undefined") {`,
-    `    const boot = () => {`,
-    `      const app = new globalThis.villeapiviewer.Application();`,
-    `      if (globalThis.qx?.core?.Init) {`,
-    `        globalThis.qx.core.Init.__application = app;`,
-    `        if (typeof globalThis.qx.core.Init.setApplication === "function") {`,
-    `          globalThis.qx.core.Init.setApplication(app);`,
-    `        }`,
-    `      }`,
-    `      app.main();`,
-    `    };`,
-    `    if (document.readyState === "loading") {`,
-    `      document.addEventListener("DOMContentLoaded", boot, { once: true });`,
-    `    } else {`,
-    `      boot();`,
+  const entryCode = [
+    `import { ville, qx } from "${kernelEsm}";`,
+    `import __Meta from "${metaEsm}";`,
+    `import __VilleTheme from "${villeThemeEsm}";`,
+    `qx.$$keep(__Meta, __VilleTheme);`,
+    `if (__Meta && __VilleTheme) __Meta.getInstance().setTheme(__VilleTheme);`,
+    ...appClassFiles.map((rel) => `import "${path.join(ROOT, rel).replace(/\\/g, "/")}";`),
+    `if (typeof document !== "undefined" && typeof window !== "undefined") {`,
+    `  const boot = async () => {`,
+    `    if (!globalThis.__VILLE_API_INDEX__ && typeof fetch === "function") {`,
+    `      const resp = await fetch("./apidata/api-index.json");`,
+    `      if (!resp.ok) throw new Error("Failed to load ./apidata/api-index.json (" + resp.status + ")");`,
+    `      globalThis.__VILLE_API_INDEX__ = await resp.json();`,
     `    }`,
-    `  }`,
-    `})();`,
-    `if (typeof module !== "undefined" && module.exports) {`,
-    `  module.exports = {`,
-    `    ville: globalThis.ville,`,
-    `    qx: globalThis.qx,`,
-    `    villeapiviewer: globalThis.villeapiviewer,`,
-    `    API_INDEX: globalThis.__VILLE_API_INDEX__`,
+    `    const app = new globalThis.villeapiviewer.Application();`,
+    `    if (globalThis.qx?.core?.Init) {`,
+    `      globalThis.qx.core.Init.__application = app;`,
+    `      if (typeof globalThis.qx.core.Init.setApplication === "function") {`,
+    `        globalThis.qx.core.Init.setApplication(app);`,
+    `      }`,
+    `    }`,
+    `    app.main();`,
     `  };`,
+    `  if (document.readyState === "loading") {`,
+    `    document.addEventListener("DOMContentLoaded", () => { boot().catch(console.error); }, { once: true });`,
+    `  } else {`,
+    `    boot().catch(console.error);`,
+    `  }`,
     `}`,
+    `export { ville, qx };`,
+    `export const villeapiviewer = globalThis.villeapiviewer;`,
     ``
-  ].join("\n\n");
+  ].join("\n");
 
-  fs.writeFileSync(path.join(DIST_DIR, "apiviewer.bundle.js"), bundleJs, "utf8");
+  const entryFile = path.join(tmpEntryDir, "apiviewer.entry.js");
+  fs.writeFileSync(entryFile, entryCode, "utf8");
+
+  try {
+    await viteBuild({
+      root: ROOT,
+      configFile: false,
+      logLevel: "silent",
+      plugins: [
+        villeuiPlugin({
+          theme: null,
+          classRoots: ["source/class"],
+          compatQx7Super: true
+        })
+      ],
+      build: {
+        outDir: DIST_DIR,
+        emptyOutDir: false,
+        sourcemap: true,
+        minify: "esbuild",
+        rollupOptions: {
+          input: entryFile,
+          preserveEntrySignatures: "exports-only",
+          output: {
+            format: "es",
+            entryFileNames: "apiviewer.bundle.js",
+            inlineDynamicImports: true
+          }
+        }
+      }
+    });
+  } finally {
+    fs.rmSync(tmpEntryDir, { recursive: true, force: true });
+  }
+
+  const bundleBuf = fs.readFileSync(path.join(DIST_DIR, "apiviewer.bundle.js"));
+  const bundleGzKb = (zlib.gzipSync(bundleBuf, { level: 9 }).length / 1024).toFixed(1);
+  const bundleRawKb = (bundleBuf.length / 1024).toFixed(1);
 
   // 7. Emit `dist/index.html` (`ville` theme shell with pre-paint localStorage Light/Dark restore,
   //    seamless header border, and `ville` theme nav-tree sidebar styling)
@@ -1795,7 +1818,7 @@ function buildApiViewer() {
     `</head>`,
     `<body>`,
     `  <div id="ville-apiviewer-root"></div>`,
-    `  <script src="./apiviewer.bundle.js"></script>`,
+    `  <script type="module" src="./apiviewer.bundle.js"></script>`,
     `</body>`,
     `</html>`,
     ``
@@ -1805,18 +1828,24 @@ function buildApiViewer() {
   fs.writeFileSync(path.join(DIST_DIR, ".nojekyll"), "", "utf8");
 
   console.log(
-    `✅ [Ville UI API Viewer — Iteration 1] Indexed ${indexPayload.totalClasses} Path B classes/mixins/interfaces/themes -> dist/apidata/api-index.json`
+    `✅ [Ville UI API Viewer — Vite ESM] Indexed ${indexPayload.totalClasses} Path B classes/mixins/interfaces/themes -> dist/apidata/api-index.json`
   );
   console.log(
-    `✅ [Ville UI API Viewer — Iteration 1] Emitted ville-themed apiviewer.bundle.js, assets/villeui.css & index.html in ${DIST_DIR}`
+    `✅ [Ville UI API Viewer — Vite ESM] Emitted tree-shaken apiviewer.bundle.js (${bundleRawKb} KB raw / ${bundleGzKb} KB gzip), assets/villeui.css & index.html in ${DIST_DIR}`
   );
 
   return indexPayload;
 }
 
 if (require.main === module) {
-  buildApiViewer();
-  runModernWebGuidanceCheck(ROOT, { label: "@villesoftware/villeui-apiviewer" });
+  buildApiViewer()
+    .then(() => {
+      runModernWebGuidanceCheck(ROOT, { label: "@villesoftware/villeui-apiviewer" });
+    })
+    .catch((err) => {
+      console.error("❌ build-apiviewer failed:", err);
+      process.exit(1);
+    });
 }
 
 module.exports = { buildApiViewer };

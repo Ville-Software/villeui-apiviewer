@@ -21,22 +21,45 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
+const zlib = require("zlib");
+const { pathToFileURL } = require("url");
 
 const ROOT = path.resolve(__dirname, "..");
 
-function runApiViewerTestSuite() {
+async function runApiViewerTestSuite() {
   console.log("======================================================================");
-  console.log("🧪 VILLE UI API VIEWER (ITERATION 1 — CLASSIC QOOXDOO STYLE) TEST SUITE");
+  console.log("🧪 VILLE UI API VIEWER (VITE TREE-SHAKEN ESM) TEST SUITE");
   console.log("======================================================================");
 
   const bundlePath = path.join(ROOT, "dist/apiviewer.bundle.js");
-  if (!fs.existsSync(bundlePath)) {
+  const indexJsonPath = path.join(ROOT, "dist/apidata/api-index.json");
+  if (!fs.existsSync(bundlePath) || !fs.existsSync(indexJsonPath)) {
     const { buildApiViewer } = require(path.join(ROOT, "tools/build-apiviewer.js"));
-    buildApiViewer();
+    await buildApiViewer();
   }
 
-  const bundle = require(bundlePath);
-  const { ville, qx, villeapiviewer, API_INDEX } = bundle;
+  // Verify Vite bundle size budget (<= 75 KB gzip) & zero unused widget/theme contamination
+  const bundleBuf = fs.readFileSync(bundlePath);
+  const bundleStr = bundleBuf.toString("utf8");
+  const bundleGz = zlib.gzipSync(bundleBuf, { level: 9 }).length;
+  assert.ok(
+    bundleGz <= 75 * 1024,
+    `apiviewer.bundle.js <= 75 KB gzip (actual: ${(bundleGz / 1024).toFixed(1)} KB gzip)`
+  );
+  assert.strictEqual(bundleStr.includes("ville.native.Element"), false, "0 bytes of NativeScript bridge");
+  assert.strictEqual(bundleStr.includes("DuckDBService"), false, "0 bytes of DuckDBService");
+  assert.strictEqual(bundleStr.includes("ville.theme.carbon.Appearance"), false, "0 bytes of unused Carbon theme");
+  assert.strictEqual(bundleStr.includes("ville.ui.overlay.LightBox"), false, "0 bytes of unused LightBox widget");
+  console.log(
+    `✅ [0/6] Vite bundle budget verified: apiviewer.bundle.js=${(bundleBuf.length / 1024).toFixed(1)} KB raw / ${(bundleGz / 1024).toFixed(1)} KB gzip (<= 75 KB, 0 unused themes/widgets).`
+  );
+
+  const API_INDEX = JSON.parse(fs.readFileSync(indexJsonPath, "utf8"));
+  globalThis.__VILLE_API_INDEX__ = API_INDEX;
+  const bundle = await import(pathToFileURL(bundlePath).href);
+  const { ville, qx, villeapiviewer } = bundle;
+  // Load SSR Serializer on demand in Node test harness (tree-shaken out of browser bundle)
+  await import(pathToFileURL(path.resolve(ROOT, "../ville/dist/esm/html/Serializer.js")).href);
 
   // 1. Verify all 290 definitions (257 Path B classes + 33 kernel primitives) are indexed with 0 cssuc/TestRenderer remnants
   const apiIndex = villeapiviewer.dao.ApiIndex.getInstance(API_INDEX);
@@ -271,7 +294,10 @@ function runApiViewerTestSuite() {
 }
 
 if (require.main === module) {
-  runApiViewerTestSuite();
+  runApiViewerTestSuite().catch((err) => {
+    console.error("❌ API Viewer test failed:", err);
+    process.exit(1);
+  });
 }
 
 module.exports = { runApiViewerTestSuite };
