@@ -8,7 +8,10 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
 
   events: {
     /** Fired when the user clicks an ancestor, subclass, mixin, or interface link (`data`: className). */
-    navigateClass: "qx.event.type.Data"
+    navigateClass: "qx.event.type.Data",
+
+    /** Fired when the user navigates to a package overview page (e.g. `"ville.ui"`). */
+    navigatePackage: "qx.event.type.Data"
   },
 
   properties: {
@@ -19,6 +22,14 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
       init: null,
       apply: "_applyCurrentClass",
       event: "changeCurrentClass"
+    },
+
+    /** Currently displayed package landing page (e.g. `"ville.ui"`), or `null`. */
+    currentPackage: {
+      check: "String",
+      nullable: true,
+      init: null,
+      event: "changeCurrentPackage"
     },
 
     /** Whether inherited properties, events, and methods are merged into the view. */
@@ -48,8 +59,34 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
     /** @type {villeapiviewer.dao.ApiIndex} @private */
     __apiIndex: null,
 
-    _applyCurrentClass() {
-      this.renderClassView();
+    /** @type {string} @private */
+    __uiCategoryFilter: "all",
+
+    /** @type {string} @private */
+    __uiQueryFilter: "",
+
+    /** @type {ville.ui.core.Box|null} @private */
+    __uiCatalogBox: null,
+
+    /** @type {ville.ui.core.Box|null} @private */
+    __uiCatBar: null,
+
+    /** @type {ville.ui.typography.Text|null} @private */
+    __uiFilterStatus: null,
+
+    _applyCurrentClass(value) {
+      if (value) {
+        this.setCurrentPackage(null);
+        this.renderClassView();
+      }
+    },
+
+    _escapeHtml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     },
 
     _applyViewFilters() {
@@ -176,6 +213,7 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
     },
 
     renderWelcomeView() {
+      this.setCurrentPackage(null);
       this.removeAll();
       const totalCount = this.__apiIndex.getClassCount();
       const allNames = this.__apiIndex.getClassNames();
@@ -184,6 +222,7 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
         return info && info.type === "kernel";
       }).length;
       const pathBCount = totalCount - kernelCount;
+      const uiCount = (this.__apiIndex.getUiGallery().components || []).length;
 
       // 1. Developer Welcome Card (Chris / SQville)
       const heroPaper = new ville.ui.core.Paper();
@@ -209,7 +248,27 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
           `<p class="ville-apiviewer-welcome-sig">— Chris (SQville)</p>`
       );
 
-      heroPaper.add(heroTop, devNote);
+      const heroActions = new ville.ui.core.Box("div");
+      heroActions.addClass("ville-apiviewer-welcome-actions");
+      const browseUiLink = new ville.ui.core.Box("a");
+      browseUiLink.addClass("ville-apiviewer-welcome-cta");
+      browseUiLink.getContentElement().setAttributes({
+        href: "#ville.ui",
+        html: `<span>Browse ${uiCount > 0 ? `${uiCount} ` : ""}UI Components →</span>`
+      });
+      browseUiLink.addListener("click", (e) => {
+        const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+        if (nativeEvt && (nativeEvt.metaKey || nativeEvt.ctrlKey || nativeEvt.shiftKey || nativeEvt.altKey)) {
+          return;
+        }
+        if (nativeEvt && typeof nativeEvt.preventDefault === "function") {
+          nativeEvt.preventDefault();
+        }
+        this.fireDataEvent("navigatePackage", "ville.ui");
+      });
+      heroActions.add(browseUiLink);
+
+      heroPaper.add(heroTop, devNote, heroActions);
       this.add(heroPaper);
 
       // 2. Mini-Bento Box of Ville UI Features (inspired by the MindMap static site)
@@ -240,7 +299,7 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
         {
           tag: "Theming",
           title: "8 Live Light/Dark Themes",
-          desc: "Hot-swap Ville, Mantine, Fluent 2, Shadcn, Carbon, MUI, Obsidian, and Clean at runtime.",
+          desc: "Hot-swap Ville, Clean, Fluent 2, Carbon, MUI, Mantine, Shadcn, and Graphite at runtime.",
           target: "ville.ui.theme.manager.Meta"
         },
         {
@@ -308,6 +367,240 @@ qx.Class.define("villeapiviewer.ui.ClassViewer", {
 
       featuresPaper.add(featuresTitle, featuresList);
       this.add(featuresPaper);
+    },
+
+    /**
+     * Renders the visual `ville.ui` Components Gallery shown when the `ui` folder is selected
+     * or when deep-linking directly to `#ville.ui`.
+     */
+    renderUiComponentsView() {
+      this.setCurrentPackage("ville.ui");
+      this.removeAll();
+      this.__uiCategoryFilter = "all";
+      this.__uiQueryFilter = "";
+
+      const gallery = this.__apiIndex.getUiGallery();
+      const categories = gallery.categories || [];
+      const components = gallery.components || [];
+
+      // 1. Welcome & Filter Header Card
+      const heroPaper = new ville.ui.core.Paper();
+      heroPaper.addClass("ville-apiviewer-card ville-apiviewer-ui-hero");
+
+      const heroTop = new ville.ui.layout.HGroup({ gap: "sm", align: "center" });
+      heroTop.setStyles({ "flex-wrap": "wrap" });
+      const heroLogo = new ville.ui.basic.Image("./assets/villeui_logo.svg", "Ville UI Logo", 30, 30);
+      heroLogo.setStyles({ flexShrink: "0" });
+      const heroTitle = new ville.ui.typography.Title(1, "Ville UI Components");
+      const countTag = new ville.ui.form.Tag(`${components.length} Components`);
+      countTag.addClass("ville-apiviewer-type-badge ville-apiviewer-type-badge--class");
+      heroTop.add(heroLogo, heroTitle, countTag);
+
+      const introNote = new ville.ui.core.Box("div");
+      introNote.addClass("ville-apiviewer-prose ville-apiviewer-welcome-note");
+      introNote.getContentElement().setAttribute(
+        "html",
+        `<p>Welcome to the <strong>Ville UI component catalog</strong>. Every widget below renders clean, semantic HTML5 ` +
+          `with zero wrapper bloat and adapts seamlessly across all 8 light and dark themes. ` +
+          `Browse by common name, filter by category or keyword, and select any card to open its full API reference.</p>`
+      );
+
+      // Filter input + Category pills
+      const controlsWrap = new ville.ui.core.Box("div");
+      controlsWrap.addClass("ville-apiviewer-ui-controls");
+
+      const filterRow = new ville.ui.core.Box("div");
+      filterRow.addClass("ville-apiviewer-ui-filter-row");
+
+      const filterInput = new ville.ui.form.TextField("");
+      filterInput.addClass("ville-apiviewer-ui-filter-input");
+      filterInput.setPlaceholder(`Search ${components.length} UI components by name or description...`);
+      filterInput.addListener("input", (e) => {
+        const val = e && typeof e.getData === "function" ? e.getData() : filterInput.getValue();
+        this.__uiQueryFilter = String(val || "");
+        this._renderUiCatalogGrid();
+      });
+      filterInput.addListener("changeValue", (e) => {
+        this.__uiQueryFilter = String(e.getData() || "");
+        this._renderUiCatalogGrid();
+      });
+
+      this.__uiFilterStatus = new ville.ui.typography.Text(`Showing all ${components.length} components`);
+      this.__uiFilterStatus.addClass("ville-apiviewer-ui-filter-status");
+      filterRow.add(filterInput, this.__uiFilterStatus);
+
+      this.__uiCatBar = new ville.ui.core.Box("div");
+      this.__uiCatBar.addClass("ville-apiviewer-cat-bar");
+      this.__uiCatBar.getContentElement().setAttributes({
+        role: "group",
+        "aria-label": "Component categories"
+      });
+      this._renderUiCategoryBar(categories, components);
+      this.__uiCatBar.addListener("click", (e) => {
+        const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+        const target = nativeEvt && nativeEvt.target;
+        const btn = target && typeof target.closest === "function"
+          ? target.closest("button[data-cat-id]")
+          : null;
+        if (!btn) return;
+        const catId = btn.getAttribute("data-cat-id") || "all";
+        if (catId !== this.__uiCategoryFilter) {
+          this.__uiCategoryFilter = catId;
+          this._renderUiCategoryBar(categories, components);
+          this._renderUiCatalogGrid();
+        }
+      });
+
+      controlsWrap.add(filterRow, this.__uiCatBar);
+      heroPaper.add(heroTop, introNote, controlsWrap);
+      this.add(heroPaper);
+
+      // 2. Categorized Components Card Grid (single delegated click listener)
+      this.__uiCatalogBox = new ville.ui.core.Box("div");
+      this.__uiCatalogBox.addClass("ville-apiviewer-ui-catalog");
+      this.__uiCatalogBox.addListener("click", (e) => {
+        const nativeEvt = e && typeof e.getNativeEvent === "function" ? e.getNativeEvent() : e;
+        if (nativeEvt && (nativeEvt.metaKey || nativeEvt.ctrlKey || nativeEvt.shiftKey || nativeEvt.altKey)) {
+          return;
+        }
+        const target = nativeEvt && nativeEvt.target;
+        const link = target && typeof target.closest === "function"
+          ? target.closest("a[data-comp-class]")
+          : null;
+        if (!link) return;
+        if (nativeEvt && typeof nativeEvt.preventDefault === "function") {
+          nativeEvt.preventDefault();
+        }
+        const clsName = link.getAttribute("data-comp-class");
+        if (clsName) {
+          this.fireDataEvent("navigateClass", clsName);
+        }
+      });
+      this._renderUiCatalogGrid();
+      this.add(this.__uiCatalogBox);
+
+      // 3. Footer note pointing power users to the expanded left tree
+      const footerNote = new ville.ui.core.Box("div");
+      footerNote.addClass("ville-apiviewer-ui-footer-note");
+      footerNote.getContentElement().setAttribute(
+        "html",
+        `Looking for mixins, interfaces, sub-items (such as menu or toolbar items), or table cell renderers and editors? ` +
+          `Expand the <code>ui</code> folder in the left package tree to inspect all definitions under <code>ville.ui</code>.`
+      );
+      this.add(footerNote);
+    },
+
+    _renderUiCategoryBar(categories, components) {
+      if (!this.__uiCatBar) return;
+      const counts = new Map();
+      for (const comp of components) {
+        counts.set(comp.category, (counts.get(comp.category) || 0) + 1);
+      }
+
+      const pills = [
+        { id: "all", label: "All", count: components.length },
+        ...categories.map((c) => ({
+          id: c.id,
+          label: c.label,
+          count: counts.get(c.id) || 0
+        }))
+      ];
+
+      const html = pills
+        .map((p) => {
+          const active = this.__uiCategoryFilter === p.id;
+          return (
+            `<button type="button" class="ville-apiviewer-cat-pill" data-cat-id="${this._escapeHtml(p.id)}" aria-pressed="${active ? "true" : "false"}">` +
+              `<span>${this._escapeHtml(p.label)}</span>` +
+              `<span class="ville-apiviewer-cat-count">${p.count}</span>` +
+            `</button>`
+          );
+        })
+        .join("");
+
+      this.__uiCatBar.getContentElement().setAttribute("html", html);
+      ville.ui.core.Widget.scheduleFlush();
+    },
+
+    _renderUiCatalogGrid() {
+      if (!this.__uiCatalogBox) return;
+      const gallery = this.__apiIndex.getUiGallery();
+      const categories = gallery.categories || [];
+      const icons = gallery.icons || {};
+      const components = gallery.components || [];
+
+      const q = String(this.__uiQueryFilter || "").trim().toLowerCase();
+      const activeCat = this.__uiCategoryFilter || "all";
+
+      const matches = components.filter((comp) => {
+        if (activeCat !== "all" && comp.category !== activeCat) return false;
+        if (!q) return true;
+        return (
+          comp.commonName.toLowerCase().includes(q) ||
+          comp.description.toLowerCase().includes(q) ||
+          comp.name.toLowerCase().includes(q)
+        );
+      });
+
+      if (this.__uiFilterStatus) {
+        if (matches.length === components.length) {
+          this.__uiFilterStatus.setText(`Showing all ${components.length} components`);
+        } else {
+          this.__uiFilterStatus.setText(
+            `Showing ${matches.length} of ${components.length} component${matches.length === 1 ? "" : "s"}`
+          );
+        }
+      }
+
+      if (matches.length === 0) {
+        this.__uiCatalogBox.getContentElement().setAttribute(
+          "html",
+          `<div class="ville-apiviewer-ui-empty">No components match "${this._escapeHtml(this.__uiQueryFilter.trim())}". Try another keyword or switch back to <strong>All</strong>.</div>`
+        );
+        ville.ui.core.Widget.scheduleFlush();
+        return;
+      }
+
+      const fallbackIcon =
+        '<rect x="4" y="4" width="16" height="16" rx="3"/><line x1="8" y1="12" x2="16" y2="12"/>';
+
+      const renderCard = (comp) => {
+        const iconMarkup = icons[comp.icon] || fallbackIcon;
+        const safeName = this._escapeHtml(comp.name);
+        const safeCommon = this._escapeHtml(comp.commonName);
+        const safeDesc = this._escapeHtml(comp.description);
+        return (
+          `<a class="ville-apiviewer-comp-link" href="#${safeName}" data-comp-class="${safeName}">` +
+            `<article class="ville-apiviewer-comp-card">` +
+              `<header class="ville-apiviewer-comp-head">` +
+                `<span class="ville-apiviewer-comp-icon" aria-hidden="true">` +
+                  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${iconMarkup}</svg>` +
+                `</span>` +
+                `<h3 class="ville-apiviewer-comp-name">${safeCommon}</h3>` +
+              `</header>` +
+              `<p class="ville-apiviewer-comp-desc">${safeDesc}</p>` +
+            `</article>` +
+          `</a>`
+        );
+      };
+
+      const sectionsHtml = [];
+      for (const cat of categories) {
+        const groupItems = matches.filter((c) => c.category === cat.id);
+        if (groupItems.length === 0) continue;
+        sectionsHtml.push(
+          `<section class="ville-apiviewer-ui-section" aria-label="${this._escapeHtml(cat.label)}">` +
+            `<div class="ville-apiviewer-ui-section-head">` +
+              `<h2 class="ville-apiviewer-ui-section-title">${this._escapeHtml(cat.label)}</h2>` +
+              `<span class="ville-apiviewer-ui-section-count">${groupItems.length}</span>` +
+            `</div>` +
+            `<div class="ville-apiviewer-comp-grid">${groupItems.map(renderCard).join("")}</div>` +
+          `</section>`
+        );
+      }
+
+      this.__uiCatalogBox.getContentElement().setAttribute("html", sectionsHtml.join(""));
+      ville.ui.core.Widget.scheduleFlush();
     },
 
     renderClassView() {

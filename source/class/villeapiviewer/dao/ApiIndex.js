@@ -18,6 +18,7 @@ qx.Class.define("villeapiviewer.dao.ApiIndex", {
       { classes: {}, qxMap: {} };
     this.__classes = data.classes || {};
     this.__qxMap = data.qxMap || {};
+    this.__uiGallery = data.uiGallery || { categories: [], icons: {}, components: [] };
     this.__classNames = Object.keys(this.__classes).sort();
   },
 
@@ -45,8 +46,20 @@ qx.Class.define("villeapiviewer.dao.ApiIndex", {
     /** @type {Object<string, string>} @private */
     __qxMap: null,
 
+    /** @type {Object} @private */
+    __uiGallery: null,
+
     /** @type {string[]} @private */
     __classNames: null,
+
+    /**
+     * Returns the curated `ville.ui` components gallery metadata (`categories`, `icons`, `components`).
+     *
+     * @returns {{ categories: Array<Object>, icons: Object<string, string>, components: Array<Object> }}
+     */
+    getUiGallery() {
+      return this.__uiGallery || { categories: [], icons: {}, components: [] };
+    },
 
     /**
      * Total number of indexed Path B definitions.

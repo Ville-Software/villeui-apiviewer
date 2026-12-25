@@ -61,13 +61,13 @@ async function runApiViewerTestSuite() {
   // Load SSR Serializer on demand in Node test harness (tree-shaken out of browser bundle)
   await import(pathToFileURL(path.resolve(ROOT, "../ville/dist/esm/html/Serializer.js")).href);
 
-  // 1. Verify all 291 definitions (257 Path B classes + 34 kernel primitives) are indexed with 0 cssuc/TestRenderer remnants
+  // 1. Verify all 294 definitions (260 Path B classes + 34 kernel primitives) are indexed with 0 cssuc/TestRenderer remnants
   const apiIndex = villeapiviewer.dao.ApiIndex.getInstance(API_INDEX);
   const totalCount = apiIndex.getClassCount();
   assert.strictEqual(
     totalCount,
-    291,
-    `Expected 291 definitions (257 Path B + 34 kernel) in ApiIndex, got ${totalCount}`
+    294,
+    `Expected 294 definitions (260 Path B + 34 kernel) in ApiIndex, got ${totalCount}`
   );
   const allNames = apiIndex.getClassNames();
   const cssucLeaks = allNames.filter((n) => n.toLowerCase().includes("cssuc"));
@@ -99,7 +99,10 @@ async function runApiViewerTestSuite() {
     "ville.ui.navigation.Stepper",
     "ville.ui.overlay.AlertDialog",
     "ville.ui.overlay.LightBox",
-    "ville.ui.root.Inline"
+    "ville.ui.root.Inline",
+    "ville.core.Pwa",
+    "ville.data.DataAdapter",
+    "ville.html.Hydrator"
   ];
   for (const clsName of recentClasses) {
     assert.ok(apiIndex.getClassInfo(clsName), `Newly added class ${clsName} is indexed`);
@@ -110,7 +113,7 @@ async function runApiViewerTestSuite() {
     "qx.ui.root.Inline alias resolves to ville.ui.root.Inline"
   );
   console.log(
-    `✅ [1/6] Indexed all ${totalCount} definitions (257 Path B + 33 kernel primitives, 0 cssuc/TestRenderer remnants).`
+    `✅ [1/6] Indexed all ${totalCount} definitions (260 Path B + 34 kernel primitives, 0 cssuc/TestRenderer remnants).`
   );
 
   // 2. Verify inheritance hierarchy, mixins/interfaces, subclasses & Qooxdoo v7.9 equivalents
@@ -238,6 +241,55 @@ async function runApiViewerTestSuite() {
     "Selecting a class deselects the Welcome nav item"
   );
 
+  // Navigate to the `ville.ui` Components Gallery (`#ville.ui`)
+  const uiGallery = apiIndex.getUiGallery();
+  assert.ok(
+    uiGallery && Array.isArray(uiGallery.components) && uiGallery.components.length >= 100,
+    `uiGallery contains curated ville.ui components (got ${uiGallery?.components?.length || 0})`
+  );
+  app.showUiComponents(false);
+  assert.strictEqual(
+    app.getClassViewer().getCurrentClass(),
+    null,
+    "showUiComponents() clears active class selection"
+  );
+  assert.strictEqual(
+    app.getClassViewer().getCurrentPackage(),
+    "ville.ui",
+    "showUiComponents() sets currentPackage to ville.ui"
+  );
+  assert.strictEqual(
+    pkgTreeWidget.getSelectedPackage(),
+    "ville.ui",
+    "showUiComponents() selects the ui folder in PackageTree"
+  );
+  assert.strictEqual(
+    pkgTreeWidget.isWelcomeSelected(),
+    false,
+    "showUiComponents() deselects the Welcome nav item"
+  );
+  const uiGalleryHtml = ville.html.Serializer.serialize(app.getAppShell());
+  assert.ok(
+    uiGalleryHtml.includes("Ville UI Components"),
+    "UI Components page renders welcome heading"
+  );
+  assert.ok(
+    uiGalleryHtml.includes('<h3 class="ville-apiviewer-comp-name">Button</h3>'),
+    "UI Components grid displays Button by common name (not full namespace)"
+  );
+  assert.ok(
+    uiGalleryHtml.includes('<h3 class="ville-apiviewer-comp-name">SplitPane</h3>'),
+    "UI Components grid displays SplitPane by common name"
+  );
+  assert.ok(
+    uiGalleryHtml.includes('data-comp-class="ville.ui.overlay.Modal"'),
+    "UI Components grid links cards to their detail page class name"
+  );
+  assert.ok(
+    !uiGalleryHtml.includes("Hero UI") && !uiGalleryHtml.includes("Obsidian"),
+    "UI Components page contains zero outdated Hero UI or Obsidian copy"
+  );
+
   // Return to Welcome Page cleanly
   app.showWelcome(false);
   assert.strictEqual(
@@ -246,12 +298,17 @@ async function runApiViewerTestSuite() {
     "showWelcome() returns to Welcome Page"
   );
   assert.strictEqual(
+    app.getClassViewer().getCurrentPackage(),
+    null,
+    "showWelcome() clears currentPackage"
+  );
+  assert.strictEqual(
     pkgTreeWidget.isWelcomeSelected(),
     true,
     "showWelcome() re-selects the Welcome nav item"
   );
   console.log(
-    "✅ [4/6] villeapiviewer.Application boots on Welcome Page with collapsed tree, expand/collapse & qx-alias navigation verified."
+    `✅ [4/6] villeapiviewer.Application Welcome Page, ville.ui Components Gallery (${uiGallery.components.length} components), expand/collapse & qx-alias navigation verified.`
   );
 
   // 5. Verify 'Inherited' and 'Protected' toggles on ville.ui.form.Button

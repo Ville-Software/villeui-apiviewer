@@ -11,6 +11,9 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
     /** Fired when a class, mixin, interface, or theme is selected (`data`: full class name). */
     selectClass: "qx.event.type.Data",
 
+    /** Fired when a package folder with a dedicated landing view (e.g. `"ville.ui"`) is selected. */
+    selectPackage: "qx.event.type.Data",
+
     /** Fired when the user selects the Welcome Page navigation item. */
     selectWelcome: "qx.event.type.Event"
   },
@@ -21,6 +24,8 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
     this.__fileNodeMap = new Map();
     this.__folderNodeMap = new Map();
     this.__welcomeSelected = false;
+    this.__selectedPackage = null;
+    this.__suppressTreeEvents = false;
     this._registerApiTypeGlyphs();
 
     this.addClass("ville-apiviewer-sidebar");
@@ -126,12 +131,29 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
     this._buildPackageTreeNodes();
 
     this.__tree.addListener("changeSelection", (e) => {
+      if (this.__suppressTreeEvents) return;
       const sel = e.getData() || [];
       const first = sel[0];
       if (first && typeof first.getModel === "function") {
         const modelVal = first.getModel();
         if (modelVal && this.__apiIndex.getClassInfo(modelVal)) {
+          this.__selectedPackage = null;
           this.fireDataEvent("selectClass", modelVal);
+        } else if (modelVal === "ville.ui") {
+          this.__selectedPackage = "ville.ui";
+          this.fireDataEvent("selectPackage", "ville.ui");
+        }
+      }
+    });
+
+    this.__tree.addListener("nodeClick", (e) => {
+      if (this.__suppressTreeEvents) return;
+      const info = e.getData();
+      const node = info && info.node;
+      if (node && typeof node.getModel === "function" && node.getModel() === "ville.ui") {
+        if (this.__selectedPackage !== "ville.ui") {
+          this.__selectedPackage = "ville.ui";
+          this.fireDataEvent("selectPackage", "ville.ui");
         }
       }
     });
@@ -164,6 +186,12 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
 
     /** @type {boolean} @private */
     __welcomeSelected: false,
+
+    /** @type {string|null} @private */
+    __selectedPackage: null,
+
+    /** @type {boolean} @private */
+    __suppressTreeEvents: false,
 
     /** @type {ville.ui.typography.Text} @private */
     __statusText: null,
@@ -391,6 +419,9 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
     setWelcomeSelected(selected) {
       const isSelected = Boolean(selected);
       this.__welcomeSelected = isSelected;
+      if (isSelected) {
+        this.__selectedPackage = null;
+      }
       if (this.__welcomeNavItem) {
         const el = this.__welcomeNavItem.getContentElement();
         el.setAttribute("data-selected", isSelected ? "true" : "false");
@@ -401,7 +432,12 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
         }
       }
       if (isSelected && this.__tree) {
-        this.__tree.setSelection([]);
+        this.__suppressTreeEvents = true;
+        try {
+          this.__tree.setSelection([]);
+        } finally {
+          this.__suppressTreeEvents = false;
+        }
       }
     },
 
@@ -425,6 +461,7 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
       if (!node) return;
 
       this.setWelcomeSelected(false);
+      this.__selectedPackage = null;
 
       const parts = className.split(".");
       for (let i = 1; i < parts.length; i++) {
@@ -434,7 +471,54 @@ qx.Class.define("villeapiviewer.ui.PackageTree", {
           folder.setOpen(true);
         }
       }
-      this.__tree.setSelection([node]);
+      this.__suppressTreeEvents = true;
+      try {
+        this.__tree.setSelection([node]);
+      } finally {
+        this.__suppressTreeEvents = false;
+      }
+    },
+
+    /**
+     * Programmatically highlights a package folder node (such as `"ville.ui"`),
+     * opening ancestor folders and optionally opening the folder itself.
+     *
+     * @param {string} pkgPath Full dotted package path (e.g. `"ville.ui"`).
+     * @param {{ preserveOpenState?: boolean }} [options] Optional tree-expansion behavior.
+     */
+    selectPackageNode(pkgPath, options = {}) {
+      const folder = this.__folderNodeMap.get(pkgPath);
+      if (!folder) return;
+
+      this.setWelcomeSelected(false);
+      this.__selectedPackage = pkgPath;
+
+      const parts = pkgPath.split(".");
+      for (let i = 1; i < parts.length; i++) {
+        const ancestorPath = parts.slice(0, i).join(".");
+        const ancestorFolder = this.__folderNodeMap.get(ancestorPath);
+        if (ancestorFolder) {
+          ancestorFolder.setOpen(true);
+        }
+      }
+      if (!options.preserveOpenState) {
+        folder.setOpen(true);
+      }
+      this.__suppressTreeEvents = true;
+      try {
+        this.__tree.setSelection([folder]);
+      } finally {
+        this.__suppressTreeEvents = false;
+      }
+    },
+
+    /**
+     * Returns the currently selected package folder path, or `null`.
+     *
+     * @returns {string|null}
+     */
+    getSelectedPackage() {
+      return this.__selectedPackage;
     },
 
     /**

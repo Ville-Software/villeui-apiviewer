@@ -35,6 +35,9 @@ qx.Class.define("villeapiviewer.Application", {
     /** @type {villeapiviewer.ui.ClassViewer} @private */
     __classViewer: null,
 
+    /** @type {ville.ui.core.Box|null} @private */
+    __mainPane: null,
+
     /** @type {ville.ui.form.Button} @private */
     __btnLegend: null,
 
@@ -212,6 +215,11 @@ qx.Class.define("villeapiviewer.Application", {
       this.__packageTree.addListener("selectClass", (e) => {
         this.selectClass(e.getData(), true);
       });
+      this.__packageTree.addListener("selectPackage", (e) => {
+        if (e.getData() === "ville.ui") {
+          this.showUiComponents(true, { preserveOpenState: true });
+        }
+      });
       this.__packageTree.addListener("selectWelcome", () => {
         this.showWelcome(true);
       });
@@ -220,10 +228,16 @@ qx.Class.define("villeapiviewer.Application", {
       const rightPane = new ville.ui.core.Box("div");
       rightPane.addClass("ville-apiviewer-main-pane");
       rightPane.setMinWidth(340);
+      this.__mainPane = rightPane;
 
       this.__classViewer = new villeapiviewer.ui.ClassViewer(this.__apiIndex);
       this.__classViewer.addListener("navigateClass", (e) => {
         this.selectClass(e.getData(), true);
+      });
+      this.__classViewer.addListener("navigatePackage", (e) => {
+        if (e.getData() === "ville.ui") {
+          this.showUiComponents(true);
+        }
       });
       rightPane.add(this.__classViewer);
 
@@ -257,12 +271,18 @@ qx.Class.define("villeapiviewer.Application", {
         }
       }
 
-      // Wire URL hash deep-linking (#ville.ui.table.Table) or default to Welcome Page
+      // Wire URL hash deep-linking (#ville.ui, #ville.ui.table.Table) or default to Welcome Page
+      const isUiHash = (h) => {
+        const lower = String(h || "").toLowerCase();
+        return lower === "ville.ui" || lower === "ui" || lower === "components";
+      };
       const initialHash =
         typeof window !== "undefined" && window.location && window.location.hash
           ? window.location.hash.slice(1).trim()
           : "";
-      if (initialHash && this.__apiIndex.getClassInfo(initialHash)) {
+      if (initialHash && isUiHash(initialHash)) {
+        this.showUiComponents(false);
+      } else if (initialHash && this.__apiIndex.getClassInfo(initialHash)) {
         this.selectClass(initialHash, false);
       } else {
         this.showWelcome(false);
@@ -273,10 +293,26 @@ qx.Class.define("villeapiviewer.Application", {
           const target = (window.location.hash || "").replace(/^#/, "").trim();
           if (!target || target.toLowerCase() === "welcome") {
             this.showWelcome(false);
+          } else if (isUiHash(target)) {
+            if (this.__classViewer.getCurrentPackage() !== "ville.ui") {
+              this.showUiComponents(false);
+            }
           } else if (this.__apiIndex.getClassInfo(target)) {
-            this.selectClass(target, false);
+            if (this.__classViewer.getCurrentClass() !== this.__apiIndex.getClassInfo(target).name) {
+              this.selectClass(target, false);
+            }
           }
         });
+      }
+    },
+
+    _scrollMainToTop() {
+      const domEl =
+        this.__mainPane &&
+        this.__mainPane.getContentElement() &&
+        this.__mainPane.getContentElement().getDomElement();
+      if (domEl) {
+        domEl.scrollTop = 0;
       }
     },
 
@@ -290,6 +326,7 @@ qx.Class.define("villeapiviewer.Application", {
       this.__classViewer.setCurrentClass(null);
       this.__classViewer.renderWelcomeView();
       this.__packageTree.setWelcomeSelected(true);
+      this._scrollMainToTop();
       if (updateHash && typeof window !== "undefined" && window.location && window.location.hash) {
         if (window.history && typeof window.history.replaceState === "function") {
           window.history.replaceState(
@@ -300,6 +337,30 @@ qx.Class.define("villeapiviewer.Application", {
         } else {
           window.location.hash = "";
         }
+      }
+    },
+
+    /**
+     * Displays the visual `ville.ui` Components Gallery page, selects the `ui` folder
+     * in the PackageTree, and optionally sets `window.location.hash` to `#ville.ui`.
+     *
+     * @param {boolean} [updateHash=true] Whether to update `window.location.hash`.
+     * @param {{ preserveOpenState?: boolean }} [options] Optional tree-expansion behavior.
+     */
+    showUiComponents(updateHash = true, options = {}) {
+      this.__classViewer.setCurrentClass(null);
+      if (this.__classViewer.getCurrentPackage() !== "ville.ui") {
+        this.__classViewer.renderUiComponentsView();
+        this._scrollMainToTop();
+      }
+      this.__packageTree.selectPackageNode("ville.ui", options);
+      if (
+        updateHash &&
+        typeof window !== "undefined" &&
+        window.location &&
+        window.location.hash !== "#ville.ui"
+      ) {
+        window.location.hash = "ville.ui";
       }
     },
 
@@ -316,6 +377,7 @@ qx.Class.define("villeapiviewer.Application", {
       this.__packageTree.setWelcomeSelected(false);
       this.__classViewer.setCurrentClass(info.name);
       this.__packageTree.selectClassNode(info.name);
+      this._scrollMainToTop();
       if (
         updateHash &&
         typeof window !== "undefined" &&
